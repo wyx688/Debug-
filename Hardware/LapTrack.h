@@ -1,0 +1,19 @@
+#ifndef LAP_TRACK_H
+#define LAP_TRACK_H
+#include <stdint.h>
+#include "Track.h"
+
+typedef enum { LAP_READY, LAP_RUNNING, LAP_DONE, LAP_STOP, LAP_LOST, LAP_ENCODER } LapStatus;
+typedef enum { FOLLOW, GAP, CORNER, FORK } TrackMotion;
+TrackMotion Track_Motion(void);
+void Track_Ready(void);
+void Track_Start(uint32_t now, uint8_t initialBlack, uint8_t targetLaps, uint16_t speed);
+void Track_BeginRun(uint32_t now, uint8_t bits, uint8_t targetLaps);
+void Track_ObserveLine(uint32_t now, Track_State_t state);
+void Track_Halt(uint32_t now);
+/* Bits 4..0: far left through far right. */
+void Track_Step(uint32_t now, uint8_t black, int16_t left, int16_t right);
+LapStatus Track_Status(void);
+uint8_t Track_Laps(void);
+uint32_t Track_Time(uint32_t now);
+#endif
