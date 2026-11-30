@@ -1,0 +1,47 @@
+[ INFO ] start building at 2026-11-02 17:02:00
+
+[ TOOL ] Component: ARM Compiler 5.06 update 5 (build 528)
+
+[ INFO ] file statistics (incremental mode)
+
++---------+-----------+-----------+---------------+--------+
+| C Files | Cpp Files | Asm Files | Lib/Obj Files | Totals |
++---------+-----------+-----------+---------------+--------+
+| 1       | 0         | 0         | 0             | 1      |
++---------+-----------+-----------+---------------+--------+
+
+[ INFO ] start compiling ...
+
+>> [100%] CC 'User/main.c'
+
+[ INFO ] start linking ...
+
+Program Size: Code=26318 RO-data=4462 RW-data=96 ZI-data=2928  
+
+Total RO  Size (Code + RO Data)                30780 (  30.06kB)
+Total RW  Size (RW Data + ZI Data)              3024 (   2.95kB)
+Total ROM Size (Code + RO Data + RW Data)      30876 (  30.15kB)
+
+Total Memory Usage:
+
+  RAM: [###                 ] 14.8%     3.0KB/20.0KB
+  ROM: [#########           ] 47.1%     30.2KB/64.0KB
+
+Section Memory Usage:
+
+  LR_IROM1 (0x08000000): [#########           ] 47.1%     30.2KB/64.0KB
+    - ER_IROM1 (0x08000000): [#########           ] 47.0%     30.1KB/64.0KB
+    - RW_IRAM1 (0x20000000): [###                 ] 14.8%     3.0KB/20.0KB
+
+[ INFO ] start outputting files ...
+
+>> output hex file		[done]
+
+file path: "build/Target 1/Project.hex"
+
+>> output s19 file		[done]
+
+file path: "build/Target 1/Project.s19"
+
+[ DONE ] build successfully !, elapsed time 0:0:0
+

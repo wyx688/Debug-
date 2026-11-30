@@ -1,0 +1,62 @@
+[ INFO ] start building at 2026-11-02 16:21:33
+
+[ TOOL ] Component: ARM Compiler 5.06 update 5 (build 528)
+
+[ INFO ] file statistics (incremental mode)
+
++---------+-----------+-----------+---------------+--------+
+| C Files | Cpp Files | Asm Files | Lib/Obj Files | Totals |
++---------+-----------+-----------+---------------+--------+
+| 16      | 0         | 0         | 0             | 16     |
++---------+-----------+-----------+---------------+--------+
+
+[ INFO ] start compiling (jobs: 5) ...
+
+>> [  6%] CC 'Hardware/Buzzer.c'
+>> [ 12%] CC 'Hardware/Auto_Control.c'
+>> [ 18%] CC 'Hardware/Encoder.c'
+>> [ 25%] CC 'Hardware/Car_Control.c'
+>> [ 31%] CC 'Hardware/Manual_Control.c'
+>> [ 37%] CC 'Hardware/Obstacle_Avoidance.c'
+>> [ 43%] CC 'Hardware/ModeKeys.c'
+>> [ 50%] CC 'Hardware/SerialPorts.c'
+>> [ 56%] CC 'Hardware/Motor.c'
+>> [ 62%] CC 'Hardware/Servo.c'
+>> [ 68%] CC 'Hardware/Track.c'
+>> [ 75%] CC 'Hardware/Uart_Drv.c'
+>> [ 81%] CC 'Hardware/Track_Control.c'
+>> [ 87%] CC 'Hardware/y_mpu6050.c'
+>> [ 93%] CC 'User/main.c'
+>> [100%] CC 'User/stm32f10x_it.c'
+
+[ INFO ] start linking ...
+
+Program Size: Code=25690 RO-data=4462 RW-data=88 ZI-data=2928  
+
+Total RO  Size (Code + RO Data)                30152 (  29.45kB)
+Total RW  Size (RW Data + ZI Data)              3016 (   2.95kB)
+Total ROM Size (Code + RO Data + RW Data)      30240 (  29.53kB)
+
+Total Memory Usage:
+
+  RAM: [###                 ] 14.7%     2.9KB/20.0KB
+  ROM: [#########           ] 46.1%     29.5KB/64.0KB
+
+Section Memory Usage:
+
+  LR_IROM1 (0x08000000): [#########           ] 46.1%     29.5KB/64.0KB
+    - ER_IROM1 (0x08000000): [#########           ] 46.0%     29.4KB/64.0KB
+    - RW_IRAM1 (0x20000000): [###                 ] 14.7%     2.9KB/20.0KB
+
+[ INFO ] start outputting files ...
+
+>> output hex file		[done]
+
+file path: "build/Target 1/Project.hex"
+
+>> output s19 file		[done]
+
+file path: "build/Target 1/Project.s19"
+
+[ DONE ] build successfully !, elapsed time 0:0:0
+
