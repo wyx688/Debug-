@@ -1,0 +1,17 @@
+.\objects\tracksettings.o: Hardware\TrackSettings.c
+.\objects\tracksettings.o: Hardware\TrackSettings.h
+.\objects\tracksettings.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\tracksettings.o: .\Library\stm32f10x_flash.h
+.\objects\tracksettings.o: .\Start\stm32f10x.h
+.\objects\tracksettings.o: .\Start\core_cm3.h
+.\objects\tracksettings.o: .\Start\system_stm32f10x.h
+.\objects\tracksettings.o: .\User\stm32f10x_conf.h
+.\objects\tracksettings.o: .\Library\stm32f10x_exti.h
+.\objects\tracksettings.o: .\Start\stm32f10x.h
+.\objects\tracksettings.o: .\Library\stm32f10x_flash.h
+.\objects\tracksettings.o: .\Library\stm32f10x_gpio.h
+.\objects\tracksettings.o: .\Library\stm32f10x_rcc.h
+.\objects\tracksettings.o: .\Library\stm32f10x_tim.h
+.\objects\tracksettings.o: .\Library\stm32f10x_usart.h
+.\objects\tracksettings.o: .\Library\misc.h
+.\objects\tracksettings.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h

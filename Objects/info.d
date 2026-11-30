@@ -1,0 +1,10 @@
+.\objects\info.o: User\Info.c
+.\objects\info.o: User\Info.h
+.\objects\info.o: User\Settings.h
+.\objects\info.o: .\Hardware\Serial.h
+.\objects\info.o: .\Hardware\OLED.h
+.\objects\info.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\info.o: .\Hardware\OLED_Data.h
+.\objects\info.o: .\Hardware\Key.h
+.\objects\info.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\info.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

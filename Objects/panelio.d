@@ -1,0 +1,16 @@
+.\objects\panelio.o: Hardware\PanelIO.c
+.\objects\panelio.o: Hardware\PanelIO.h
+.\objects\panelio.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\panelio.o: .\Start\stm32f10x.h
+.\objects\panelio.o: .\Start\core_cm3.h
+.\objects\panelio.o: .\Start\system_stm32f10x.h
+.\objects\panelio.o: .\User\stm32f10x_conf.h
+.\objects\panelio.o: .\Library\stm32f10x_exti.h
+.\objects\panelio.o: .\Start\stm32f10x.h
+.\objects\panelio.o: .\Library\stm32f10x_flash.h
+.\objects\panelio.o: .\Library\stm32f10x_gpio.h
+.\objects\panelio.o: .\Library\stm32f10x_rcc.h
+.\objects\panelio.o: .\Library\stm32f10x_tim.h
+.\objects\panelio.o: .\Library\stm32f10x_usart.h
+.\objects\panelio.o: .\Library\misc.h
+.\objects\panelio.o: .\System\Delay.h

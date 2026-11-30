@@ -1,0 +1,16 @@
+.\objects\motor.o: Hardware\Motor.c
+.\objects\motor.o: Hardware\Motor.h
+.\objects\motor.o: .\Start\stm32f10x.h
+.\objects\motor.o: .\Start\core_cm3.h
+.\objects\motor.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\motor.o: .\Start\system_stm32f10x.h
+.\objects\motor.o: .\User\stm32f10x_conf.h
+.\objects\motor.o: .\Library\stm32f10x_exti.h
+.\objects\motor.o: .\Start\stm32f10x.h
+.\objects\motor.o: .\Library\stm32f10x_flash.h
+.\objects\motor.o: .\Library\stm32f10x_gpio.h
+.\objects\motor.o: .\Library\stm32f10x_rcc.h
+.\objects\motor.o: .\Library\stm32f10x_tim.h
+.\objects\motor.o: .\Library\stm32f10x_usart.h
+.\objects\motor.o: .\Library\misc.h
+.\objects\motor.o: Hardware\App_Config.h

@@ -1,0 +1,16 @@
+.\objects\track.o: Hardware\Track.c
+.\objects\track.o: Hardware\Track.h
+.\objects\track.o: .\Start\stm32f10x.h
+.\objects\track.o: .\Start\core_cm3.h
+.\objects\track.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\track.o: .\Start\system_stm32f10x.h
+.\objects\track.o: .\User\stm32f10x_conf.h
+.\objects\track.o: .\Library\stm32f10x_exti.h
+.\objects\track.o: .\Start\stm32f10x.h
+.\objects\track.o: .\Library\stm32f10x_flash.h
+.\objects\track.o: .\Library\stm32f10x_gpio.h
+.\objects\track.o: .\Library\stm32f10x_rcc.h
+.\objects\track.o: .\Library\stm32f10x_tim.h
+.\objects\track.o: .\Library\stm32f10x_usart.h
+.\objects\track.o: .\Library\misc.h
+.\objects\track.o: Hardware\App_Config.h
