@@ -1,0 +1,274 @@
+[2026-04-24 21:47:45]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Bluetooth.c': source file has been changed.
+
+[2026-04-24 21:47:45]	[done]
+	build successfully !
+
+[2026-04-24 21:48:18]	[done]
+	build successfully !
+
+[2026-04-24 21:48:59]	[done]
+	build successfully !
+
+[2026-04-24 21:49:07]	[done]
+	build successfully !
+
+[2026-04-24 21:49:30]	[done]
+	build successfully !
+
+[2026-04-24 21:55:25]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Bluetooth.c': source file has been changed.
+
+[2026-04-24 21:55:25]	[done]
+	build successfully !
+
+[2026-04-24 21:55:34]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Bluetooth.c': source file has been changed.
+
+[2026-04-24 21:55:34]	[done]
+	build successfully !
+
+[2026-04-24 22:51:57]	[info] incremental build: 14 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Auto_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': object (.o) file not exist
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Track.c': object (.o) file not exist
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Track_NoServo.c': object (.o) file not exist
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Manual_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Servo.c': object (.o) file not exist
+'c:\Users\MAC\Desktop\AICar\Hardware\Track_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Uart_Drv.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Ultrasonic.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Voice_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\User\main.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\User\stm32f10x_it.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+
+[2026-04-24 22:51:57]	[done]
+	build successfully !
+
+[2026-04-24 23:20:12]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\User\main.c': source file has been changed.
+
+[2026-04-24 23:20:12]	[done]
+	build successfully !
+
+[2026-04-24 23:21:03]	[done]
+	build successfully !
+
+[2026-04-24 23:34:52]	[done]
+	build successfully !
+
+[2026-04-24 23:35:07]	[done]
+	build successfully !
+
+[2026-04-24 23:53:07]	[info] incremental build: 10 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Auto_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Car_Control.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Manual_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Track_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Uart_Drv.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\Hardware\Voice_Control.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\User\main.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+'c:\Users\MAC\Desktop\AICar\User\stm32f10x_it.c': dependence 'c:\Users\MAC\Desktop\AICar\Hardware\K230_Vision.h' has been changed.
+
+[2026-04-24 23:53:07]	[done]
+	build successfully !
+
+[2026-04-25 00:05:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\User\main.c': source file has been changed.
+
+[2026-04-25 00:05:31]	[done]
+	build successfully !
+
+[2026-04-25 00:06:45]	[done]
+	build successfully !
+
+[2026-04-25 00:14:57]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\User\main.c': source file has been changed.
+
+[2026-04-25 00:14:58]	[done]
+	build successfully !
+
+[2026-04-25 00:28:58]	[done]
+	build successfully !
+
+[2026-04-25 00:38:53]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\Ultrasonic.c': source file has been changed.
+
+[2026-04-25 00:38:53]	[done]
+	build successfully !
+
+[2026-04-25 01:26:55]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:26:55]	[done]
+	build successfully !
+
+[2026-04-25 01:27:13]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:27:14]	[done]
+	build successfully !
+
+[2026-04-25 01:30:24]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:30:25]	[done]
+	build successfully !
+
+[2026-04-25 01:36:01]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:36:02]	[done]
+	build successfully !
+
+[2026-04-25 01:36:33]	[done]
+	build successfully !
+
+[2026-04-25 01:47:31]	[info] incremental build: 2 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+'c:\Users\MAC\Desktop\AICar\User\main.c': source file has been changed.
+
+[2026-04-25 01:47:31]	[done]
+	build successfully !
+
+[2026-04-25 01:47:40]	[done]
+	build successfully !
+
+[2026-04-25 01:58:00]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:58:00]	[done]
+	build successfully !
+
+[2026-04-25 01:58:08]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 01:58:08]	[done]
+	build successfully !
+
+[2026-04-25 13:06:31]	[info] incremental build: 1 source files changed
+These source files will be recompiled
+---
+'c:\Users\MAC\Desktop\AICar\Hardware\K230_Obstacle_Mode.c': source file has been changed.
+
+[2026-04-25 13:06:31]	[done]
+	build successfully !
+
+[2026-04-25 13:10:29]	[done]
+	build successfully !
+
+[2026-04-25 13:11:35]	[done]
+	build successfully !
+
+[2026-05-26 18:20:18]	[info] incremental build: 49 source files changed
+These source files will be recompiled
+---
+'e:\项目\AICar\Hardware\Auto_Control.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Bluetooth.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Car_Control.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Encoder.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\K230_Obstacle_Mode.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\K230_Vision.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\MPU_SoftI2C.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Manual_Control.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\ModeKeys.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Motor.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\OLED.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\OLED_Data.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\SerialPorts.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Track.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Track_Control.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Uart_Drv.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Ultrasonic.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Voice.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\Voice_Control.c': compiler options has been changed.
+'e:\项目\AICar\Hardware\y_mpu6050.c': compiler options has been changed.
+'e:\项目\AICar\Library\misc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_adc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_bkp.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_can.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_cec.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_crc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_dac.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_dbgmcu.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_dma.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_exti.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_flash.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_fsmc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_gpio.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_i2c.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_iwdg.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_pwr.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_rcc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_rtc.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_sdio.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_spi.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_tim.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_usart.c': compiler options has been changed.
+'e:\项目\AICar\Library\stm32f10x_wwdg.c': compiler options has been changed.
+'e:\项目\AICar\Start\core_cm3.c': compiler options has been changed.
+'e:\项目\AICar\Start\startup_stm32f10x_md.s': compiler options has been changed.
+'e:\项目\AICar\Start\system_stm32f10x.c': compiler options has been changed.
+'e:\项目\AICar\System\Delay.c': compiler options has been changed.
+'e:\项目\AICar\User\main.c': compiler options has been changed.
+'e:\项目\AICar\User\stm32f10x_it.c': compiler options has been changed.
+
+[2026-05-26 18:20:18]	[done]
+	build successfully !
+
+[2026-05-26 18:24:25]	[info] incremental build: 7 source files changed
+These source files will be recompiled
+---
+'e:\项目\AICar\Hardware\Auto_Control.c': dependence 'e:\项目\AICar\Hardware\Car_Control.h' has been changed.
+'e:\项目\AICar\Hardware\Car_Control.c': source file has been changed.
+'e:\项目\AICar\Hardware\K230_Obstacle_Mode.c': dependence 'e:\项目\AICar\Hardware\Car_Control.h' has been changed.
+'e:\项目\AICar\Hardware\Manual_Control.c': source file has been changed.
+'e:\项目\AICar\Hardware\Track_Control.c': dependence 'e:\项目\AICar\Hardware\Car_Control.h' has been changed.
+'e:\项目\AICar\Hardware\Voice_Control.c': dependence 'e:\项目\AICar\Hardware\Car_Control.h' has been changed.
+'e:\项目\AICar\User\main.c': source file has been changed.
+
+[2026-05-26 18:24:25]	[done]
+	build successfully !
+
+[2026-05-26 18:24:27]	[done]
+	build successfully !
+
+[2026-05-26 18:25:59]	[done]
+	build successfully !
+

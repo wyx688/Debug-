@@ -1,0 +1,91 @@
+[ INFO ] start building at 2026-11-01 15:20:57
+
+[ TOOL ] Component: ARM Compiler 5.06 update 5 (build 528)
+
+[ INFO ] file statistics (rebuild mode)
+
++---------+-----------+-----------+---------------+--------+
+| C Files | Cpp Files | Asm Files | Lib/Obj Files | Totals |
++---------+-----------+-----------+---------------+--------+
+| 44      | 0         | 1         | 0             | 45     |
++---------+-----------+-----------+---------------+--------+
+
+[ INFO ] start compiling (jobs: 20) ...
+
+>> [  2%] CC 'Hardware/Motor.c'
+>> [  4%] CC 'Hardware/MPU_SoftI2C.c'
+>> [  6%] CC 'Hardware/Auto_Control.c'
+>> [  8%] CC 'Hardware/SerialPorts.c'
+>> [ 11%] CC 'Hardware/Bluetooth.c'
+>> [ 13%] CC 'Hardware/Track.c'
+>> [ 15%] CC 'Hardware/Uart_Drv.c'
+>> [ 17%] CC 'Hardware/Manual_Control.c'
+>> [ 20%] CC 'Hardware/Encoder.c'
+>> [ 22%] CC 'Hardware/y_mpu6050.c'
+>> [ 24%] CC 'Hardware/OLED.c'
+>> [ 26%] CC 'Library/stm32f10x_can.c'
+>> [ 28%] CC 'Library/stm32f10x_crc.c'
+>> [ 31%] CC 'Hardware/Track_Control.c'
+>> [ 33%] CC 'Library/stm32f10x_dac.c'
+>> [ 35%] CC 'Library/stm32f10x_dbgmcu.c'
+>> [ 37%] CC 'Hardware/Car_Control.c'
+>> [ 40%] CC 'Library/stm32f10x_cec.c'
+>> [ 42%] CC 'Library/stm32f10x_bkp.c'
+>> [ 44%] CC 'Library/stm32f10x_gpio.c'
+>> [ 46%] CC 'Library/stm32f10x_exti.c'
+>> [ 48%] CC 'Library/stm32f10x_i2c.c'
+>> [ 51%] CC 'Hardware/OLED_Data.c'
+>> [ 53%] CC 'Library/stm32f10x_fsmc.c'
+>> [ 55%] CC 'Library/stm32f10x_pwr.c'
+>> [ 57%] CC 'Library/stm32f10x_rcc.c'
+>> [ 60%] CC 'Library/stm32f10x_sdio.c'
+>> [ 62%] CC 'Library/stm32f10x_iwdg.c'
+>> [ 64%] AS 'Start/startup_stm32f10x_md.s'
+>> [ 66%] CC 'Library/stm32f10x_adc.c'
+>> [ 68%] CC 'Library/stm32f10x_spi.c'
+>> [ 71%] CC 'Library/stm32f10x_flash.c'
+>> [ 73%] CC 'Library/stm32f10x_dma.c'
+>> [ 75%] CC 'Hardware/Ultrasonic.c'
+>> [ 77%] CC 'Library/stm32f10x_rtc.c'
+>> [ 80%] CC 'Hardware/ModeKeys.c'
+>> [ 82%] CC 'Library/misc.c'
+>> [ 84%] CC 'Library/stm32f10x_wwdg.c'
+>> [ 86%] CC 'System/Delay.c'
+>> [ 88%] CC 'Start/system_stm32f10x.c'
+>> [ 91%] CC 'Library/stm32f10x_usart.c'
+>> [ 93%] CC 'User/main.c'
+>> [ 95%] CC 'User/stm32f10x_it.c'
+>> [ 97%] CC 'Start/core_cm3.c'
+>> [100%] CC 'Library/stm32f10x_tim.c'
+
+[ INFO ] start linking ...
+
+Program Size: Code=21786 RO-data=4462 RW-data=40 ZI-data=2928  
+
+Total RO  Size (Code + RO Data)                26248 (  25.63kB)
+Total RW  Size (RW Data + ZI Data)              2968 (   2.90kB)
+Total ROM Size (Code + RO Data + RW Data)      26288 (  25.67kB)
+
+Total Memory Usage:
+
+  RAM: [###                 ] 14.5%     2.9KB/20.0KB
+  ROM: [########            ] 40.1%     25.7KB/64.0KB
+
+Section Memory Usage:
+
+  LR_IROM1 (0x08000000): [########            ] 40.1%     25.7KB/64.0KB
+    - ER_IROM1 (0x08000000): [########            ] 40.1%     25.6KB/64.0KB
+    - RW_IRAM1 (0x20000000): [###                 ] 14.5%     2.9KB/20.0KB
+
+[ INFO ] start outputting files ...
+
+>> output hex file		[done]
+
+file path: "build/Target 1/Project.hex"
+
+>> output s19 file		[done]
+
+file path: "build/Target 1/Project.s19"
+
+[ DONE ] build successfully !, elapsed time 0:0:1
+
