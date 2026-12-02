@@ -3046,43 +3046,43 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       782        162          0          3         32       5108   bluetooth.o
-       320         42          0          6          0       4307   carboard.o
-      2506        274        553         16       1920      13710   carmenu.o
+       782        162          0          3         32       4800   bluetooth.o
+       320         42          0          6          0       4023   carboard.o
+      2506        274        553         16       1920      13134   carmenu.o
          0          0          0          0          0       4508   core_cm3.o
-        70          0          0          0          0        930   delay.o
-       442         64          0         12          0       3830   encoder.o
-       304         40          0         16          0       1360   key.o
-      7540        742          0          0        256      24460   laptrack.o
-        80         10          0          1          0       2394   led.o
-        88         12          0          0          0        523   main.o
-       670         30          0          3          0       5345   manual_control.o
-      1894        376        137         16          0       8517   menu.o
-       132         22          0          0          0     206927   misc.o
-       718         52          0          6          0       6933   motor.o
-       564         74          0          4          0       6664   mpu_softi2c.o
-      2114        120         25         17       1024      15061   oled.o
-         0          0       7897          0          0       1102   oled_data.o
-       188         20          0          1          0       2667   panelio.o
-       382         64          0          5         64      20561   serial.o
-        36          8        236          0       1024        820   startup_stm32f10x_md.o
-         0          0          0          0          0       1660   stm32f10x_adc.o
-       200         18          0          0          0       4116   stm32f10x_exti.o
-       286         36          0          0          0      10028   stm32f10x_flash.o
-       518         10          0          0          0      13243   stm32f10x_gpio.o
-        66          0          0          0          0       4255   stm32f10x_it.o
-       276         32          0         20          0      12998   stm32f10x_rcc.o
-       668         72          0          0          0      29208   stm32f10x_tim.o
-       442          6          0          0          0      11905   stm32f10x_usart.o
-       328         28          0         20          0      51853   system_stm32f10x.o
-       168         20          0          0          0       1869   track.o
-      9912        376          0         28        272      36578   track_control.o
-      1406         72          0          0         84       6871   trackimu.o
-       412         22          8          0          0       3791   tracksettings.o
-       180         10          0          0          0       1507   uart_drv.o
+        70          0          0          0          0        874   delay.o
+       442         64          0         12          0       3598   encoder.o
+       304         40          0         16          0       1300   key.o
+      7540        742          0          0        256      23508   laptrack.o
+        80         10          0          1          0       2218   led.o
+        88         12          0          0          0        495   main.o
+       670         30          0          3          0       5081   manual_control.o
+      1894        376        137         16          0       8053   menu.o
+       132         22          0          0          0     206743   misc.o
+       718         52          0          6          0       6513   motor.o
+       564         74          0          4          0       6240   mpu_softi2c.o
+      2114        120         25         17       1024      14313   oled.o
+         0          0       7897          0          0       1010   oled_data.o
+       188         20          0          1          0       2491   panelio.o
+       382         64          0          5         64      20209   serial.o
+        36          8        236          0       1024        792   startup_stm32f10x_md.o
+         0          0          0          0          0       1632   stm32f10x_adc.o
+       200         18          0          0          0       3964   stm32f10x_exti.o
+       286         36          0          0          0       9792   stm32f10x_flash.o
+       518         10          0          0          0      13011   stm32f10x_gpio.o
+        66          0          0          0          0       3955   stm32f10x_it.o
+       276         32          0         20          0      12806   stm32f10x_rcc.o
+       668         72          0          0          0      28700   stm32f10x_tim.o
+       442          6          0          0          0      11645   stm32f10x_usart.o
+       328         28          0         20          0      51557   system_stm32f10x.o
+       168         20          0          0          0       1749   track.o
+      9912        376          0         28        272      35270   track_control.o
+      1406         72          0          0         84       6547   trackimu.o
+       412         22          8          0          0       3579   tracksettings.o
+       180         10          0          0          0       1419   uart_drv.o
 
     ----------------------------------------------------------------------
-     33738       2814       8894        184       4676     525609   Object Totals
+     33738       2814       8894        184       4676     515529   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         46          0          6         10          0          0   (incl. Padding)
 
@@ -3158,8 +3158,8 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     39566       3044       8926        188       4676     513681   Grand Totals
-     39566       3044       8926        188       4676     513681   ELF Image Totals
+     39566       3044       8926        188       4676     503601   Grand Totals
+     39566       3044       8926        188       4676     503601   ELF Image Totals
      39566       3044       8926        188          0          0   ROM Totals
 
 ==============================================================================
