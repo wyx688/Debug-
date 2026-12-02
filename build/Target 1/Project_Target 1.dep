@@ -1001,11 +1001,11 @@ I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-I (Hardware\Encoder.h)(0x6B0C36CC)
-I (Hardware\Motor.h)(0x69EABC00)
+I (Hardware\Encoder.h)(0x6B0EE026)
+I (Hardware\Motor.h)(0x6B0EE026)
 I (Hardware\Track.h)(0x69EABC00)
 F (.\Hardware\CarBoard.h)(0x6B0D640D)()
-F (.\Hardware\CarMenu.c)(0x6B0EB2A5)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\carmenu.o" --omf_browse ".\build\target 1\carmenu.crf" --depend ".\build\target 1\carmenu.d")
+F (.\Hardware\CarMenu.c)(0x6B0EE026)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\carmenu.o" --omf_browse ".\build\target 1\carmenu.crf" --depend ".\build\target 1\carmenu.d")
 I (Hardware\CarBoard.h)(0x6B0D640D)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)
@@ -1037,22 +1037,22 @@ I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (Hardware\App_Config.h)(0x6B0C36CC)
 I (Hardware\Bluetooth.h)(0x6AE783B0)
-I (Hardware\Encoder.h)(0x6B0C36CC)
+I (Hardware\Encoder.h)(0x6B0EE026)
 I (Hardware\Key.h)(0x6AE92A7E)
 I (Hardware\Manual_Control.h)(0x69EABC00)
 I (Hardware\Car_Control.h)(0x6AF9B14E)
 I (Hardware\Track.h)(0x69EABC00)
 I (Hardware\y_mpu6050.h)(0x69EABC00)
-I (Hardware\Motor.h)(0x69EABC00)
+I (Hardware\Motor.h)(0x6B0EE026)
 I (Hardware\OLED.h)(0x6B0BC0BF)
 I (Hardware\OLED_Data.h)(0x6AE92A7E)
-I (Hardware\Track_Control.h)(0x6B0EB2A5)
-I (Hardware\LapTrack.h)(0x6B0EA99D)
+I (Hardware\Track_Control.h)(0x6B0EE026)
+I (Hardware\LapTrack.h)(0x6B0EE026)
 I (Hardware\TrackSettings.h)(0x6B0ABDD3)
 I (Hardware\Serial.h)(0x6B08489A)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x599ECD2C)
-F (.\Hardware\Track_Control.c)(0x6B0ECAF9)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\track_control.o" --omf_browse ".\build\target 1\track_control.crf" --depend ".\build\target 1\track_control.d")
-I (Hardware\Track_Control.h)(0x6B0EB2A5)
+F (.\Hardware\Track_Control.c)(0x6B0EE026)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\track_control.o" --omf_browse ".\build\target 1\track_control.crf" --depend ".\build\target 1\track_control.d")
+I (Hardware\Track_Control.h)(0x6B0EE026)
 I (Hardware\Car_Control.h)(0x6AF9B14E)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)
@@ -1086,12 +1086,13 @@ I (Hardware\Bluetooth.h)(0x6AE783B0)
 I (Hardware\Track.h)(0x69EABC00)
 I (Hardware\y_mpu6050.h)(0x69EABC00)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-I (Hardware\Encoder.h)(0x6B0C36CC)
-I (Hardware\Motor.h)(0x69EABC00)
+I (Hardware\Encoder.h)(0x6B0EE026)
+I (Hardware\Motor.h)(0x6B0EE026)
+I (Hardware\TrackSettings.h)(0x6B0ABDD3)
 I (Hardware\CarBoard.h)(0x6B0D640D)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x599ECD2C)
-F (.\Hardware\LapTrack.c)(0x6B0ECB22)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\laptrack.o" --omf_browse ".\build\target 1\laptrack.crf" --depend ".\build\target 1\laptrack.d")
-I (Hardware\LapTrack.h)(0x6B0EA99D)
+F (.\Hardware\LapTrack.c)(0x6B0EE026)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\laptrack.o" --omf_browse ".\build\target 1\laptrack.crf" --depend ".\build\target 1\laptrack.d")
+I (Hardware\LapTrack.h)(0x6B0EE026)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599ECD2E)
 I (Hardware\Track.h)(0x69EABC00)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
@@ -1121,13 +1122,13 @@ I (.\Library\stm32f10x_tim.h)(0x4D783BB4)
 I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
-I (Hardware\Encoder.h)(0x6B0C36CC)
+I (Hardware\Encoder.h)(0x6B0EE026)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-I (Hardware\Track_Control.h)(0x6B0EB2A5)
+I (Hardware\Track_Control.h)(0x6B0EE026)
 I (Hardware\Car_Control.h)(0x6AF9B14E)
 I (Hardware\Bluetooth.h)(0x6AE783B0)
 I (Hardware\y_mpu6050.h)(0x69EABC00)
-I (Hardware\Motor.h)(0x69EABC00)
+I (Hardware\Motor.h)(0x6B0EE026)
 I (D:\Keil_v5\ARM\ARMCC\include\math.h)(0x599ECD2E)
 I (D:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x599ECD2C)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x599ECD2C)
@@ -1162,8 +1163,8 @@ I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (D:\Keil_v5\ARM\ARMCC\include\stddef.h)(0x599ECD2C)
-F (.\Hardware\Track_Control.h)(0x6B0EB2A5)()
-F (.\Hardware\LapTrack.h)(0x6B0EA99D)()
+F (.\Hardware\Track_Control.h)(0x6B0EE026)()
+F (.\Hardware\LapTrack.h)(0x6B0EE026)()
 F (.\Hardware\Track.c)(0x6AE7077A)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\track.o" --omf_browse ".\build\target 1\track.crf" --depend ".\build\target 1\track.d")
 I (Hardware\Track.h)(0x69EABC00)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
@@ -1196,8 +1197,8 @@ I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (Hardware\App_Config.h)(0x6B0C36CC)
 F (.\Hardware\Track.h)(0x69EABC00)()
-F (.\Hardware\Encoder.c)(0x6B0C36CC)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\encoder.o" --omf_browse ".\build\target 1\encoder.crf" --depend ".\build\target 1\encoder.d")
-I (Hardware\Encoder.h)(0x6B0C36CC)
+F (.\Hardware\Encoder.c)(0x6B0EE026)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\encoder.o" --omf_browse ".\build\target 1\encoder.crf" --depend ".\build\target 1\encoder.d")
+I (Hardware\Encoder.h)(0x6B0EE026)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599ECD2E)
@@ -1227,9 +1228,9 @@ I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-F (.\Hardware\Encoder.h)(0x6B0C36CC)()
-F (.\Hardware\Motor.c)(0x6B0D4E36)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\motor.o" --omf_browse ".\build\target 1\motor.crf" --depend ".\build\target 1\motor.d")
-I (Hardware\Motor.h)(0x69EABC00)
+F (.\Hardware\Encoder.h)(0x6B0EE026)()
+F (.\Hardware\Motor.c)(0x6B0EE05D)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\motor.o" --omf_browse ".\build\target 1\motor.crf" --depend ".\build\target 1\motor.d")
+I (Hardware\Motor.h)(0x6B0EE026)
 I (.\Start\stm32f10x.h)(0x4D783CB4)
 I (.\Start\core_cm3.h)(0x4D523B58)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x599ECD2E)
@@ -1259,7 +1260,7 @@ I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-F (.\Hardware\Motor.h)(0x69EABC00)()
+F (.\Hardware\Motor.h)(0x6B0EE026)()
 F (.\Hardware\Manual_Control.c)(0x6AE77048)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\manual_control.o" --omf_browse ".\build\target 1\manual_control.crf" --depend ".\build\target 1\manual_control.d")
 I (Hardware\Manual_Control.h)(0x69EABC00)
 I (Hardware\Car_Control.h)(0x6AF9B14E)
@@ -1295,8 +1296,8 @@ I (Hardware\Bluetooth.h)(0x6AE783B0)
 I (Hardware\Track.h)(0x69EABC00)
 I (Hardware\y_mpu6050.h)(0x69EABC00)
 I (Hardware\App_Config.h)(0x6B0C36CC)
-I (Hardware\Encoder.h)(0x6B0C36CC)
-I (Hardware\Motor.h)(0x69EABC00)
+I (Hardware\Encoder.h)(0x6B0EE026)
+I (Hardware\Motor.h)(0x6B0EE026)
 F (.\Hardware\Manual_Control.h)(0x69EABC00)()
 F (.\Hardware\Uart_Drv.c)(0x6AE72180)(--c99 -c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I .\Start -I .\Library -I .\User -I .\System -I .\Hardware --no-multibyte-chars-I.\RTE\_Target_1-ID:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.0\Device\Include-ID:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="525" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o ".\build\target 1\uart_drv.o" --omf_browse ".\build\target 1\uart_drv.crf" --depend ".\build\target 1\uart_drv.d")
 I (Hardware\Uart_Drv.h)(0x6AE2DB30)
@@ -1466,7 +1467,7 @@ I (.\Library\stm32f10x_usart.h)(0x4D783BB4)
 I (.\Library\stm32f10x_wwdg.h)(0x4D783BB4)
 I (.\Library\misc.h)(0x4D783BB4)
 I (.\Hardware\Uart_Drv.h)(0x6AE2DB30)
-I (.\Hardware\Encoder.h)(0x6B0C36CC)
+I (.\Hardware\Encoder.h)(0x6B0EE026)
 I (.\Hardware\App_Config.h)(0x6B0C36CC)
 I (.\Hardware\Bluetooth.h)(0x6AE783B0)
 F (.\User\stm32f10x_it.h)(0x6AE2DB30)()

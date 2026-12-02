@@ -131,12 +131,11 @@ static void drawTrackPage(char *title)
     OLED_Update();
 }
 
-static void runTrackPage(char *title, uint8_t laps, uint8_t originalLine)
+static void runTrackPage(char *title, uint8_t laps, uint8_t mainCourse)
 {
     uint32_t sampleAt, displayAt, edgeAt = 0;
     uint8_t shown = 255U, bits = blackMask(), key;
     Car_ControlState_t line = {CAR_MODE_TRACK};
-    uint32_t period = originalLine ? LINE_PERIOD_MS : 5U;
     int logPage = -1;
     logNext = logCount = 0;
     Track_Ready();
@@ -146,29 +145,22 @@ static void runTrackPage(char *title, uint8_t laps, uint8_t originalLine)
     for (;;) {
         uint32_t now = CarBoard_Millis();
         Bluetooth_Command_t cmd;
-        if (originalLine && Track_Status() == LAP_RUNNING && now - edgeAt >= 3U) {
+        if (Track_Status() == LAP_RUNNING && now - edgeAt >= 3U) {
             edgeAt = now;
             bits = blackMask();
             Track_LineMark(now, bits);
             if (Track_Status() == LAP_RUNNING) Track_Control_Observe(&line, now, bits);
         }
-        if (now - sampleAt >= period) {
+        if (now - sampleAt >= LINE_PERIOD_MS) {
             bits = blackMask();
-            sampleAt += period;
-            if (now - sampleAt >= period) sampleAt = now;
-            if (originalLine) Track_LineMark(now, bits);
+            sampleAt += LINE_PERIOD_MS;
+            if (now - sampleAt >= LINE_PERIOD_MS) sampleAt = now;
+            Track_LineMark(now, bits);
             if (Track_Status() == LAP_RUNNING) {
-                Encoder_Sample_t sample;
-                if (originalLine) {
-                    Track_Control_RunMask(&line, now, bits);
-                    sample = line.Encoder;
-                    Track_ObserveLine(now, line.TrackState, &sample);
-                } else {
-                    sample = Encoder_GetSampleAndClear();
-                    Track_Step(now, bits, sample.LeftDelta, sample.RightDelta);
-                }
-                recordTrack(now, bits, sample.LeftDelta, sample.RightDelta,
-                            originalLine && (Track_Status() == LAP_LOST || Track_Status() == LAP_ENCODER));
+                Track_Control_RunMask(&line, now, bits);
+                Track_ObserveLine(now, line.TrackState, &line.Encoder);
+                recordTrack(now, bits, line.Encoder.LeftDelta, line.Encoder.RightDelta,
+                            Track_Status() == LAP_LOST || Track_Status() == LAP_ENCODER);
             }
         }
         cmd = readCommand(now);
@@ -195,18 +187,12 @@ static void runTrackPage(char *title, uint8_t laps, uint8_t originalLine)
             CarBoard_BeepFor(0);
         } else if (Track_Status() != LAP_RUNNING && (key == 1 || cmd == BT_CMD_TRACK_MODE)) {
             bits = blackMask();
-            if (originalLine) {
-                Track_Control_Reset(&line);
-                Track_BeginRun(now, bits, laps);
-                Track_LineMark(now, bits);
-            } else {
-                Encoder_Clear();
-                Track_Start(now, bits, laps, TrackSettings_Speed());
-            }
+            Track_Control_Reset(&line, mainCourse ? TRACK_SPEED_DEFAULT : TrackSettings_Speed());
+            Track_BeginRun(now, bits, laps, mainCourse);
+            Track_LineMark(now, bits);
             logNext = logCount = 0;
-            if (!originalLine) recordTrack(now, bits, 0, 0, 0);
             CarBoard_BeepFor(START_BEEP_MS);
-            sampleAt = originalLine ? now - period : now;
+            sampleAt = now - LINE_PERIOD_MS;
             displayAt = now - 100U;
         }
         if (logPage < 0 && now - displayAt >= 100U) {

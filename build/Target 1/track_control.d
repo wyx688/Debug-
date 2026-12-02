@@ -36,5 +36,6 @@
 .\build\target 1\track_control.o: Hardware\App_Config.h
 .\build\target 1\track_control.o: Hardware\Encoder.h
 .\build\target 1\track_control.o: Hardware\Motor.h
+.\build\target 1\track_control.o: Hardware\TrackSettings.h
 .\build\target 1\track_control.o: Hardware\CarBoard.h
 .\build\target 1\track_control.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h

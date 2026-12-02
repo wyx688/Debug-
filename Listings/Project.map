@@ -389,19 +389,15 @@ Section Cross References
     carmenu.o(i.runTrackPage) refers to track_control.o(i.Track_Control_Observe) for Track_Control_Observe
     carmenu.o(i.runTrackPage) refers to track_control.o(i.Track_Control_RunMask) for Track_Control_RunMask
     carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_ObserveLine) for Track_ObserveLine
-    carmenu.o(i.runTrackPage) refers to encoder.o(i.Encoder_GetSampleAndClear) for Encoder_GetSampleAndClear
-    carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_Step) for Track_Step
     carmenu.o(i.runTrackPage) refers to carmenu.o(i.recordTrack) for recordTrack
     carmenu.o(i.runTrackPage) refers to carmenu.o(i.readCommand) for readCommand
     carmenu.o(i.runTrackPage) refers to key.o(i.Key_GetNum) for Key_GetNum
     carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_Halt) for Track_Halt
     carmenu.o(i.runTrackPage) refers to carboard.o(i.CarBoard_BeepFor) for CarBoard_BeepFor
     carmenu.o(i.runTrackPage) refers to carmenu.o(i.showTrackLog) for showTrackLog
+    carmenu.o(i.runTrackPage) refers to tracksettings.o(i.TrackSettings_Speed) for TrackSettings_Speed
     carmenu.o(i.runTrackPage) refers to track_control.o(i.Track_Control_Reset) for Track_Control_Reset
     carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_BeginRun) for Track_BeginRun
-    carmenu.o(i.runTrackPage) refers to encoder.o(i.Encoder_Clear) for Encoder_Clear
-    carmenu.o(i.runTrackPage) refers to tracksettings.o(i.TrackSettings_Speed) for TrackSettings_Speed
-    carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_Start) for Track_Start
     carmenu.o(i.runTrackPage) refers to laptrack.o(i.Track_Time) for Track_Time
     carmenu.o(i.runTrackPage) refers to carmenu.o(i.drawSensors) for drawSensors
     carmenu.o(i.runTrackPage) refers to oled.o(i.OLED_ClearArea) for OLED_ClearArea
@@ -460,8 +456,9 @@ Section Cross References
     track_control.o(i.Track_CheckGap) refers to track_control.o(.data) for g_TrackForceCenterDirection
     track_control.o(i.Track_ClearSteering) refers to track_control.o(.data) for g_TrackForceCenterDirection
     track_control.o(i.Track_Control_ForwardDeltas) refers to track_control.o(.bss) for route
-    track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_SingleOffset) for Track_SingleOffset
+    track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_ProbeOffset) for Track_ProbeOffset
     track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Ring_Observe) for Ring_Observe
+    track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_FollowBase) for Track_FollowBase
     track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_CorrectProbe) for Track_CorrectProbe
     track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_ClearSteering) for Track_ClearSteering
     track_control.o(i.Track_Control_Observe) refers to track_control.o(i.Track_SetPwm) for Track_SetPwm
@@ -471,14 +468,14 @@ Section Cross References
     track_control.o(i.Track_Control_OnMainLine) refers to track_control.o(.bss) for gap
     track_control.o(i.Track_Control_Reset) refers to memseta.o(.text) for __aeabi_memclr4
     track_control.o(i.Track_Control_Reset) refers to encoder.o(i.Encoder_Clear) for Encoder_Clear
-    track_control.o(i.Track_Control_Reset) refers to track_control.o(.data) for g_TrackForceCenterDirection
+    track_control.o(i.Track_Control_Reset) refers to track_control.o(.data) for cruisePwm
     track_control.o(i.Track_Control_Reset) refers to track_control.o(.bss) for route
     track_control.o(i.Track_Control_RouteStatus) refers to track_control.o(.bss) for route
     track_control.o(i.Track_Control_Run) refers to track.o(i.Track_ReadSensors) for Track_ReadSensors
     track_control.o(i.Track_Control_Run) refers to track_control.o(i.Track_IsBlack) for Track_IsBlack
     track_control.o(i.Track_Control_Run) refers to carboard.o(i.CarBoard_Millis) for CarBoard_Millis
     track_control.o(i.Track_Control_Run) refers to track_control.o(i.Track_Control_RunMask) for Track_Control_RunMask
-    track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_SingleOffset) for Track_SingleOffset
+    track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_ProbeOffset) for Track_ProbeOffset
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_Control_Observe) for Track_Control_Observe
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_SampleEncoder) for Track_SampleEncoder
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Ring_Fail) for Ring_Fail
@@ -487,10 +484,13 @@ Section Cross References
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_CorrectProbe) for Track_CorrectProbe
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_SetPwm) for Track_SetPwm
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_Stop) for Track_Stop
+    track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_FollowBase) for Track_FollowBase
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(i.Track_UpdatePid) for Track_UpdatePid
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(.bss) for route
     track_control.o(i.Track_Control_RunMask) refers to track_control.o(.data) for g_TrackForceCenterDirection
     track_control.o(i.Track_CorrectProbe) refers to track_control.o(i.Track_SetPwm) for Track_SetPwm
+    track_control.o(i.Track_FollowBase) refers to track_control.o(.data) for cruisePwm
+    track_control.o(i.Track_ProbeOffset) refers to track_control.o(.bss) for gap
     track_control.o(i.Track_RunJunction) refers to track_control.o(i.Ring_Fail) for Ring_Fail
     track_control.o(i.Track_RunJunction) refers to track_control.o(i.Track_EncoderSign) for Track_EncoderSign
     track_control.o(i.Track_RunJunction) refers to track_control.o(i.Ring_Limit) for Ring_Limit
@@ -505,6 +505,7 @@ Section Cross References
     track_control.o(i.Track_SampleEncoder) refers to encoder.o(i.Encoder_GetSampleAndClear) for Encoder_GetSampleAndClear
     track_control.o(i.Track_SetPwm) refers to track_control.o(i.Track_ClampCommand) for Track_ClampCommand
     track_control.o(i.Track_SetPwm) refers to motor.o(i.Motor_SetSpeed) for Motor_SetSpeed
+    track_control.o(i.Track_SetPwm) refers to track_control.o(.bss) for gap
     track_control.o(i.Track_Stop) refers to motor.o(i.Motor_Stop) for Motor_Stop
     laptrack.o(i.Track_BeginRun) refers to laptrack.o(i.Track_Ready) for Track_Ready
     laptrack.o(i.Track_BeginRun) refers to laptrack.o(i.wideBar) for wideBar
@@ -513,48 +514,21 @@ Section Cross References
     laptrack.o(i.Track_Halt) refers to motor.o(i.Motor_Stop) for Motor_Stop
     laptrack.o(i.Track_Halt) refers to laptrack.o(.bss) for run
     laptrack.o(i.Track_Laps) refers to laptrack.o(.bss) for run
+    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.checkMainCourseMark) for checkMainCourseMark
     laptrack.o(i.Track_LineMark) refers to laptrack.o(i.wideBar) for wideBar
-    laptrack.o(i.Track_LineMark) refers to fadd.o(.text) for __aeabi_fsub
-    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.inReturnSection) for inReturnSection
-    laptrack.o(i.Track_LineMark) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
-    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.nearLaunch) for nearLaunch
-    laptrack.o(i.Track_LineMark) refers to track_control.o(i.Track_Control_RouteStatus) for Track_Control_RouteStatus
-    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.lineCrossing) for lineCrossing
-    laptrack.o(i.Track_LineMark) refers to fmul.o(.text) for __aeabi_fmul
-    laptrack.o(i.Track_LineMark) refers to cfcmple.o(.text) for __aeabi_cfcmple
-    laptrack.o(i.Track_LineMark) refers to track_control.o(i.Track_Control_OnMainLine) for Track_Control_OnMainLine
-    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.stop) for stop
+    laptrack.o(i.Track_LineMark) refers to laptrack.o(i.checkLap) for checkLap
     laptrack.o(i.Track_LineMark) refers to laptrack.o(.bss) for run
     laptrack.o(i.Track_Motion) refers to laptrack.o(.bss) for run
     laptrack.o(i.Track_ObserveLine) refers to track_control.o(i.Track_Control_RouteStatus) for Track_Control_RouteStatus
     laptrack.o(i.Track_ObserveLine) refers to track_control.o(i.Track_Control_ForwardDeltas) for Track_Control_ForwardDeltas
+    laptrack.o(i.Track_ObserveLine) refers to laptrack.o(i.stop) for stop
     laptrack.o(i.Track_ObserveLine) refers to laptrack.o(i.updatePosition) for updatePosition
     laptrack.o(i.Track_ObserveLine) refers to laptrack.o(i.lineProgress) for lineProgress
-    laptrack.o(i.Track_ObserveLine) refers to laptrack.o(i.stop) for stop
     laptrack.o(i.Track_ObserveLine) refers to laptrack.o(.bss) for run
     laptrack.o(i.Track_Ready) refers to memseta.o(.text) for __aeabi_memclr4
     laptrack.o(i.Track_Ready) refers to motor.o(i.Motor_Stop) for Motor_Stop
     laptrack.o(i.Track_Ready) refers to laptrack.o(.bss) for run
-    laptrack.o(i.Track_Start) refers to laptrack.o(i.Track_BeginRun) for Track_BeginRun
-    laptrack.o(i.Track_Start) refers to laptrack.o(i.wideBar) for wideBar
-    laptrack.o(i.Track_Start) refers to motor.o(i.Motor_SetSpeed) for Motor_SetSpeed
-    laptrack.o(i.Track_Start) refers to laptrack.o(.bss) for run
     laptrack.o(i.Track_Status) refers to laptrack.o(.bss) for run
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.wideBar) for wideBar
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.updatePosition) for updatePosition
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.stop) for stop
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.checkLap) for checkLap
-    laptrack.o(i.Track_Step) refers to fadd.o(.text) for __aeabi_fsub
-    laptrack.o(i.Track_Step) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
-    laptrack.o(i.Track_Step) refers to motor.o(i.Motor_SetSpeed) for Motor_SetSpeed
-    laptrack.o(i.Track_Step) refers to fflti.o(.text) for __aeabi_i2f
-    laptrack.o(i.Track_Step) refers to fmul.o(.text) for __aeabi_fmul
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.turn) for turn
-    laptrack.o(i.Track_Step) refers to cfcmple.o(.text) for __aeabi_cfcmple
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.maneuver) for maneuver
-    laptrack.o(i.Track_Step) refers to laptrack.o(.bss) for run
-    laptrack.o(i.Track_Step) refers to fdiv.o(.text) for __aeabi_fdiv
-    laptrack.o(i.Track_Step) refers to laptrack.o(i.followCorrection) for followCorrection
     laptrack.o(i.Track_Time) refers to laptrack.o(.bss) for run
     laptrack.o(i.checkLap) refers to fmul.o(.text) for __aeabi_fmul
     laptrack.o(i.checkLap) refers to fadd.o(.text) for __aeabi_fadd
@@ -562,6 +536,18 @@ Section Cross References
     laptrack.o(i.checkLap) refers to cfcmple.o(.text) for __aeabi_cfcmple
     laptrack.o(i.checkLap) refers to laptrack.o(i.stop) for stop
     laptrack.o(i.checkLap) refers to laptrack.o(.bss) for run
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(i.wideBar) for wideBar
+    laptrack.o(i.checkMainCourseMark) refers to fadd.o(.text) for __aeabi_fsub
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(i.inReturnSection) for inReturnSection
+    laptrack.o(i.checkMainCourseMark) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(i.nearLaunch) for nearLaunch
+    laptrack.o(i.checkMainCourseMark) refers to track_control.o(i.Track_Control_RouteStatus) for Track_Control_RouteStatus
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(i.lineCrossing) for lineCrossing
+    laptrack.o(i.checkMainCourseMark) refers to fmul.o(.text) for __aeabi_fmul
+    laptrack.o(i.checkMainCourseMark) refers to cfcmple.o(.text) for __aeabi_cfcmple
+    laptrack.o(i.checkMainCourseMark) refers to track_control.o(i.Track_Control_OnMainLine) for Track_Control_OnMainLine
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(i.stop) for stop
+    laptrack.o(i.checkMainCourseMark) refers to laptrack.o(.bss) for run
     laptrack.o(i.finishAfterIslands) refers to laptrack.o(i.inReturnSection) for inReturnSection
     laptrack.o(i.finishAfterIslands) refers to fadd.o(.text) for __aeabi_fsub
     laptrack.o(i.finishAfterIslands) refers to fdiv.o(.text) for __aeabi_fdiv
@@ -569,12 +555,6 @@ Section Cross References
     laptrack.o(i.finishAfterIslands) refers to cfcmple.o(.text) for __aeabi_cfcmple
     laptrack.o(i.finishAfterIslands) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
     laptrack.o(i.finishAfterIslands) refers to laptrack.o(.bss) for bar
-    laptrack.o(i.followCorrection) refers to ffltui.o(.text) for __aeabi_ui2f
-    laptrack.o(i.followCorrection) refers to fadd.o(.text) for __aeabi_fadd
-    laptrack.o(i.followCorrection) refers to fmul.o(.text) for __aeabi_fmul
-    laptrack.o(i.followCorrection) refers to fdiv.o(.text) for __aeabi_fdiv
-    laptrack.o(i.followCorrection) refers to ffixi.o(.text) for __aeabi_f2iz
-    laptrack.o(i.followCorrection) refers to laptrack.o(.bss) for run
     laptrack.o(i.inReturnSection) refers to fmul.o(.text) for __aeabi_fmul
     laptrack.o(i.inReturnSection) refers to fadd.o(.text) for __aeabi_fsub
     laptrack.o(i.inReturnSection) refers to cfcmple.o(.text) for __aeabi_cfcmple
@@ -597,15 +577,12 @@ Section Cross References
     laptrack.o(i.lineProgress) refers to fdiv.o(.text) for __aeabi_fdiv
     laptrack.o(i.lineProgress) refers to cfcmple.o(.text) for __aeabi_cfcmple
     laptrack.o(i.lineProgress) refers to laptrack.o(.bss) for run
-    laptrack.o(i.maneuver) refers to laptrack.o(.bss) for run
     laptrack.o(i.nearLaunch) refers to fmul.o(.text) for __aeabi_fmul
     laptrack.o(i.nearLaunch) refers to fadd.o(.text) for __aeabi_fadd
     laptrack.o(i.nearLaunch) refers to cfcmple.o(.text) for __aeabi_cfcmple
     laptrack.o(i.nearLaunch) refers to laptrack.o(.bss) for run
     laptrack.o(i.stop) refers to motor.o(i.Motor_Stop) for Motor_Stop
     laptrack.o(i.stop) refers to laptrack.o(.bss) for run
-    laptrack.o(i.turn) refers to motor.o(i.Motor_SetSpeed) for Motor_SetSpeed
-    laptrack.o(i.turn) refers to laptrack.o(.bss) for run
     laptrack.o(i.updatePosition) refers to fflti.o(.text) for __aeabi_i2f
     laptrack.o(i.updatePosition) refers to fmul.o(.text) for __aeabi_fmul
     laptrack.o(i.updatePosition) refers to fadd.o(.text) for __aeabi_fadd
@@ -898,8 +875,6 @@ Section Cross References
     ddiv.o(.text) refers to depilogue.o(.text) for _double_round
     fflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     fflti.o(.text) refers to fepilogue.o(.text) for _float_epilogue
-    ffltui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
-    ffltui.o(.text) refers to fepilogue.o(.text) for _float_epilogue
     dflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
     dflti.o(.text) refers to depilogue.o(.text) for _double_epilogue
     dfltui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
@@ -988,6 +963,7 @@ Section Cross References
     poly.o(i.__kernel_poly) refers to dmul.o(.text) for __aeabi_dmul
     poly.o(i.__kernel_poly) refers to dadd.o(.text) for __aeabi_dadd
     init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    ffltui.o(.text) refers to fepilogue.o(.text) for _float_epilogue
 
 
 ==============================================================================
@@ -1483,25 +1459,25 @@ Image Symbol Table
     ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
     ../clib/microlib/errno.c                 0x00000000   Number         0  errno.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
-    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
     ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
-    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
-    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
     ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
     ../clib/microlib/string/strcmp.c         0x00000000   Number         0  strcmp.o ABSOLUTE
     ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
@@ -1512,26 +1488,26 @@ Image Symbol Table
     ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
     ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
-    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixi.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixi.o ABSOLUTE
     ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixui.o ABSOLUTE
-    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixi.o ABSOLUTE
-    ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  dfltui.o ABSOLUTE
     ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
-    ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  fflti.o ABSOLUTE
     ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
-    ../fplib/microlib/fprnd.c                0x00000000   Number         0  frnd.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
     ../fplib/microlib/fprnd.c                0x00000000   Number         0  drnd.o ABSOLUTE
+    ../fplib/microlib/fprnd.c                0x00000000   Number         0  frnd.o ABSOLUTE
     ../fplib/microlib/fpscalb.c              0x00000000   Number         0  fscalb.o ABSOLUTE
     ../fplib/microlib/fpscalb.c              0x00000000   Number         0  dscalb.o ABSOLUTE
-    ../mathlib/atan.c                        0x00000000   Number         0  atan_x.o ABSOLUTE
     ../mathlib/atan.c                        0x00000000   Number         0  atan.o ABSOLUTE
+    ../mathlib/atan.c                        0x00000000   Number         0  atan_x.o ABSOLUTE
     ../mathlib/atan2.c                       0x00000000   Number         0  atan2_x.o ABSOLUTE
     ../mathlib/atan2.c                       0x00000000   Number         0  atan2.o ABSOLUTE
-    ../mathlib/cosf.c                        0x00000000   Number         0  cosf.o ABSOLUTE
     ../mathlib/cosf.c                        0x00000000   Number         0  cosf_x.o ABSOLUTE
+    ../mathlib/cosf.c                        0x00000000   Number         0  cosf.o ABSOLUTE
     ../mathlib/dunder.c                      0x00000000   Number         0  dunder.o ABSOLUTE
     ../mathlib/fpclassify.c                  0x00000000   Number         0  fpclassify.o ABSOLUTE
     ../mathlib/fpclassifyf.c                 0x00000000   Number         0  fpclassifyf.o ABSOLUTE
@@ -1620,23 +1596,23 @@ Image Symbol Table
     .text                                    0x08000466   Section        0  dmul.o(.text)
     .text                                    0x0800054a   Section        0  ddiv.o(.text)
     .text                                    0x08000628   Section        0  fflti.o(.text)
-    .text                                    0x0800063a   Section        0  ffltui.o(.text)
-    .text                                    0x08000644   Section        0  ffixi.o(.text)
-    .text                                    0x08000678   Section       48  cdrcmple.o(.text)
-    .text                                    0x080006a8   Section       20  cfcmple.o(.text)
-    .text                                    0x080006bc   Section       20  cfrcmple.o(.text)
-    .text                                    0x080006d0   Section        0  uidiv.o(.text)
-    .text                                    0x080006fc   Section        0  uldiv.o(.text)
-    .text                                    0x0800075e   Section        0  llshl.o(.text)
-    .text                                    0x0800077c   Section        0  llushr.o(.text)
-    .text                                    0x0800079c   Section        0  llsshr.o(.text)
-    .text                                    0x080007c0   Section        0  fepilogue.o(.text)
-    .text                                    0x080007c0   Section        0  iusefp.o(.text)
-    .text                                    0x0800082e   Section        0  frnd.o(.text)
-    .text                                    0x0800086a   Section        0  depilogue.o(.text)
-    .text                                    0x08000924   Section        0  dfixul.o(.text)
-    .text                                    0x08000954   Section       36  init.o(.text)
-    .text                                    0x08000978   Section        0  fscalb.o(.text)
+    .text                                    0x0800063a   Section        0  ffixi.o(.text)
+    .text                                    0x0800066c   Section       48  cdrcmple.o(.text)
+    .text                                    0x0800069c   Section       20  cfcmple.o(.text)
+    .text                                    0x080006b0   Section       20  cfrcmple.o(.text)
+    .text                                    0x080006c4   Section        0  uidiv.o(.text)
+    .text                                    0x080006f0   Section        0  uldiv.o(.text)
+    .text                                    0x08000752   Section        0  llshl.o(.text)
+    .text                                    0x08000770   Section        0  llushr.o(.text)
+    .text                                    0x08000790   Section        0  llsshr.o(.text)
+    .text                                    0x080007b4   Section        0  iusefp.o(.text)
+    .text                                    0x080007b4   Section        0  fepilogue.o(.text)
+    .text                                    0x08000822   Section        0  frnd.o(.text)
+    .text                                    0x0800085e   Section        0  depilogue.o(.text)
+    .text                                    0x08000918   Section        0  dfixul.o(.text)
+    .text                                    0x08000948   Section       36  init.o(.text)
+    .text                                    0x0800096c   Section        0  fscalb.o(.text)
+    .text                                    0x08000984   Section        0  ffltui.o(.text)
     i.Bluetooth_ClearCommand                 0x08000990   Section        0  bluetooth.o(i.Bluetooth_ClearCommand)
     i.Bluetooth_DecodeCommand                0x0800099c   Section        0  bluetooth.o(i.Bluetooth_DecodeCommand)
     Bluetooth_DecodeCommand                  0x0800099d   Thumb Code   178  bluetooth.o(i.Bluetooth_DecodeCommand)
@@ -1831,176 +1807,172 @@ Image Symbol Table
     i.TrackSettings_Save                     0x0800339c   Section        0  tracksettings.o(i.TrackSettings_Save)
     i.TrackSettings_Speed                    0x0800346c   Section        0  tracksettings.o(i.TrackSettings_Speed)
     i.Track_BeginRun                         0x0800348c   Section        0  laptrack.o(i.Track_BeginRun)
-    i.Track_CheckGap                         0x080034c8   Section        0  track_control.o(i.Track_CheckGap)
-    Track_CheckGap                           0x080034c9   Thumb Code  1256  track_control.o(i.Track_CheckGap)
-    i.Track_ClampCommand                     0x080039b4   Section        0  track_control.o(i.Track_ClampCommand)
-    Track_ClampCommand                       0x080039b5   Thumb Code    28  track_control.o(i.Track_ClampCommand)
-    i.Track_ClearSteering                    0x080039d4   Section        0  track_control.o(i.Track_ClearSteering)
-    Track_ClearSteering                      0x080039d5   Thumb Code    22  track_control.o(i.Track_ClearSteering)
-    i.Track_Control_ForwardDeltas            0x080039f8   Section        0  track_control.o(i.Track_Control_ForwardDeltas)
-    i.Track_Control_Observe                  0x08003a30   Section        0  track_control.o(i.Track_Control_Observe)
-    i.Track_Control_OnMainLine               0x08003be0   Section        0  track_control.o(i.Track_Control_OnMainLine)
-    i.Track_Control_Reset                    0x08003c04   Section        0  track_control.o(i.Track_Control_Reset)
-    i.Track_Control_RouteStatus              0x08003c5c   Section        0  track_control.o(i.Track_Control_RouteStatus)
-    i.Track_Control_RunMask                  0x08003c94   Section        0  track_control.o(i.Track_Control_RunMask)
-    i.Track_CorrectProbe                     0x08004104   Section        0  track_control.o(i.Track_CorrectProbe)
-    Track_CorrectProbe                       0x08004105   Thumb Code   100  track_control.o(i.Track_CorrectProbe)
-    i.Track_EncoderSign                      0x08004168   Section        0  track_control.o(i.Track_EncoderSign)
-    Track_EncoderSign                        0x08004169   Thumb Code    36  track_control.o(i.Track_EncoderSign)
-    i.Track_Halt                             0x0800418c   Section        0  laptrack.o(i.Track_Halt)
-    i.Track_Init                             0x080041ac   Section        0  track.o(i.Track_Init)
-    i.Track_Laps                             0x080041ec   Section        0  laptrack.o(i.Track_Laps)
-    i.Track_LineMark                         0x080041f8   Section        0  laptrack.o(i.Track_LineMark)
-    i.Track_Motion                           0x0800454c   Section        0  laptrack.o(i.Track_Motion)
-    i.Track_ObserveLine                      0x08004558   Section        0  laptrack.o(i.Track_ObserveLine)
-    i.Track_ReadPin                          0x080045e4   Section        0  track.o(i.Track_ReadPin)
-    Track_ReadPin                            0x080045e5   Thumb Code    16  track.o(i.Track_ReadPin)
-    i.Track_ReadSensors                      0x080045f4   Section        0  track.o(i.Track_ReadSensors)
-    i.Track_Ready                            0x0800464c   Section        0  laptrack.o(i.Track_Ready)
-    i.Track_RunJunction                      0x0800466c   Section        0  track_control.o(i.Track_RunJunction)
-    Track_RunJunction                        0x0800466d   Thumb Code  1414  track_control.o(i.Track_RunJunction)
-    i.Track_SampleEncoder                    0x08004bf8   Section        0  track_control.o(i.Track_SampleEncoder)
-    Track_SampleEncoder                      0x08004bf9   Thumb Code    74  track_control.o(i.Track_SampleEncoder)
-    i.Track_SetPwm                           0x08004c42   Section        0  track_control.o(i.Track_SetPwm)
-    Track_SetPwm                             0x08004c43   Thumb Code    86  track_control.o(i.Track_SetPwm)
-    i.Track_SingleOffset                     0x08004c98   Section        0  track_control.o(i.Track_SingleOffset)
-    Track_SingleOffset                       0x08004c99   Thumb Code    42  track_control.o(i.Track_SingleOffset)
-    i.Track_Start                            0x08004cc4   Section        0  laptrack.o(i.Track_Start)
-    i.Track_Status                           0x08004cf8   Section        0  laptrack.o(i.Track_Status)
-    i.Track_Step                             0x08004d04   Section        0  laptrack.o(i.Track_Step)
-    i.Track_Stop                             0x080051a4   Section        0  track_control.o(i.Track_Stop)
-    Track_Stop                               0x080051a5   Thumb Code    24  track_control.o(i.Track_Stop)
-    i.Track_Time                             0x080051bc   Section        0  laptrack.o(i.Track_Time)
-    i.Track_UpdatePid                        0x080051d8   Section        0  track_control.o(i.Track_UpdatePid)
-    Track_UpdatePid                          0x080051d9   Thumb Code    76  track_control.o(i.Track_UpdatePid)
-    i.UART2_Bluetooth_Init                   0x08005228   Section        0  uart_drv.o(i.UART2_Bluetooth_Init)
-    i.UART_InitCommon                        0x0800529c   Section        0  uart_drv.o(i.UART_InitCommon)
-    UART_InitCommon                          0x0800529d   Thumb Code    64  uart_drv.o(i.UART_InitCommon)
-    i.USART3_IRQHandler                      0x080052dc   Section        0  serial.o(i.USART3_IRQHandler)
-    i.USART_Cmd                              0x08005344   Section        0  stm32f10x_usart.o(i.USART_Cmd)
-    i.USART_GetFlagStatus                    0x0800535c   Section        0  stm32f10x_usart.o(i.USART_GetFlagStatus)
-    i.USART_GetITStatus                      0x08005376   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
-    i.USART_ITConfig                         0x080053ca   Section        0  stm32f10x_usart.o(i.USART_ITConfig)
-    i.USART_Init                             0x08005414   Section        0  stm32f10x_usart.o(i.USART_Init)
-    i.USART_ReceiveData                      0x080054ec   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
-    i.USART_SendData                         0x080054f6   Section        0  stm32f10x_usart.o(i.USART_SendData)
-    i.UsageFault_Handler                     0x080054fe   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
-    i.__0vsprintf                            0x08005504   Section        0  printfa.o(i.__0vsprintf)
-    i.__ARM_fpclassifyf                      0x08005528   Section        0  fpclassifyf.o(i.__ARM_fpclassifyf)
-    i.__mathlib_flt_infnan                   0x0800554e   Section        0  funder.o(i.__mathlib_flt_infnan)
-    i.__mathlib_flt_invalid                  0x08005554   Section        0  funder.o(i.__mathlib_flt_invalid)
-    i.__mathlib_flt_underflow                0x0800555c   Section        0  funder.o(i.__mathlib_flt_underflow)
-    i.__mathlib_rredf2                       0x08005568   Section        0  rredf.o(i.__mathlib_rredf2)
-    i.__scatterload_copy                     0x080056d0   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x080056de   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x080056e0   Section       14  handlers.o(i.__scatterload_zeroinit)
-    i.__set_errno                            0x080056f0   Section        0  errno.o(i.__set_errno)
-    i._fp_digits                             0x080056fc   Section        0  printfa.o(i._fp_digits)
-    _fp_digits                               0x080056fd   Thumb Code   366  printfa.o(i._fp_digits)
-    i._printf_core                           0x08005880   Section        0  printfa.o(i._printf_core)
-    _printf_core                             0x08005881   Thumb Code  1744  printfa.o(i._printf_core)
-    i._printf_post_padding                   0x08005f5c   Section        0  printfa.o(i._printf_post_padding)
-    _printf_post_padding                     0x08005f5d   Thumb Code    36  printfa.o(i._printf_post_padding)
-    i._printf_pre_padding                    0x08005f80   Section        0  printfa.o(i._printf_pre_padding)
-    _printf_pre_padding                      0x08005f81   Thumb Code    46  printfa.o(i._printf_pre_padding)
-    i._sputc                                 0x08005fae   Section        0  printfa.o(i._sputc)
-    _sputc                                   0x08005faf   Thumb Code    10  printfa.o(i._sputc)
-    i.blackMask                              0x08005fb8   Section        0  carmenu.o(i.blackMask)
-    blackMask                                0x08005fb9   Thumb Code    50  carmenu.o(i.blackMask)
-    i.checkLap                               0x08005fec   Section        0  laptrack.o(i.checkLap)
-    checkLap                                 0x08005fed   Thumb Code   228  laptrack.o(i.checkLap)
-    i.cosf                                   0x080060e4   Section        0  cosf.o(i.cosf)
-    i.drawRow                                0x08006260   Section        0  menu.o(i.drawRow)
-    drawRow                                  0x08006261   Thumb Code    66  menu.o(i.drawRow)
-    i.drawSensors                            0x080062a2   Section        0  carmenu.o(i.drawSensors)
-    drawSensors                              0x080062a3   Thumb Code    60  carmenu.o(i.drawSensors)
-    i.drawTrackPage                          0x080062e0   Section        0  carmenu.o(i.drawTrackPage)
-    drawTrackPage                            0x080062e1   Thumb Code    74  carmenu.o(i.drawTrackPage)
-    i.finishAfterIslands                     0x08006348   Section        0  laptrack.o(i.finishAfterIslands)
-    finishAfterIslands                       0x08006349   Thumb Code   130  laptrack.o(i.finishAfterIslands)
-    i.followCorrection                       0x080063e0   Section        0  laptrack.o(i.followCorrection)
-    followCorrection                         0x080063e1   Thumb Code   192  laptrack.o(i.followCorrection)
-    i.inReturnSection                        0x080064b0   Section        0  laptrack.o(i.inReturnSection)
-    inReturnSection                          0x080064b1   Thumb Code    86  laptrack.o(i.inReturnSection)
-    i.latest                                 0x08006514   Section        0  tracksettings.o(i.latest)
-    latest                                   0x08006515   Thumb Code    70  tracksettings.o(i.latest)
-    i.lineCrossing                           0x08006560   Section        0  laptrack.o(i.lineCrossing)
-    lineCrossing                             0x08006561   Thumb Code   486  laptrack.o(i.lineCrossing)
-    i.lineProgress                           0x08006788   Section        0  laptrack.o(i.lineProgress)
-    lineProgress                             0x08006789   Thumb Code   346  laptrack.o(i.lineProgress)
-    i.main                                   0x0800691c   Section        0  main.o(i.main)
-    i.maneuver                               0x08006984   Section        0  laptrack.o(i.maneuver)
-    maneuver                                 0x08006985   Thumb Code    42  laptrack.o(i.maneuver)
-    i.menu1                                  0x080069b4   Section        0  menu.o(i.menu1)
-    i.menu2_LED                              0x080069c8   Section        0  menu.o(i.menu2_LED)
-    i.menu2_func                             0x08006b04   Section        0  menu.o(i.menu2_func)
-    i.menu2_message                          0x08006b64   Section        0  menu.o(i.menu2_message)
-    i.nearLaunch                             0x08006c54   Section        0  laptrack.o(i.nearLaunch)
-    nearLaunch                               0x08006c55   Thumb Code    68  laptrack.o(i.nearLaunch)
-    i.oledConfigure                          0x08006ca4   Section        0  oled.o(i.oledConfigure)
-    oledConfigure                            0x08006ca5   Thumb Code    22  oled.o(i.oledConfigure)
-    i.oledIdle                               0x08006cc4   Section        0  oled.o(i.oledIdle)
-    oledIdle                                 0x08006cc5   Thumb Code    34  oled.o(i.oledIdle)
-    i.oledReleaseBus                         0x08006cec   Section        0  oled.o(i.oledReleaseBus)
-    oledReleaseBus                           0x08006ced   Thumb Code    96  oled.o(i.oledReleaseBus)
-    i.oledSendByte                           0x08006d50   Section        0  oled.o(i.oledSendByte)
-    oledSendByte                             0x08006d51   Thumb Code   118  oled.o(i.oledSendByte)
-    i.oledStop                               0x08006dcc   Section        0  oled.o(i.oledStop)
-    oledStop                                 0x08006dcd   Thumb Code    46  oled.o(i.oledStop)
-    i.oledWrite                              0x08006dfc   Section        0  oled.o(i.oledWrite)
-    oledWrite                                0x08006dfd   Thumb Code   124  oled.o(i.oledWrite)
-    i.readCommand                            0x08006e7c   Section        0  carmenu.o(i.readCommand)
-    readCommand                              0x08006e7d   Thumb Code    56  carmenu.o(i.readCommand)
-    i.recordTrack                            0x08006eb8   Section        0  carmenu.o(i.recordTrack)
-    recordTrack                              0x08006eb9   Thumb Code   258  carmenu.o(i.recordTrack)
-    i.remoteDrive                            0x08006fd0   Section        0  carmenu.o(i.remoteDrive)
-    remoteDrive                              0x08006fd1   Thumb Code   106  carmenu.o(i.remoteDrive)
-    i.remoteReport                           0x0800703c   Section        0  carmenu.o(i.remoteReport)
-    remoteReport                             0x0800703d   Thumb Code   116  carmenu.o(i.remoteReport)
-    i.runTrackPage                           0x080070bc   Section        0  carmenu.o(i.runTrackPage)
-    runTrackPage                             0x080070bd   Thumb Code   784  carmenu.o(i.runTrackPage)
-    i.selectItem                             0x080073f8   Section        0  menu.o(i.selectItem)
-    selectItem                               0x080073f9   Thumb Code   186  menu.o(i.selectItem)
-    i.setLamps                               0x080074b4   Section        0  led.o(i.setLamps)
-    setLamps                                 0x080074b5   Thumb Code    16  led.o(i.setLamps)
-    i.showTrackLog                           0x080074c8   Section        0  carmenu.o(i.showTrackLog)
-    showTrackLog                             0x080074c9   Thumb Code   254  carmenu.o(i.showTrackLog)
-    i.sinf                                   0x08007624   Section        0  sinf.o(i.sinf)
-    i.speedSettings                          0x080077ac   Section        0  menu.o(i.speedSettings)
-    speedSettings                            0x080077ad   Thumb Code   168  menu.o(i.speedSettings)
-    i.stop                                   0x080078a4   Section        0  laptrack.o(i.stop)
-    stop                                     0x080078a5   Thumb Code    26  laptrack.o(i.stop)
-    i.turn                                   0x080078c4   Section        0  laptrack.o(i.turn)
-    turn                                     0x080078c5   Thumb Code    94  laptrack.o(i.turn)
-    i.updatePosition                         0x08007928   Section        0  laptrack.o(i.updatePosition)
-    updatePosition                           0x08007929   Thumb Code   240  laptrack.o(i.updatePosition)
-    i.validPage                              0x08007a30   Section        0  tracksettings.o(i.validPage)
-    validPage                                0x08007a31   Thumb Code    54  tracksettings.o(i.validPage)
-    i.validSpeed                             0x08007a6c   Section        0  tracksettings.o(i.validSpeed)
-    validSpeed                               0x08007a6d   Thumb Code    36  tracksettings.o(i.validSpeed)
-    i.wideBar                                0x08007a90   Section        0  laptrack.o(i.wideBar)
-    wideBar                                  0x08007a91   Thumb Code    28  laptrack.o(i.wideBar)
-    i.writePort                              0x08007aac   Section        0  panelio.o(i.writePort)
-    writePort                                0x08007aad   Thumb Code    48  panelio.o(i.writePort)
-    .constdata                               0x08007adc   Section       25  oled.o(.constdata)
-    config                                   0x08007adc   Data          25  oled.o(.constdata)
-    .constdata                               0x08007af5   Section     7862  oled_data.o(.constdata)
-    .constdata                               0x080099ac   Section       32  menu.o(.constdata)
-    items                                    0x080099ac   Data          16  menu.o(.constdata)
-    items                                    0x080099bc   Data          16  menu.o(.constdata)
-    .constdata                               0x080099cc   Section      380  carmenu.o(.constdata)
-    statuses                                 0x080099cc   Data          28  carmenu.o(.constdata)
-    motions                                  0x080099e8   Data          16  carmenu.o(.constdata)
-    <Data1>                                  0x080099f8   Data          20  carmenu.o(.constdata)
-    labels                                   0x08009a0c   Data          20  carmenu.o(.constdata)
-    serialNames                              0x08009a9c   Data          24  carmenu.o(.constdata)
-    screenNames                              0x08009ab4   Data          24  carmenu.o(.constdata)
-    .constdata                               0x08009b48   Section        8  tracksettings.o(.constdata)
-    pages                                    0x08009b48   Data           8  tracksettings.o(.constdata)
-    .constdata                               0x08009b50   Section       32  rredf.o(.constdata)
-    twooverpi                                0x08009b50   Data          32  rredf.o(.constdata)
-    .conststring                             0x08009b70   Section       89  menu.o(.conststring)
-    .conststring                             0x08009bcc   Section      173  carmenu.o(.conststring)
+    i.Track_CheckGap                         0x080034d0   Section        0  track_control.o(i.Track_CheckGap)
+    Track_CheckGap                           0x080034d1   Thumb Code  1256  track_control.o(i.Track_CheckGap)
+    i.Track_ClampCommand                     0x080039bc   Section        0  track_control.o(i.Track_ClampCommand)
+    Track_ClampCommand                       0x080039bd   Thumb Code    28  track_control.o(i.Track_ClampCommand)
+    i.Track_ClearSteering                    0x080039dc   Section        0  track_control.o(i.Track_ClearSteering)
+    Track_ClearSteering                      0x080039dd   Thumb Code    22  track_control.o(i.Track_ClearSteering)
+    i.Track_Control_ForwardDeltas            0x08003a00   Section        0  track_control.o(i.Track_Control_ForwardDeltas)
+    i.Track_Control_Observe                  0x08003a38   Section        0  track_control.o(i.Track_Control_Observe)
+    i.Track_Control_OnMainLine               0x08003bfc   Section        0  track_control.o(i.Track_Control_OnMainLine)
+    i.Track_Control_Reset                    0x08003c20   Section        0  track_control.o(i.Track_Control_Reset)
+    i.Track_Control_RouteStatus              0x08003c9c   Section        0  track_control.o(i.Track_Control_RouteStatus)
+    i.Track_Control_RunMask                  0x08003cd4   Section        0  track_control.o(i.Track_Control_RunMask)
+    i.Track_CorrectProbe                     0x0800415a   Section        0  track_control.o(i.Track_CorrectProbe)
+    Track_CorrectProbe                       0x0800415b   Thumb Code   100  track_control.o(i.Track_CorrectProbe)
+    i.Track_EncoderSign                      0x080041be   Section        0  track_control.o(i.Track_EncoderSign)
+    Track_EncoderSign                        0x080041bf   Thumb Code    36  track_control.o(i.Track_EncoderSign)
+    i.Track_FollowBase                       0x080041e4   Section        0  track_control.o(i.Track_FollowBase)
+    Track_FollowBase                         0x080041e5   Thumb Code    96  track_control.o(i.Track_FollowBase)
+    i.Track_Halt                             0x08004250   Section        0  laptrack.o(i.Track_Halt)
+    i.Track_Init                             0x08004270   Section        0  track.o(i.Track_Init)
+    i.Track_Laps                             0x080042b0   Section        0  laptrack.o(i.Track_Laps)
+    i.Track_LineMark                         0x080042bc   Section        0  laptrack.o(i.Track_LineMark)
+    i.Track_Motion                           0x080042f4   Section        0  laptrack.o(i.Track_Motion)
+    i.Track_ObserveLine                      0x08004300   Section        0  laptrack.o(i.Track_ObserveLine)
+    i.Track_ProbeOffset                      0x080043e4   Section        0  track_control.o(i.Track_ProbeOffset)
+    Track_ProbeOffset                        0x080043e5   Thumb Code   114  track_control.o(i.Track_ProbeOffset)
+    i.Track_ReadPin                          0x08004460   Section        0  track.o(i.Track_ReadPin)
+    Track_ReadPin                            0x08004461   Thumb Code    16  track.o(i.Track_ReadPin)
+    i.Track_ReadSensors                      0x08004470   Section        0  track.o(i.Track_ReadSensors)
+    i.Track_Ready                            0x080044c8   Section        0  laptrack.o(i.Track_Ready)
+    i.Track_RunJunction                      0x080044e8   Section        0  track_control.o(i.Track_RunJunction)
+    Track_RunJunction                        0x080044e9   Thumb Code  1414  track_control.o(i.Track_RunJunction)
+    i.Track_SampleEncoder                    0x08004a74   Section        0  track_control.o(i.Track_SampleEncoder)
+    Track_SampleEncoder                      0x08004a75   Thumb Code    74  track_control.o(i.Track_SampleEncoder)
+    i.Track_SetPwm                           0x08004ac0   Section        0  track_control.o(i.Track_SetPwm)
+    Track_SetPwm                             0x08004ac1   Thumb Code   158  track_control.o(i.Track_SetPwm)
+    i.Track_Status                           0x08004b64   Section        0  laptrack.o(i.Track_Status)
+    i.Track_Stop                             0x08004b70   Section        0  track_control.o(i.Track_Stop)
+    Track_Stop                               0x08004b71   Thumb Code    24  track_control.o(i.Track_Stop)
+    i.Track_Time                             0x08004b88   Section        0  laptrack.o(i.Track_Time)
+    i.Track_UpdatePid                        0x08004ba4   Section        0  track_control.o(i.Track_UpdatePid)
+    Track_UpdatePid                          0x08004ba5   Thumb Code    76  track_control.o(i.Track_UpdatePid)
+    i.UART2_Bluetooth_Init                   0x08004bf4   Section        0  uart_drv.o(i.UART2_Bluetooth_Init)
+    i.UART_InitCommon                        0x08004c68   Section        0  uart_drv.o(i.UART_InitCommon)
+    UART_InitCommon                          0x08004c69   Thumb Code    64  uart_drv.o(i.UART_InitCommon)
+    i.USART3_IRQHandler                      0x08004ca8   Section        0  serial.o(i.USART3_IRQHandler)
+    i.USART_Cmd                              0x08004d10   Section        0  stm32f10x_usart.o(i.USART_Cmd)
+    i.USART_GetFlagStatus                    0x08004d28   Section        0  stm32f10x_usart.o(i.USART_GetFlagStatus)
+    i.USART_GetITStatus                      0x08004d42   Section        0  stm32f10x_usart.o(i.USART_GetITStatus)
+    i.USART_ITConfig                         0x08004d96   Section        0  stm32f10x_usart.o(i.USART_ITConfig)
+    i.USART_Init                             0x08004de0   Section        0  stm32f10x_usart.o(i.USART_Init)
+    i.USART_ReceiveData                      0x08004eb8   Section        0  stm32f10x_usart.o(i.USART_ReceiveData)
+    i.USART_SendData                         0x08004ec2   Section        0  stm32f10x_usart.o(i.USART_SendData)
+    i.UsageFault_Handler                     0x08004eca   Section        0  stm32f10x_it.o(i.UsageFault_Handler)
+    i.__0vsprintf                            0x08004ed0   Section        0  printfa.o(i.__0vsprintf)
+    i.__ARM_fpclassifyf                      0x08004ef4   Section        0  fpclassifyf.o(i.__ARM_fpclassifyf)
+    i.__mathlib_flt_infnan                   0x08004f1a   Section        0  funder.o(i.__mathlib_flt_infnan)
+    i.__mathlib_flt_invalid                  0x08004f20   Section        0  funder.o(i.__mathlib_flt_invalid)
+    i.__mathlib_flt_underflow                0x08004f28   Section        0  funder.o(i.__mathlib_flt_underflow)
+    i.__mathlib_rredf2                       0x08004f34   Section        0  rredf.o(i.__mathlib_rredf2)
+    i.__scatterload_copy                     0x0800509c   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080050aa   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080050ac   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.__set_errno                            0x080050bc   Section        0  errno.o(i.__set_errno)
+    i._fp_digits                             0x080050c8   Section        0  printfa.o(i._fp_digits)
+    _fp_digits                               0x080050c9   Thumb Code   366  printfa.o(i._fp_digits)
+    i._printf_core                           0x0800524c   Section        0  printfa.o(i._printf_core)
+    _printf_core                             0x0800524d   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_post_padding                   0x08005928   Section        0  printfa.o(i._printf_post_padding)
+    _printf_post_padding                     0x08005929   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_pre_padding                    0x0800594c   Section        0  printfa.o(i._printf_pre_padding)
+    _printf_pre_padding                      0x0800594d   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._sputc                                 0x0800597a   Section        0  printfa.o(i._sputc)
+    _sputc                                   0x0800597b   Thumb Code    10  printfa.o(i._sputc)
+    i.blackMask                              0x08005984   Section        0  carmenu.o(i.blackMask)
+    blackMask                                0x08005985   Thumb Code    50  carmenu.o(i.blackMask)
+    i.checkLap                               0x080059b8   Section        0  laptrack.o(i.checkLap)
+    checkLap                                 0x080059b9   Thumb Code   228  laptrack.o(i.checkLap)
+    i.checkMainCourseMark                    0x08005ab0   Section        0  laptrack.o(i.checkMainCourseMark)
+    checkMainCourseMark                      0x08005ab1   Thumb Code   810  laptrack.o(i.checkMainCourseMark)
+    i.cosf                                   0x08005e04   Section        0  cosf.o(i.cosf)
+    i.drawRow                                0x08005f80   Section        0  menu.o(i.drawRow)
+    drawRow                                  0x08005f81   Thumb Code    66  menu.o(i.drawRow)
+    i.drawSensors                            0x08005fc2   Section        0  carmenu.o(i.drawSensors)
+    drawSensors                              0x08005fc3   Thumb Code    60  carmenu.o(i.drawSensors)
+    i.drawTrackPage                          0x08006000   Section        0  carmenu.o(i.drawTrackPage)
+    drawTrackPage                            0x08006001   Thumb Code    74  carmenu.o(i.drawTrackPage)
+    i.finishAfterIslands                     0x08006068   Section        0  laptrack.o(i.finishAfterIslands)
+    finishAfterIslands                       0x08006069   Thumb Code   130  laptrack.o(i.finishAfterIslands)
+    i.inReturnSection                        0x08006100   Section        0  laptrack.o(i.inReturnSection)
+    inReturnSection                          0x08006101   Thumb Code    86  laptrack.o(i.inReturnSection)
+    i.latest                                 0x08006164   Section        0  tracksettings.o(i.latest)
+    latest                                   0x08006165   Thumb Code    70  tracksettings.o(i.latest)
+    i.lineCrossing                           0x080061b0   Section        0  laptrack.o(i.lineCrossing)
+    lineCrossing                             0x080061b1   Thumb Code   486  laptrack.o(i.lineCrossing)
+    i.lineProgress                           0x080063d8   Section        0  laptrack.o(i.lineProgress)
+    lineProgress                             0x080063d9   Thumb Code   346  laptrack.o(i.lineProgress)
+    i.main                                   0x0800656c   Section        0  main.o(i.main)
+    i.menu1                                  0x080065d4   Section        0  menu.o(i.menu1)
+    i.menu2_LED                              0x080065e8   Section        0  menu.o(i.menu2_LED)
+    i.menu2_func                             0x08006724   Section        0  menu.o(i.menu2_func)
+    i.menu2_message                          0x08006784   Section        0  menu.o(i.menu2_message)
+    i.nearLaunch                             0x08006874   Section        0  laptrack.o(i.nearLaunch)
+    nearLaunch                               0x08006875   Thumb Code    68  laptrack.o(i.nearLaunch)
+    i.oledConfigure                          0x080068c4   Section        0  oled.o(i.oledConfigure)
+    oledConfigure                            0x080068c5   Thumb Code    22  oled.o(i.oledConfigure)
+    i.oledIdle                               0x080068e4   Section        0  oled.o(i.oledIdle)
+    oledIdle                                 0x080068e5   Thumb Code    34  oled.o(i.oledIdle)
+    i.oledReleaseBus                         0x0800690c   Section        0  oled.o(i.oledReleaseBus)
+    oledReleaseBus                           0x0800690d   Thumb Code    96  oled.o(i.oledReleaseBus)
+    i.oledSendByte                           0x08006970   Section        0  oled.o(i.oledSendByte)
+    oledSendByte                             0x08006971   Thumb Code   118  oled.o(i.oledSendByte)
+    i.oledStop                               0x080069ec   Section        0  oled.o(i.oledStop)
+    oledStop                                 0x080069ed   Thumb Code    46  oled.o(i.oledStop)
+    i.oledWrite                              0x08006a1c   Section        0  oled.o(i.oledWrite)
+    oledWrite                                0x08006a1d   Thumb Code   124  oled.o(i.oledWrite)
+    i.readCommand                            0x08006a9c   Section        0  carmenu.o(i.readCommand)
+    readCommand                              0x08006a9d   Thumb Code    56  carmenu.o(i.readCommand)
+    i.recordTrack                            0x08006ad8   Section        0  carmenu.o(i.recordTrack)
+    recordTrack                              0x08006ad9   Thumb Code   258  carmenu.o(i.recordTrack)
+    i.remoteDrive                            0x08006bf0   Section        0  carmenu.o(i.remoteDrive)
+    remoteDrive                              0x08006bf1   Thumb Code   106  carmenu.o(i.remoteDrive)
+    i.remoteReport                           0x08006c5c   Section        0  carmenu.o(i.remoteReport)
+    remoteReport                             0x08006c5d   Thumb Code   116  carmenu.o(i.remoteReport)
+    i.runTrackPage                           0x08006cdc   Section        0  carmenu.o(i.runTrackPage)
+    runTrackPage                             0x08006cdd   Thumb Code   688  carmenu.o(i.runTrackPage)
+    i.selectItem                             0x08006fb8   Section        0  menu.o(i.selectItem)
+    selectItem                               0x08006fb9   Thumb Code   186  menu.o(i.selectItem)
+    i.setLamps                               0x08007074   Section        0  led.o(i.setLamps)
+    setLamps                                 0x08007075   Thumb Code    16  led.o(i.setLamps)
+    i.showTrackLog                           0x08007088   Section        0  carmenu.o(i.showTrackLog)
+    showTrackLog                             0x08007089   Thumb Code   254  carmenu.o(i.showTrackLog)
+    i.sinf                                   0x080071e4   Section        0  sinf.o(i.sinf)
+    i.speedSettings                          0x0800736c   Section        0  menu.o(i.speedSettings)
+    speedSettings                            0x0800736d   Thumb Code   168  menu.o(i.speedSettings)
+    i.stop                                   0x08007464   Section        0  laptrack.o(i.stop)
+    stop                                     0x08007465   Thumb Code    26  laptrack.o(i.stop)
+    i.updatePosition                         0x08007484   Section        0  laptrack.o(i.updatePosition)
+    updatePosition                           0x08007485   Thumb Code   240  laptrack.o(i.updatePosition)
+    i.validPage                              0x0800758c   Section        0  tracksettings.o(i.validPage)
+    validPage                                0x0800758d   Thumb Code    54  tracksettings.o(i.validPage)
+    i.validSpeed                             0x080075c8   Section        0  tracksettings.o(i.validSpeed)
+    validSpeed                               0x080075c9   Thumb Code    36  tracksettings.o(i.validSpeed)
+    i.wideBar                                0x080075ec   Section        0  laptrack.o(i.wideBar)
+    wideBar                                  0x080075ed   Thumb Code    28  laptrack.o(i.wideBar)
+    i.writePort                              0x08007608   Section        0  panelio.o(i.writePort)
+    writePort                                0x08007609   Thumb Code    48  panelio.o(i.writePort)
+    .constdata                               0x08007638   Section       25  oled.o(.constdata)
+    config                                   0x08007638   Data          25  oled.o(.constdata)
+    .constdata                               0x08007651   Section     7862  oled_data.o(.constdata)
+    .constdata                               0x08009508   Section       32  menu.o(.constdata)
+    items                                    0x08009508   Data          16  menu.o(.constdata)
+    items                                    0x08009518   Data          16  menu.o(.constdata)
+    .constdata                               0x08009528   Section      380  carmenu.o(.constdata)
+    statuses                                 0x08009528   Data          28  carmenu.o(.constdata)
+    motions                                  0x08009544   Data          16  carmenu.o(.constdata)
+    <Data1>                                  0x08009554   Data          20  carmenu.o(.constdata)
+    labels                                   0x08009568   Data          20  carmenu.o(.constdata)
+    serialNames                              0x080095f8   Data          24  carmenu.o(.constdata)
+    screenNames                              0x08009610   Data          24  carmenu.o(.constdata)
+    .constdata                               0x080096a4   Section        8  tracksettings.o(.constdata)
+    pages                                    0x080096a4   Data           8  tracksettings.o(.constdata)
+    .constdata                               0x080096ac   Section       32  rredf.o(.constdata)
+    twooverpi                                0x080096ac   Data          32  rredf.o(.constdata)
+    .conststring                             0x080096cc   Section       89  menu.o(.conststring)
+    .conststring                             0x08009728   Section      173  carmenu.o(.conststring)
     .data                                    0x20000000   Section       20  system_stm32f10x.o(.data)
     .data                                    0x20000014   Section       20  stm32f10x_rcc.o(.data)
     APBAHBPrescTable                         0x20000014   Data          16  stm32f10x_rcc.o(.data)
@@ -2044,37 +2016,40 @@ Image Symbol Table
     logCount                                 0x20000074   Data           4  carmenu.o(.data)
     logSince                                 0x20000078   Data           4  carmenu.o(.data)
     lastPoll                                 0x2000007c   Data           4  carmenu.o(.data)
-    .data                                    0x20000080   Section        3  track_control.o(.data)
-    g_TrackForceCenterDirection              0x20000080   Data           1  track_control.o(.data)
-    g_TrackForceCenterCycles                 0x20000081   Data           1  track_control.o(.data)
-    g_TrackForceCenterTimedOut               0x20000082   Data           1  track_control.o(.data)
-    .data                                    0x20000084   Section       12  encoder.o(.data)
-    g_EncoderCount                           0x20000084   Data           4  encoder.o(.data)
-    g_EncoderLeftTotal                       0x20000088   Data           4  encoder.o(.data)
-    g_EncoderRightTotal                      0x2000008c   Data           4  encoder.o(.data)
-    .data                                    0x20000090   Section        6  motor.o(.data)
-    g_MotorState                             0x20000090   Data           6  motor.o(.data)
-    .data                                    0x20000096   Section        3  manual_control.o(.data)
-    g_ManualStraightIntegral                 0x20000096   Data           2  manual_control.o(.data)
-    g_ManualWasDifferentialTurn              0x20000098   Data           1  manual_control.o(.data)
-    .data                                    0x20000099   Section        1  panelio.o(.data)
-    present                                  0x20000099   Data           1  panelio.o(.data)
-    .data                                    0x2000009c   Section        4  errno.o(.data)
-    _errno                                   0x2000009c   Data           4  errno.o(.data)
-    .bss                                     0x200000a0   Section     1024  oled.o(.bss)
-    .bss                                     0x200004a0   Section       64  serial.o(.bss)
-    Serial_RxBuffer                          0x200004a0   Data          64  serial.o(.bss)
-    .bss                                     0x200004e0   Section       32  bluetooth.o(.bss)
-    g_BtBuffer                               0x200004e0   Data          32  bluetooth.o(.bss)
-    .bss                                     0x20000500   Section     1920  carmenu.o(.bss)
-    trackLog                                 0x20000500   Data        1920  carmenu.o(.bss)
-    .bss                                     0x20000c80   Section      132  track_control.o(.bss)
-    gap                                      0x20000c80   Data          52  track_control.o(.bss)
-    route                                    0x20000cb4   Data          80  track_control.o(.bss)
-    .bss                                     0x20000d04   Section      188  laptrack.o(.bss)
-    run                                      0x20000d04   Data         108  laptrack.o(.bss)
-    bar                                      0x20000d70   Data          80  laptrack.o(.bss)
-    STACK                                    0x20000dc0   Section     1024  startup_stm32f10x_md.o(STACK)
+    .data                                    0x20000080   Section       11  track_control.o(.data)
+    cruisePwm                                0x20000080   Data           2  track_control.o(.data)
+    leavingBend                              0x20000082   Data           1  track_control.o(.data)
+    lastBendAt                               0x20000084   Data           4  track_control.o(.data)
+    g_TrackForceCenterDirection              0x20000088   Data           1  track_control.o(.data)
+    g_TrackForceCenterCycles                 0x20000089   Data           1  track_control.o(.data)
+    g_TrackForceCenterTimedOut               0x2000008a   Data           1  track_control.o(.data)
+    .data                                    0x2000008c   Section       12  encoder.o(.data)
+    g_EncoderCount                           0x2000008c   Data           4  encoder.o(.data)
+    g_EncoderLeftTotal                       0x20000090   Data           4  encoder.o(.data)
+    g_EncoderRightTotal                      0x20000094   Data           4  encoder.o(.data)
+    .data                                    0x20000098   Section        6  motor.o(.data)
+    g_MotorState                             0x20000098   Data           6  motor.o(.data)
+    .data                                    0x2000009e   Section        3  manual_control.o(.data)
+    g_ManualStraightIntegral                 0x2000009e   Data           2  manual_control.o(.data)
+    g_ManualWasDifferentialTurn              0x200000a0   Data           1  manual_control.o(.data)
+    .data                                    0x200000a1   Section        1  panelio.o(.data)
+    present                                  0x200000a1   Data           1  panelio.o(.data)
+    .data                                    0x200000a4   Section        4  errno.o(.data)
+    _errno                                   0x200000a4   Data           4  errno.o(.data)
+    .bss                                     0x200000a8   Section     1024  oled.o(.bss)
+    .bss                                     0x200004a8   Section       64  serial.o(.bss)
+    Serial_RxBuffer                          0x200004a8   Data          64  serial.o(.bss)
+    .bss                                     0x200004e8   Section       32  bluetooth.o(.bss)
+    g_BtBuffer                               0x200004e8   Data          32  bluetooth.o(.bss)
+    .bss                                     0x20000508   Section     1920  carmenu.o(.bss)
+    trackLog                                 0x20000508   Data        1920  carmenu.o(.bss)
+    .bss                                     0x20000c88   Section      132  track_control.o(.bss)
+    gap                                      0x20000c88   Data          52  track_control.o(.bss)
+    route                                    0x20000cbc   Data          80  track_control.o(.bss)
+    .bss                                     0x20000d0c   Section      136  laptrack.o(.bss)
+    run                                      0x20000d0c   Data          56  laptrack.o(.bss)
+    bar                                      0x20000d44   Data          80  laptrack.o(.bss)
+    STACK                                    0x20000d98   Section     1024  startup_stm32f10x_md.o(STACK)
 
     Global Symbols
 
@@ -2162,32 +2137,32 @@ Image Symbol Table
     __aeabi_dmul                             0x08000467   Thumb Code   228  dmul.o(.text)
     __aeabi_ddiv                             0x0800054b   Thumb Code   222  ddiv.o(.text)
     __aeabi_i2f                              0x08000629   Thumb Code    18  fflti.o(.text)
-    __aeabi_ui2f                             0x0800063b   Thumb Code    10  ffltui.o(.text)
-    __aeabi_f2iz                             0x08000645   Thumb Code    50  ffixi.o(.text)
-    __aeabi_cdrcmple                         0x08000679   Thumb Code    48  cdrcmple.o(.text)
-    __aeabi_cfcmpeq                          0x080006a9   Thumb Code     0  cfcmple.o(.text)
-    __aeabi_cfcmple                          0x080006a9   Thumb Code    20  cfcmple.o(.text)
-    __aeabi_cfrcmple                         0x080006bd   Thumb Code    20  cfrcmple.o(.text)
-    __aeabi_uidiv                            0x080006d1   Thumb Code     0  uidiv.o(.text)
-    __aeabi_uidivmod                         0x080006d1   Thumb Code    44  uidiv.o(.text)
-    __aeabi_uldivmod                         0x080006fd   Thumb Code    98  uldiv.o(.text)
-    __aeabi_llsl                             0x0800075f   Thumb Code    30  llshl.o(.text)
-    _ll_shift_l                              0x0800075f   Thumb Code     0  llshl.o(.text)
-    __aeabi_llsr                             0x0800077d   Thumb Code    32  llushr.o(.text)
-    _ll_ushift_r                             0x0800077d   Thumb Code     0  llushr.o(.text)
-    __aeabi_lasr                             0x0800079d   Thumb Code    36  llsshr.o(.text)
-    _ll_sshift_r                             0x0800079d   Thumb Code     0  llsshr.o(.text)
-    __I$use$fp                               0x080007c1   Thumb Code     0  iusefp.o(.text)
-    _float_round                             0x080007c1   Thumb Code    18  fepilogue.o(.text)
-    _float_epilogue                          0x080007d3   Thumb Code    92  fepilogue.o(.text)
-    _frnd                                    0x0800082f   Thumb Code    60  frnd.o(.text)
-    _double_round                            0x0800086b   Thumb Code    30  depilogue.o(.text)
-    _double_epilogue                         0x08000889   Thumb Code   156  depilogue.o(.text)
-    __aeabi_d2ulz                            0x08000925   Thumb Code    48  dfixul.o(.text)
-    __scatterload                            0x08000955   Thumb Code    28  init.o(.text)
-    __scatterload_rt2                        0x08000955   Thumb Code     0  init.o(.text)
-    __ARM_scalbnf                            0x08000979   Thumb Code    24  fscalb.o(.text)
-    scalbnf                                  0x08000979   Thumb Code     0  fscalb.o(.text)
+    __aeabi_f2iz                             0x0800063b   Thumb Code    50  ffixi.o(.text)
+    __aeabi_cdrcmple                         0x0800066d   Thumb Code    48  cdrcmple.o(.text)
+    __aeabi_cfcmpeq                          0x0800069d   Thumb Code     0  cfcmple.o(.text)
+    __aeabi_cfcmple                          0x0800069d   Thumb Code    20  cfcmple.o(.text)
+    __aeabi_cfrcmple                         0x080006b1   Thumb Code    20  cfrcmple.o(.text)
+    __aeabi_uidiv                            0x080006c5   Thumb Code     0  uidiv.o(.text)
+    __aeabi_uidivmod                         0x080006c5   Thumb Code    44  uidiv.o(.text)
+    __aeabi_uldivmod                         0x080006f1   Thumb Code    98  uldiv.o(.text)
+    __aeabi_llsl                             0x08000753   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x08000753   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x08000771   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x08000771   Thumb Code     0  llushr.o(.text)
+    __aeabi_lasr                             0x08000791   Thumb Code    36  llsshr.o(.text)
+    _ll_sshift_r                             0x08000791   Thumb Code     0  llsshr.o(.text)
+    __I$use$fp                               0x080007b5   Thumb Code     0  iusefp.o(.text)
+    _float_round                             0x080007b5   Thumb Code    18  fepilogue.o(.text)
+    _float_epilogue                          0x080007c7   Thumb Code    92  fepilogue.o(.text)
+    _frnd                                    0x08000823   Thumb Code    60  frnd.o(.text)
+    _double_round                            0x0800085f   Thumb Code    30  depilogue.o(.text)
+    _double_epilogue                         0x0800087d   Thumb Code   156  depilogue.o(.text)
+    __aeabi_d2ulz                            0x08000919   Thumb Code    48  dfixul.o(.text)
+    __scatterload                            0x08000949   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x08000949   Thumb Code     0  init.o(.text)
+    __ARM_scalbnf                            0x0800096d   Thumb Code    24  fscalb.o(.text)
+    scalbnf                                  0x0800096d   Thumb Code     0  fscalb.o(.text)
+    __aeabi_ui2f                             0x08000985   Thumb Code    10  ffltui.o(.text)
     Bluetooth_ClearCommand                   0x08000991   Thumb Code     8  bluetooth.o(i.Bluetooth_ClearCommand)
     Bluetooth_GetCommand                     0x08000ab9   Thumb Code     6  bluetooth.o(i.Bluetooth_GetCommand)
     Bluetooth_Init                           0x08000ac5   Thumb Code    22  bluetooth.o(i.Bluetooth_Init)
@@ -2303,67 +2278,65 @@ Image Symbol Table
     TIM_TimeBaseStructInit                   0x08003389   Thumb Code    18  stm32f10x_tim.o(i.TIM_TimeBaseStructInit)
     TrackSettings_Save                       0x0800339d   Thumb Code   202  tracksettings.o(i.TrackSettings_Save)
     TrackSettings_Speed                      0x0800346d   Thumb Code    28  tracksettings.o(i.TrackSettings_Speed)
-    Track_BeginRun                           0x0800348d   Thumb Code    54  laptrack.o(i.Track_BeginRun)
-    Track_Control_ForwardDeltas              0x080039f9   Thumb Code    50  track_control.o(i.Track_Control_ForwardDeltas)
-    Track_Control_Observe                    0x08003a31   Thumb Code   420  track_control.o(i.Track_Control_Observe)
-    Track_Control_OnMainLine                 0x08003be1   Thumb Code    28  track_control.o(i.Track_Control_OnMainLine)
-    Track_Control_Reset                      0x08003c05   Thumb Code    68  track_control.o(i.Track_Control_Reset)
-    Track_Control_RouteStatus                0x08003c5d   Thumb Code    50  track_control.o(i.Track_Control_RouteStatus)
-    Track_Control_RunMask                    0x08003c95   Thumb Code  1136  track_control.o(i.Track_Control_RunMask)
-    Track_Halt                               0x0800418d   Thumb Code    28  laptrack.o(i.Track_Halt)
-    Track_Init                               0x080041ad   Thumb Code    54  track.o(i.Track_Init)
-    Track_Laps                               0x080041ed   Thumb Code     6  laptrack.o(i.Track_Laps)
-    Track_LineMark                           0x080041f9   Thumb Code   810  laptrack.o(i.Track_LineMark)
-    Track_Motion                             0x0800454d   Thumb Code     6  laptrack.o(i.Track_Motion)
-    Track_ObserveLine                        0x08004559   Thumb Code   134  laptrack.o(i.Track_ObserveLine)
-    Track_ReadSensors                        0x080045f5   Thumb Code    78  track.o(i.Track_ReadSensors)
-    Track_Ready                              0x0800464d   Thumb Code    24  laptrack.o(i.Track_Ready)
-    Track_Start                              0x08004cc5   Thumb Code    48  laptrack.o(i.Track_Start)
-    Track_Status                             0x08004cf9   Thumb Code     6  laptrack.o(i.Track_Status)
-    Track_Step                               0x08004d05   Thumb Code  1180  laptrack.o(i.Track_Step)
-    Track_Time                               0x080051bd   Thumb Code    24  laptrack.o(i.Track_Time)
-    UART2_Bluetooth_Init                     0x08005229   Thumb Code   106  uart_drv.o(i.UART2_Bluetooth_Init)
-    USART3_IRQHandler                        0x080052dd   Thumb Code    82  serial.o(i.USART3_IRQHandler)
-    USART_Cmd                                0x08005345   Thumb Code    24  stm32f10x_usart.o(i.USART_Cmd)
-    USART_GetFlagStatus                      0x0800535d   Thumb Code    26  stm32f10x_usart.o(i.USART_GetFlagStatus)
-    USART_GetITStatus                        0x08005377   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
-    USART_ITConfig                           0x080053cb   Thumb Code    74  stm32f10x_usart.o(i.USART_ITConfig)
-    USART_Init                               0x08005415   Thumb Code   210  stm32f10x_usart.o(i.USART_Init)
-    USART_ReceiveData                        0x080054ed   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
-    USART_SendData                           0x080054f7   Thumb Code     8  stm32f10x_usart.o(i.USART_SendData)
-    UsageFault_Handler                       0x080054ff   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
-    __0vsprintf                              0x08005505   Thumb Code    30  printfa.o(i.__0vsprintf)
-    __1vsprintf                              0x08005505   Thumb Code     0  printfa.o(i.__0vsprintf)
-    __2vsprintf                              0x08005505   Thumb Code     0  printfa.o(i.__0vsprintf)
-    __c89vsprintf                            0x08005505   Thumb Code     0  printfa.o(i.__0vsprintf)
-    vsprintf                                 0x08005505   Thumb Code     0  printfa.o(i.__0vsprintf)
-    __ARM_fpclassifyf                        0x08005529   Thumb Code    38  fpclassifyf.o(i.__ARM_fpclassifyf)
-    __mathlib_flt_infnan                     0x0800554f   Thumb Code     6  funder.o(i.__mathlib_flt_infnan)
-    __mathlib_flt_invalid                    0x08005555   Thumb Code     8  funder.o(i.__mathlib_flt_invalid)
-    __mathlib_flt_underflow                  0x0800555d   Thumb Code    10  funder.o(i.__mathlib_flt_underflow)
-    __mathlib_rredf2                         0x08005569   Thumb Code   344  rredf.o(i.__mathlib_rredf2)
-    __scatterload_copy                       0x080056d1   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x080056df   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x080056e1   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    __set_errno                              0x080056f1   Thumb Code     6  errno.o(i.__set_errno)
-    cosf                                     0x080060e5   Thumb Code   328  cosf.o(i.cosf)
-    main                                     0x0800691d   Thumb Code    78  main.o(i.main)
-    menu1                                    0x080069b5   Thumb Code    16  menu.o(i.menu1)
-    menu2_LED                                0x080069c9   Thumb Code   238  menu.o(i.menu2_LED)
-    menu2_func                               0x08006b05   Thumb Code    76  menu.o(i.menu2_func)
-    menu2_message                            0x08006b65   Thumb Code   176  menu.o(i.menu2_message)
-    sinf                                     0x08007625   Thumb Code   338  sinf.o(i.sinf)
-    OLED_F8x16                               0x08007af5   Data        1520  oled_data.o(.constdata)
-    OLED_F6x8                                0x080080e5   Data         570  oled_data.o(.constdata)
-    OLED_CF16x16                             0x0800831f   Data        5740  oled_data.o(.constdata)
-    Diode                                    0x0800998b   Data          32  oled_data.o(.constdata)
-    Region$$Table$$Base                      0x08009c7c   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08009c9c   Number         0  anon$$obj.o(Region$$Table)
+    Track_BeginRun                           0x0800348d   Thumb Code    64  laptrack.o(i.Track_BeginRun)
+    Track_Control_ForwardDeltas              0x08003a01   Thumb Code    50  track_control.o(i.Track_Control_ForwardDeltas)
+    Track_Control_Observe                    0x08003a39   Thumb Code   438  track_control.o(i.Track_Control_Observe)
+    Track_Control_OnMainLine                 0x08003bfd   Thumb Code    28  track_control.o(i.Track_Control_OnMainLine)
+    Track_Control_Reset                      0x08003c21   Thumb Code    96  track_control.o(i.Track_Control_Reset)
+    Track_Control_RouteStatus                0x08003c9d   Thumb Code    50  track_control.o(i.Track_Control_RouteStatus)
+    Track_Control_RunMask                    0x08003cd5   Thumb Code  1158  track_control.o(i.Track_Control_RunMask)
+    Track_Halt                               0x08004251   Thumb Code    28  laptrack.o(i.Track_Halt)
+    Track_Init                               0x08004271   Thumb Code    54  track.o(i.Track_Init)
+    Track_Laps                               0x080042b1   Thumb Code     6  laptrack.o(i.Track_Laps)
+    Track_LineMark                           0x080042bd   Thumb Code    52  laptrack.o(i.Track_LineMark)
+    Track_Motion                             0x080042f5   Thumb Code     6  laptrack.o(i.Track_Motion)
+    Track_ObserveLine                        0x08004301   Thumb Code   222  laptrack.o(i.Track_ObserveLine)
+    Track_ReadSensors                        0x08004471   Thumb Code    78  track.o(i.Track_ReadSensors)
+    Track_Ready                              0x080044c9   Thumb Code    24  laptrack.o(i.Track_Ready)
+    Track_Status                             0x08004b65   Thumb Code     6  laptrack.o(i.Track_Status)
+    Track_Time                               0x08004b89   Thumb Code    24  laptrack.o(i.Track_Time)
+    UART2_Bluetooth_Init                     0x08004bf5   Thumb Code   106  uart_drv.o(i.UART2_Bluetooth_Init)
+    USART3_IRQHandler                        0x08004ca9   Thumb Code    82  serial.o(i.USART3_IRQHandler)
+    USART_Cmd                                0x08004d11   Thumb Code    24  stm32f10x_usart.o(i.USART_Cmd)
+    USART_GetFlagStatus                      0x08004d29   Thumb Code    26  stm32f10x_usart.o(i.USART_GetFlagStatus)
+    USART_GetITStatus                        0x08004d43   Thumb Code    84  stm32f10x_usart.o(i.USART_GetITStatus)
+    USART_ITConfig                           0x08004d97   Thumb Code    74  stm32f10x_usart.o(i.USART_ITConfig)
+    USART_Init                               0x08004de1   Thumb Code   210  stm32f10x_usart.o(i.USART_Init)
+    USART_ReceiveData                        0x08004eb9   Thumb Code    10  stm32f10x_usart.o(i.USART_ReceiveData)
+    USART_SendData                           0x08004ec3   Thumb Code     8  stm32f10x_usart.o(i.USART_SendData)
+    UsageFault_Handler                       0x08004ecb   Thumb Code     4  stm32f10x_it.o(i.UsageFault_Handler)
+    __0vsprintf                              0x08004ed1   Thumb Code    30  printfa.o(i.__0vsprintf)
+    __1vsprintf                              0x08004ed1   Thumb Code     0  printfa.o(i.__0vsprintf)
+    __2vsprintf                              0x08004ed1   Thumb Code     0  printfa.o(i.__0vsprintf)
+    __c89vsprintf                            0x08004ed1   Thumb Code     0  printfa.o(i.__0vsprintf)
+    vsprintf                                 0x08004ed1   Thumb Code     0  printfa.o(i.__0vsprintf)
+    __ARM_fpclassifyf                        0x08004ef5   Thumb Code    38  fpclassifyf.o(i.__ARM_fpclassifyf)
+    __mathlib_flt_infnan                     0x08004f1b   Thumb Code     6  funder.o(i.__mathlib_flt_infnan)
+    __mathlib_flt_invalid                    0x08004f21   Thumb Code     8  funder.o(i.__mathlib_flt_invalid)
+    __mathlib_flt_underflow                  0x08004f29   Thumb Code    10  funder.o(i.__mathlib_flt_underflow)
+    __mathlib_rredf2                         0x08004f35   Thumb Code   344  rredf.o(i.__mathlib_rredf2)
+    __scatterload_copy                       0x0800509d   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080050ab   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080050ad   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    __set_errno                              0x080050bd   Thumb Code     6  errno.o(i.__set_errno)
+    cosf                                     0x08005e05   Thumb Code   328  cosf.o(i.cosf)
+    main                                     0x0800656d   Thumb Code    78  main.o(i.main)
+    menu1                                    0x080065d5   Thumb Code    16  menu.o(i.menu1)
+    menu2_LED                                0x080065e9   Thumb Code   238  menu.o(i.menu2_LED)
+    menu2_func                               0x08006725   Thumb Code    76  menu.o(i.menu2_func)
+    menu2_message                            0x08006785   Thumb Code   176  menu.o(i.menu2_message)
+    sinf                                     0x080071e5   Thumb Code   338  sinf.o(i.sinf)
+    OLED_F8x16                               0x08007651   Data        1520  oled_data.o(.constdata)
+    OLED_F6x8                                0x08007c41   Data         570  oled_data.o(.constdata)
+    OLED_CF16x16                             0x08007e7b   Data        5740  oled_data.o(.constdata)
+    Diode                                    0x080094e7   Data          32  oled_data.o(.constdata)
+    Region$$Table$$Base                      0x080097d8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080097f8   Number         0  anon$$obj.o(Region$$Table)
     SystemCoreClock                          0x20000000   Data           4  system_stm32f10x.o(.data)
     AHBPrescTable                            0x20000004   Data          16  system_stm32f10x.o(.data)
     KeyNum                                   0x2000004c   Data           1  menu.o(.data)
-    OLED_DisplayBuf                          0x200000a0   Data        1024  oled.o(.bss)
-    __initial_sp                             0x200011c0   Data           0  startup_stm32f10x_md.o(STACK)
+    OLED_DisplayBuf                          0x200000a8   Data        1024  oled.o(.bss)
+    __initial_sp                             0x20001198   Data           0  startup_stm32f10x_md.o(STACK)
 
 
 
@@ -2373,51 +2346,51 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00009d3c, Max: 0x0000f800, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000098a0, Max: 0x0000f800, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00009c9c, Max: 0x0000f800, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000097f8, Max: 0x0000f800, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000000ec   Data   RO            3    RESET               startup_stm32f10x_md.o
-    0x080000ec   0x080000ec   0x00000000   Code   RO         4800  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x080000ec   0x080000ec   0x00000004   Code   RO         4919    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x080000f0   0x080000f0   0x00000004   Code   RO         4922    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         4924    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x080000f4   0x080000f4   0x00000000   Code   RO         4926    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x080000f4   0x080000f4   0x00000008   Code   RO         4927    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x080000fc   0x080000fc   0x00000000   Code   RO         4929    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x080000fc   0x080000fc   0x00000000   Code   RO         4931    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x080000fc   0x080000fc   0x00000004   Code   RO         4920    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x080000ec   0x080000ec   0x00000000   Code   RO         4783  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x080000ec   0x080000ec   0x00000004   Code   RO         4900    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x080000f0   0x080000f0   0x00000004   Code   RO         4903    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         4905    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x080000f4   0x080000f4   0x00000000   Code   RO         4907    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x080000f4   0x080000f4   0x00000008   Code   RO         4908    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         4910    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x080000fc   0x080000fc   0x00000000   Code   RO         4912    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x080000fc   0x080000fc   0x00000004   Code   RO         4901    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
     0x08000100   0x08000100   0x00000024   Code   RO            4    .text               startup_stm32f10x_md.o
-    0x08000124   0x08000124   0x00000024   Code   RO         4803    .text               mc_w.l(memcpya.o)
-    0x08000148   0x08000148   0x00000024   Code   RO         4805    .text               mc_w.l(memseta.o)
-    0x0800016c   0x0800016c   0x0000001c   Code   RO         4807    .text               mc_w.l(strcmp.o)
-    0x08000188   0x08000188   0x000000b0   Code   RO         4839    .text               mf_w.l(fadd.o)
-    0x08000238   0x08000238   0x00000064   Code   RO         4841    .text               mf_w.l(fmul.o)
-    0x0800029c   0x0800029c   0x0000007c   Code   RO         4843    .text               mf_w.l(fdiv.o)
-    0x08000318   0x08000318   0x0000014e   Code   RO         4845    .text               mf_w.l(dadd.o)
-    0x08000466   0x08000466   0x000000e4   Code   RO         4847    .text               mf_w.l(dmul.o)
-    0x0800054a   0x0800054a   0x000000de   Code   RO         4849    .text               mf_w.l(ddiv.o)
-    0x08000628   0x08000628   0x00000012   Code   RO         4851    .text               mf_w.l(fflti.o)
-    0x0800063a   0x0800063a   0x0000000a   Code   RO         4853    .text               mf_w.l(ffltui.o)
-    0x08000644   0x08000644   0x00000032   Code   RO         4859    .text               mf_w.l(ffixi.o)
-    0x08000676   0x08000676   0x00000002   PAD
-    0x08000678   0x08000678   0x00000030   Code   RO         4867    .text               mf_w.l(cdrcmple.o)
-    0x080006a8   0x080006a8   0x00000014   Code   RO         4871    .text               mf_w.l(cfcmple.o)
-    0x080006bc   0x080006bc   0x00000014   Code   RO         4873    .text               mf_w.l(cfrcmple.o)
-    0x080006d0   0x080006d0   0x0000002c   Code   RO         4934    .text               mc_w.l(uidiv.o)
-    0x080006fc   0x080006fc   0x00000062   Code   RO         4936    .text               mc_w.l(uldiv.o)
-    0x0800075e   0x0800075e   0x0000001e   Code   RO         4938    .text               mc_w.l(llshl.o)
-    0x0800077c   0x0800077c   0x00000020   Code   RO         4940    .text               mc_w.l(llushr.o)
-    0x0800079c   0x0800079c   0x00000024   Code   RO         4942    .text               mc_w.l(llsshr.o)
-    0x080007c0   0x080007c0   0x00000000   Code   RO         4951    .text               mc_w.l(iusefp.o)
-    0x080007c0   0x080007c0   0x0000006e   Code   RO         4952    .text               mf_w.l(fepilogue.o)
-    0x0800082e   0x0800082e   0x0000003c   Code   RO         4954    .text               mf_w.l(frnd.o)
-    0x0800086a   0x0800086a   0x000000ba   Code   RO         4956    .text               mf_w.l(depilogue.o)
-    0x08000924   0x08000924   0x00000030   Code   RO         4960    .text               mf_w.l(dfixul.o)
-    0x08000954   0x08000954   0x00000024   Code   RO         4966    .text               mc_w.l(init.o)
-    0x08000978   0x08000978   0x00000018   Code   RO         4968    .text               mf_w.l(fscalb.o)
+    0x08000124   0x08000124   0x00000024   Code   RO         4786    .text               mc_w.l(memcpya.o)
+    0x08000148   0x08000148   0x00000024   Code   RO         4788    .text               mc_w.l(memseta.o)
+    0x0800016c   0x0800016c   0x0000001c   Code   RO         4790    .text               mc_w.l(strcmp.o)
+    0x08000188   0x08000188   0x000000b0   Code   RO         4822    .text               mf_w.l(fadd.o)
+    0x08000238   0x08000238   0x00000064   Code   RO         4824    .text               mf_w.l(fmul.o)
+    0x0800029c   0x0800029c   0x0000007c   Code   RO         4826    .text               mf_w.l(fdiv.o)
+    0x08000318   0x08000318   0x0000014e   Code   RO         4828    .text               mf_w.l(dadd.o)
+    0x08000466   0x08000466   0x000000e4   Code   RO         4830    .text               mf_w.l(dmul.o)
+    0x0800054a   0x0800054a   0x000000de   Code   RO         4832    .text               mf_w.l(ddiv.o)
+    0x08000628   0x08000628   0x00000012   Code   RO         4834    .text               mf_w.l(fflti.o)
+    0x0800063a   0x0800063a   0x00000032   Code   RO         4840    .text               mf_w.l(ffixi.o)
+    0x0800066c   0x0800066c   0x00000030   Code   RO         4848    .text               mf_w.l(cdrcmple.o)
+    0x0800069c   0x0800069c   0x00000014   Code   RO         4852    .text               mf_w.l(cfcmple.o)
+    0x080006b0   0x080006b0   0x00000014   Code   RO         4854    .text               mf_w.l(cfrcmple.o)
+    0x080006c4   0x080006c4   0x0000002c   Code   RO         4915    .text               mc_w.l(uidiv.o)
+    0x080006f0   0x080006f0   0x00000062   Code   RO         4917    .text               mc_w.l(uldiv.o)
+    0x08000752   0x08000752   0x0000001e   Code   RO         4919    .text               mc_w.l(llshl.o)
+    0x08000770   0x08000770   0x00000020   Code   RO         4921    .text               mc_w.l(llushr.o)
+    0x08000790   0x08000790   0x00000024   Code   RO         4923    .text               mc_w.l(llsshr.o)
+    0x080007b4   0x080007b4   0x00000000   Code   RO         4932    .text               mc_w.l(iusefp.o)
+    0x080007b4   0x080007b4   0x0000006e   Code   RO         4933    .text               mf_w.l(fepilogue.o)
+    0x08000822   0x08000822   0x0000003c   Code   RO         4935    .text               mf_w.l(frnd.o)
+    0x0800085e   0x0800085e   0x000000ba   Code   RO         4937    .text               mf_w.l(depilogue.o)
+    0x08000918   0x08000918   0x00000030   Code   RO         4941    .text               mf_w.l(dfixul.o)
+    0x08000948   0x08000948   0x00000024   Code   RO         4947    .text               mc_w.l(init.o)
+    0x0800096c   0x0800096c   0x00000018   Code   RO         4949    .text               mf_w.l(fscalb.o)
+    0x08000984   0x08000984   0x0000000a   Code   RO         4953    .text               mf_w.l(ffltui.o)
+    0x0800098e   0x0800098e   0x00000002   PAD
     0x08000990   0x08000990   0x0000000c   Code   RO         3782    i.Bluetooth_ClearCommand  bluetooth.o
     0x0800099c   0x0800099c   0x0000011c   Code   RO         3783    i.Bluetooth_DecodeCommand  bluetooth.o
     0x08000ab8   0x08000ab8   0x0000000c   Code   RO         3784    i.Bluetooth_GetCommand  bluetooth.o
@@ -2427,28 +2400,28 @@ Memory Map of the image
     0x08000b8e   0x08000b8e   0x00000002   PAD
     0x08000b90   0x08000b90   0x00000094   Code   RO         3788    i.Bluetooth_SetCommandByByte  bluetooth.o
     0x08000c24   0x08000c24   0x0000007c   Code   RO         3789    i.Bluetooth_Task    bluetooth.o
-    0x08000ca0   0x08000ca0   0x00000004   Code   RO         4693    i.BusFault_Handler  stm32f10x_it.o
+    0x08000ca0   0x08000ca0   0x00000004   Code   RO         4676    i.BusFault_Handler  stm32f10x_it.o
     0x08000ca4   0x08000ca4   0x00000038   Code   RO         3836    i.CarBoard_BeepFor  carboard.o
     0x08000cdc   0x08000cdc   0x000000b4   Code   RO         3837    i.CarBoard_Init     carboard.o
     0x08000d90   0x08000d90   0x0000000c   Code   RO         3838    i.CarBoard_Millis   carboard.o
     0x08000d9c   0x08000d9c   0x00000148   Code   RO         3877    i.CarMenu_Remote    carmenu.o
     0x08000ee4   0x08000ee4   0x00000018   Code   RO         3878    i.CarMenu_RunLine   carmenu.o
     0x08000efc   0x08000efc   0x00000012   Code   RO         3879    i.CarMenu_RunTrack  carmenu.o
-    0x08000f0e   0x08000f0e   0x00000002   Code   RO         4694    i.DebugMon_Handler  stm32f10x_it.o
+    0x08000f0e   0x08000f0e   0x00000002   Code   RO         4677    i.DebugMon_Handler  stm32f10x_it.o
     0x08000f10   0x08000f10   0x00000018   Code   RO         3196    i.Delay_ms          delay.o
     0x08000f28   0x08000f28   0x0000002e   Code   RO         3198    i.Delay_us          delay.o
-    0x08000f56   0x08000f56   0x00000028   Code   RO         4695    i.EXTI9_5_IRQHandler  stm32f10x_it.o
+    0x08000f56   0x08000f56   0x00000028   Code   RO         4678    i.EXTI9_5_IRQHandler  stm32f10x_it.o
     0x08000f7e   0x08000f7e   0x00000002   PAD
     0x08000f80   0x08000f80   0x0000000c   Code   RO          985    i.EXTI_ClearITPendingBit  stm32f10x_exti.o
     0x08000f8c   0x08000f8c   0x00000028   Code   RO          989    i.EXTI_GetITStatus  stm32f10x_exti.o
     0x08000fb4   0x08000fb4   0x00000094   Code   RO          990    i.EXTI_Init         stm32f10x_exti.o
-    0x08001048   0x08001048   0x00000020   Code   RO         4361    i.Encoder_Clear     encoder.o
-    0x08001068   0x08001068   0x00000056   Code   RO         4362    i.Encoder_EXTI_Init  encoder.o
+    0x08001048   0x08001048   0x00000020   Code   RO         4344    i.Encoder_Clear     encoder.o
+    0x08001068   0x08001068   0x00000056   Code   RO         4345    i.Encoder_EXTI_Init  encoder.o
     0x080010be   0x080010be   0x00000002   PAD
-    0x080010c0   0x080010c0   0x00000050   Code   RO         4364    i.Encoder_GetSampleAndClear  encoder.o
-    0x08001110   0x08001110   0x00000044   Code   RO         4365    i.Encoder_Init      encoder.o
-    0x08001154   0x08001154   0x00000058   Code   RO         4366    i.Encoder_LeftA_IRQHandler  encoder.o
-    0x080011ac   0x080011ac   0x00000058   Code   RO         4367    i.Encoder_RightB_IRQHandler  encoder.o
+    0x080010c0   0x080010c0   0x00000050   Code   RO         4347    i.Encoder_GetSampleAndClear  encoder.o
+    0x08001110   0x08001110   0x00000044   Code   RO         4348    i.Encoder_Init      encoder.o
+    0x08001154   0x08001154   0x00000058   Code   RO         4349    i.Encoder_LeftA_IRQHandler  encoder.o
+    0x080011ac   0x080011ac   0x00000058   Code   RO         4350    i.Encoder_RightB_IRQHandler  encoder.o
     0x08001204   0x08001204   0x0000000c   Code   RO         1041    i.FLASH_ClearFlag   stm32f10x_flash.o
     0x08001210   0x08001210   0x0000004c   Code   RO         1046    i.FLASH_ErasePage   stm32f10x_flash.o
     0x0800125c   0x0800125c   0x00000034   Code   RO         1047    i.FLASH_GetBank1Status  stm32f10x_flash.o
@@ -2468,7 +2441,7 @@ Memory Map of the image
     0x08001644   0x08001644   0x00000028   Code   RO         3967    i.Gap_Pivot         track_control.o
     0x0800166c   0x0800166c   0x00000020   Code   RO         3968    i.Gap_Rejoin        track_control.o
     0x0800168c   0x0800168c   0x00000040   Code   RO         3969    i.Gap_StartSearch   track_control.o
-    0x080016cc   0x080016cc   0x00000004   Code   RO         4696    i.HardFault_Handler  stm32f10x_it.o
+    0x080016cc   0x080016cc   0x00000004   Code   RO         4679    i.HardFault_Handler  stm32f10x_it.o
     0x080016d0   0x080016d0   0x00000104   Code   RO         3500    i.Key_GetNum        key.o
     0x080017d4   0x080017d4   0x0000002c   Code   RO         3501    i.Key_Init          key.o
     0x08001800   0x08001800   0x00000034   Code   RO         3528    i.Key_WaitScan      menu.o
@@ -2477,43 +2450,43 @@ Memory Map of the image
     0x0800185c   0x0800185c   0x0000000a   Code   RO         3721    i.LED_Off           led.o
     0x08001866   0x08001866   0x0000000a   Code   RO         3722    i.LED_On            led.o
     0x08001870   0x08001870   0x000000a0   Code   RO         3529    i.LED_SyncDisplay   menu.o
-    0x08001910   0x08001910   0x00000020   Code   RO         4545    i.MPU_IIC_Ack       mpu_softi2c.o
-    0x08001930   0x08001930   0x00000020   Code   RO         4547    i.MPU_IIC_NAck      mpu_softi2c.o
-    0x08001950   0x08001950   0x0000004c   Code   RO         4548    i.MPU_IIC_ReadByte  mpu_softi2c.o
-    0x0800199c   0x0800199c   0x00000024   Code   RO         4549    i.MPU_IIC_SDA_In    mpu_softi2c.o
-    0x080019c0   0x080019c0   0x00000024   Code   RO         4550    i.MPU_IIC_SDA_Out   mpu_softi2c.o
-    0x080019e4   0x080019e4   0x00000034   Code   RO         4551    i.MPU_IIC_SendByte  mpu_softi2c.o
-    0x08001a18   0x08001a18   0x00000020   Code   RO         4552    i.MPU_IIC_Start     mpu_softi2c.o
-    0x08001a38   0x08001a38   0x00000020   Code   RO         4553    i.MPU_IIC_Stop      mpu_softi2c.o
-    0x08001a58   0x08001a58   0x00000040   Code   RO         4554    i.MPU_IIC_WaitAck   mpu_softi2c.o
-    0x08001a98   0x08001a98   0x0000001c   Code   RO         4555    i.MPU_IIC_WriteSCL  mpu_softi2c.o
-    0x08001ab4   0x08001ab4   0x0000001c   Code   RO         4556    i.MPU_IIC_WriteSDA  mpu_softi2c.o
-    0x08001ad0   0x08001ad0   0x00000010   Code   RO         4484    i.Manual_Control_AbsS16  manual_control.o
-    0x08001ae0   0x08001ae0   0x0000001a   Code   RO         4485    i.Manual_Control_ClampCorrection  manual_control.o
-    0x08001afa   0x08001afa   0x0000001a   Code   RO         4486    i.Manual_Control_ClampIntegral  manual_control.o
-    0x08001b14   0x08001b14   0x00000020   Code   RO         4487    i.Manual_Control_ClampSpeed  manual_control.o
-    0x08001b34   0x08001b34   0x0000001a   Code   RO         4488    i.Manual_Control_ClampYawCorrection  manual_control.o
+    0x08001910   0x08001910   0x00000020   Code   RO         4528    i.MPU_IIC_Ack       mpu_softi2c.o
+    0x08001930   0x08001930   0x00000020   Code   RO         4530    i.MPU_IIC_NAck      mpu_softi2c.o
+    0x08001950   0x08001950   0x0000004c   Code   RO         4531    i.MPU_IIC_ReadByte  mpu_softi2c.o
+    0x0800199c   0x0800199c   0x00000024   Code   RO         4532    i.MPU_IIC_SDA_In    mpu_softi2c.o
+    0x080019c0   0x080019c0   0x00000024   Code   RO         4533    i.MPU_IIC_SDA_Out   mpu_softi2c.o
+    0x080019e4   0x080019e4   0x00000034   Code   RO         4534    i.MPU_IIC_SendByte  mpu_softi2c.o
+    0x08001a18   0x08001a18   0x00000020   Code   RO         4535    i.MPU_IIC_Start     mpu_softi2c.o
+    0x08001a38   0x08001a38   0x00000020   Code   RO         4536    i.MPU_IIC_Stop      mpu_softi2c.o
+    0x08001a58   0x08001a58   0x00000040   Code   RO         4537    i.MPU_IIC_WaitAck   mpu_softi2c.o
+    0x08001a98   0x08001a98   0x0000001c   Code   RO         4538    i.MPU_IIC_WriteSCL  mpu_softi2c.o
+    0x08001ab4   0x08001ab4   0x0000001c   Code   RO         4539    i.MPU_IIC_WriteSDA  mpu_softi2c.o
+    0x08001ad0   0x08001ad0   0x00000010   Code   RO         4467    i.Manual_Control_AbsS16  manual_control.o
+    0x08001ae0   0x08001ae0   0x0000001a   Code   RO         4468    i.Manual_Control_ClampCorrection  manual_control.o
+    0x08001afa   0x08001afa   0x0000001a   Code   RO         4469    i.Manual_Control_ClampIntegral  manual_control.o
+    0x08001b14   0x08001b14   0x00000020   Code   RO         4470    i.Manual_Control_ClampSpeed  manual_control.o
+    0x08001b34   0x08001b34   0x0000001a   Code   RO         4471    i.Manual_Control_ClampYawCorrection  manual_control.o
     0x08001b4e   0x08001b4e   0x00000002   PAD
-    0x08001b50   0x08001b50   0x00000040   Code   RO         4489    i.Manual_Control_LimitYawError  manual_control.o
-    0x08001b90   0x08001b90   0x000001e0   Code   RO         4490    i.Manual_Control_Run  manual_control.o
-    0x08001d70   0x08001d70   0x00000004   Code   RO         4697    i.MemManage_Handler  stm32f10x_it.o
+    0x08001b50   0x08001b50   0x00000040   Code   RO         4472    i.Manual_Control_LimitYawError  manual_control.o
+    0x08001b90   0x08001b90   0x000001e0   Code   RO         4473    i.Manual_Control_Run  manual_control.o
+    0x08001d70   0x08001d70   0x00000004   Code   RO         4680    i.MemManage_Handler  stm32f10x_it.o
     0x08001d74   0x08001d74   0x000000c4   Code   RO         3530    i.Menu_CheckCommand  menu.o
     0x08001e38   0x08001e38   0x000000d8   Code   RO         3531    i.Menu_ParseByte    menu.o
     0x08001f10   0x08001f10   0x00000040   Code   RO         3532    i.Menu_SerialTask   menu.o
-    0x08001f50   0x08001f50   0x00000070   Code   RO         4410    i.Motor_ApplyLeft   motor.o
-    0x08001fc0   0x08001fc0   0x00000070   Code   RO         4411    i.Motor_ApplyRight  motor.o
-    0x08002030   0x08002030   0x00000016   Code   RO         4412    i.Motor_ClampSpeed  motor.o
+    0x08001f50   0x08001f50   0x00000070   Code   RO         4393    i.Motor_ApplyLeft   motor.o
+    0x08001fc0   0x08001fc0   0x00000070   Code   RO         4394    i.Motor_ApplyRight  motor.o
+    0x08002030   0x08002030   0x00000016   Code   RO         4395    i.Motor_ClampSpeed  motor.o
     0x08002046   0x08002046   0x00000002   PAD
-    0x08002048   0x08002048   0x00000010   Code   RO         4413    i.Motor_GetState    motor.o
-    0x08002058   0x08002058   0x000000dc   Code   RO         4414    i.Motor_Init        motor.o
-    0x08002134   0x08002134   0x00000014   Code   RO         4415    i.Motor_SetGpioLevel  motor.o
-    0x08002148   0x08002148   0x00000024   Code   RO         4416    i.Motor_SetLeft     motor.o
-    0x0800216c   0x0800216c   0x00000014   Code   RO         4417    i.Motor_SetLeftPwm  motor.o
-    0x08002180   0x08002180   0x00000024   Code   RO         4418    i.Motor_SetRight    motor.o
-    0x080021a4   0x080021a4   0x00000014   Code   RO         4419    i.Motor_SetRightPwm  motor.o
-    0x080021b8   0x080021b8   0x00000054   Code   RO         4420    i.Motor_SetSpeed    motor.o
-    0x0800220c   0x0800220c   0x00000014   Code   RO         4421    i.Motor_Stop        motor.o
-    0x08002220   0x08002220   0x00000002   Code   RO         4698    i.NMI_Handler       stm32f10x_it.o
+    0x08002048   0x08002048   0x00000010   Code   RO         4396    i.Motor_GetState    motor.o
+    0x08002058   0x08002058   0x000000dc   Code   RO         4397    i.Motor_Init        motor.o
+    0x08002134   0x08002134   0x00000014   Code   RO         4398    i.Motor_SetGpioLevel  motor.o
+    0x08002148   0x08002148   0x00000024   Code   RO         4399    i.Motor_SetLeft     motor.o
+    0x0800216c   0x0800216c   0x00000014   Code   RO         4400    i.Motor_SetLeftPwm  motor.o
+    0x08002180   0x08002180   0x00000024   Code   RO         4401    i.Motor_SetRight    motor.o
+    0x080021a4   0x080021a4   0x00000014   Code   RO         4402    i.Motor_SetRightPwm  motor.o
+    0x080021b8   0x080021b8   0x00000054   Code   RO         4403    i.Motor_SetSpeed    motor.o
+    0x0800220c   0x0800220c   0x00000014   Code   RO         4404    i.Motor_Stop        motor.o
+    0x08002220   0x08002220   0x00000002   Code   RO         4681    i.NMI_Handler       stm32f10x_it.o
     0x08002222   0x08002222   0x00000002   PAD
     0x08002224   0x08002224   0x00000070   Code   RO          137    i.NVIC_Init         misc.o
     0x08002294   0x08002294   0x00000014   Code   RO          138    i.NVIC_PriorityGroupConfig  misc.o
@@ -2536,11 +2509,11 @@ Memory Map of the image
     0x080028ec   0x080028ec   0x00000018   Code   RO         3251    i.OLED_W_SDA        oled.o
     0x08002904   0x08002904   0x00000012   Code   RO         3252    i.OLED_WriteData    oled.o
     0x08002916   0x08002916   0x00000002   PAD
-    0x08002918   0x08002918   0x00000014   Code   RO         4622    i.Panel_Init        panelio.o
-    0x0800292c   0x0800292c   0x0000004c   Code   RO         4623    i.Panel_Keys        panelio.o
-    0x08002978   0x08002978   0x00000020   Code   RO         4624    i.Panel_Leds        panelio.o
-    0x08002998   0x08002998   0x0000000c   Code   RO         4625    i.Panel_Present     panelio.o
-    0x080029a4   0x080029a4   0x00000002   Code   RO         4699    i.PendSV_Handler    stm32f10x_it.o
+    0x08002918   0x08002918   0x00000014   Code   RO         4605    i.Panel_Init        panelio.o
+    0x0800292c   0x0800292c   0x0000004c   Code   RO         4606    i.Panel_Keys        panelio.o
+    0x08002978   0x08002978   0x00000020   Code   RO         4607    i.Panel_Leds        panelio.o
+    0x08002998   0x08002998   0x0000000c   Code   RO         4608    i.Panel_Present     panelio.o
+    0x080029a4   0x080029a4   0x00000002   Code   RO         4682    i.PendSV_Handler    stm32f10x_it.o
     0x080029a6   0x080029a6   0x00000002   PAD
     0x080029a8   0x080029a8   0x00000020   Code   RO         1775    i.RCC_APB1PeriphClockCmd  stm32f10x_rcc.o
     0x080029c8   0x080029c8   0x00000020   Code   RO         1777    i.RCC_APB2PeriphClockCmd  stm32f10x_rcc.o
@@ -2554,7 +2527,7 @@ Memory Map of the image
     0x08002ccc   0x08002ccc   0x00000074   Code   RO         3975    i.Ring_Spur         track_control.o
     0x08002d40   0x08002d40   0x00000050   Code   RO         3976    i.Ring_Stripe       track_control.o
     0x08002d90   0x08002d90   0x000000bc   Code   RO         3977    i.Ring_Timeout      track_control.o
-    0x08002e4c   0x08002e4c   0x00000002   Code   RO         4700    i.SVC_Handler       stm32f10x_it.o
+    0x08002e4c   0x08002e4c   0x00000002   Code   RO         4683    i.SVC_Handler       stm32f10x_it.o
     0x08002e4e   0x08002e4e   0x00000002   PAD
     0x08002e50   0x08002e50   0x0000003c   Code   RO         3617    i.Serial_GetRxData  serial.o
     0x08002e8c   0x08002e8c   0x0000001c   Code   RO         3618    i.Serial_GetRxFlag  serial.o
@@ -2566,7 +2539,7 @@ Memory Map of the image
     0x08002f66   0x08002f66   0x00000008   Code   RO           24    i.SetSysClock       system_stm32f10x.o
     0x08002f6e   0x08002f6e   0x00000002   PAD
     0x08002f70   0x08002f70   0x000000e0   Code   RO           25    i.SetSysClockTo72   system_stm32f10x.o
-    0x08003050   0x08003050   0x00000002   Code   RO         4701    i.SysTick_Handler   stm32f10x_it.o
+    0x08003050   0x08003050   0x00000002   Code   RO         4684    i.SysTick_Handler   stm32f10x_it.o
     0x08003052   0x08003052   0x00000002   PAD
     0x08003054   0x08003054   0x00000060   Code   RO           27    i.SystemInit        system_stm32f10x.o
     0x080030b4   0x080030b4   0x00000048   Code   RO         3839    i.TIM2_IRQHandler   carboard.o
@@ -2587,162 +2560,161 @@ Memory Map of the image
     0x080032e4   0x080032e4   0x000000a4   Code   RO         2492    i.TIM_TimeBaseInit  stm32f10x_tim.o
     0x08003388   0x08003388   0x00000012   Code   RO         2493    i.TIM_TimeBaseStructInit  stm32f10x_tim.o
     0x0800339a   0x0800339a   0x00000002   PAD
-    0x0800339c   0x0800339c   0x000000d0   Code   RO         4284    i.TrackSettings_Save  tracksettings.o
-    0x0800346c   0x0800346c   0x00000020   Code   RO         4285    i.TrackSettings_Speed  tracksettings.o
-    0x0800348c   0x0800348c   0x0000003c   Code   RO         4137    i.Track_BeginRun    laptrack.o
-    0x080034c8   0x080034c8   0x000004ec   Code   RO         3978    i.Track_CheckGap    track_control.o
-    0x080039b4   0x080039b4   0x00000020   Code   RO         3979    i.Track_ClampCommand  track_control.o
-    0x080039d4   0x080039d4   0x00000024   Code   RO         3980    i.Track_ClearSteering  track_control.o
-    0x080039f8   0x080039f8   0x00000038   Code   RO         3981    i.Track_Control_ForwardDeltas  track_control.o
-    0x08003a30   0x08003a30   0x000001b0   Code   RO         3982    i.Track_Control_Observe  track_control.o
-    0x08003be0   0x08003be0   0x00000024   Code   RO         3983    i.Track_Control_OnMainLine  track_control.o
-    0x08003c04   0x08003c04   0x00000058   Code   RO         3984    i.Track_Control_Reset  track_control.o
-    0x08003c5c   0x08003c5c   0x00000038   Code   RO         3985    i.Track_Control_RouteStatus  track_control.o
-    0x08003c94   0x08003c94   0x00000470   Code   RO         3987    i.Track_Control_RunMask  track_control.o
-    0x08004104   0x08004104   0x00000064   Code   RO         3988    i.Track_CorrectProbe  track_control.o
-    0x08004168   0x08004168   0x00000024   Code   RO         3989    i.Track_EncoderSign  track_control.o
-    0x0800418c   0x0800418c   0x00000020   Code   RO         4138    i.Track_Halt        laptrack.o
-    0x080041ac   0x080041ac   0x00000040   Code   RO         4324    i.Track_Init        track.o
-    0x080041ec   0x080041ec   0x0000000c   Code   RO         4139    i.Track_Laps        laptrack.o
-    0x080041f8   0x080041f8   0x00000354   Code   RO         4140    i.Track_LineMark    laptrack.o
-    0x0800454c   0x0800454c   0x0000000c   Code   RO         4141    i.Track_Motion      laptrack.o
-    0x08004558   0x08004558   0x0000008c   Code   RO         4142    i.Track_ObserveLine  laptrack.o
-    0x080045e4   0x080045e4   0x00000010   Code   RO         4326    i.Track_ReadPin     track.o
-    0x080045f4   0x080045f4   0x00000058   Code   RO         4327    i.Track_ReadSensors  track.o
-    0x0800464c   0x0800464c   0x00000020   Code   RO         4143    i.Track_Ready       laptrack.o
-    0x0800466c   0x0800466c   0x0000058c   Code   RO         3991    i.Track_RunJunction  track_control.o
-    0x08004bf8   0x08004bf8   0x0000004a   Code   RO         3992    i.Track_SampleEncoder  track_control.o
-    0x08004c42   0x08004c42   0x00000056   Code   RO         3993    i.Track_SetPwm      track_control.o
-    0x08004c98   0x08004c98   0x0000002a   Code   RO         3994    i.Track_SingleOffset  track_control.o
-    0x08004cc2   0x08004cc2   0x00000002   PAD
-    0x08004cc4   0x08004cc4   0x00000034   Code   RO         4144    i.Track_Start       laptrack.o
-    0x08004cf8   0x08004cf8   0x0000000c   Code   RO         4145    i.Track_Status      laptrack.o
-    0x08004d04   0x08004d04   0x000004a0   Code   RO         4146    i.Track_Step        laptrack.o
-    0x080051a4   0x080051a4   0x00000018   Code   RO         3995    i.Track_Stop        track_control.o
-    0x080051bc   0x080051bc   0x0000001c   Code   RO         4147    i.Track_Time        laptrack.o
-    0x080051d8   0x080051d8   0x00000050   Code   RO         3996    i.Track_UpdatePid   track_control.o
-    0x08005228   0x08005228   0x00000074   Code   RO         4528    i.UART2_Bluetooth_Init  uart_drv.o
-    0x0800529c   0x0800529c   0x00000040   Code   RO         4529    i.UART_InitCommon   uart_drv.o
-    0x080052dc   0x080052dc   0x00000068   Code   RO         3627    i.USART3_IRQHandler  serial.o
-    0x08005344   0x08005344   0x00000018   Code   RO         2960    i.USART_Cmd         stm32f10x_usart.o
-    0x0800535c   0x0800535c   0x0000001a   Code   RO         2963    i.USART_GetFlagStatus  stm32f10x_usart.o
-    0x08005376   0x08005376   0x00000054   Code   RO         2964    i.USART_GetITStatus  stm32f10x_usart.o
-    0x080053ca   0x080053ca   0x0000004a   Code   RO         2966    i.USART_ITConfig    stm32f10x_usart.o
-    0x08005414   0x08005414   0x000000d8   Code   RO         2967    i.USART_Init        stm32f10x_usart.o
-    0x080054ec   0x080054ec   0x0000000a   Code   RO         2974    i.USART_ReceiveData  stm32f10x_usart.o
-    0x080054f6   0x080054f6   0x00000008   Code   RO         2977    i.USART_SendData    stm32f10x_usart.o
-    0x080054fe   0x080054fe   0x00000004   Code   RO         4702    i.UsageFault_Handler  stm32f10x_it.o
-    0x08005502   0x08005502   0x00000002   PAD
-    0x08005504   0x08005504   0x00000024   Code   RO         4818    i.__0vsprintf       mc_w.l(printfa.o)
-    0x08005528   0x08005528   0x00000026   Code   RO         4899    i.__ARM_fpclassifyf  m_ws.l(fpclassifyf.o)
-    0x0800554e   0x0800554e   0x00000006   Code   RO         4902    i.__mathlib_flt_infnan  m_ws.l(funder.o)
-    0x08005554   0x08005554   0x00000008   Code   RO         4904    i.__mathlib_flt_invalid  m_ws.l(funder.o)
-    0x0800555c   0x0800555c   0x0000000a   Code   RO         4907    i.__mathlib_flt_underflow  m_ws.l(funder.o)
-    0x08005566   0x08005566   0x00000002   PAD
-    0x08005568   0x08005568   0x00000168   Code   RO         4916    i.__mathlib_rredf2  m_ws.l(rredf.o)
-    0x080056d0   0x080056d0   0x0000000e   Code   RO         4974    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080056de   0x080056de   0x00000002   Code   RO         4975    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080056e0   0x080056e0   0x0000000e   Code   RO         4976    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x080056ee   0x080056ee   0x00000002   PAD
-    0x080056f0   0x080056f0   0x0000000c   Code   RO         4946    i.__set_errno       mc_w.l(errno.o)
-    0x080056fc   0x080056fc   0x00000184   Code   RO         4819    i._fp_digits        mc_w.l(printfa.o)
-    0x08005880   0x08005880   0x000006dc   Code   RO         4820    i._printf_core      mc_w.l(printfa.o)
-    0x08005f5c   0x08005f5c   0x00000024   Code   RO         4821    i._printf_post_padding  mc_w.l(printfa.o)
-    0x08005f80   0x08005f80   0x0000002e   Code   RO         4822    i._printf_pre_padding  mc_w.l(printfa.o)
-    0x08005fae   0x08005fae   0x0000000a   Code   RO         4824    i._sputc            mc_w.l(printfa.o)
-    0x08005fb8   0x08005fb8   0x00000032   Code   RO         3880    i.blackMask         carmenu.o
-    0x08005fea   0x08005fea   0x00000002   PAD
-    0x08005fec   0x08005fec   0x000000f8   Code   RO         4148    i.checkLap          laptrack.o
-    0x080060e4   0x080060e4   0x0000017c   Code   RO         4783    i.cosf              m_ws.l(cosf.o)
-    0x08006260   0x08006260   0x00000042   Code   RO         3533    i.drawRow           menu.o
-    0x080062a2   0x080062a2   0x0000003c   Code   RO         3881    i.drawSensors       carmenu.o
-    0x080062de   0x080062de   0x00000002   PAD
-    0x080062e0   0x080062e0   0x00000068   Code   RO         3882    i.drawTrackPage     carmenu.o
-    0x08006348   0x08006348   0x00000098   Code   RO         4149    i.finishAfterIslands  laptrack.o
-    0x080063e0   0x080063e0   0x000000d0   Code   RO         4150    i.followCorrection  laptrack.o
-    0x080064b0   0x080064b0   0x00000064   Code   RO         4151    i.inReturnSection   laptrack.o
-    0x08006514   0x08006514   0x0000004c   Code   RO         4286    i.latest            tracksettings.o
-    0x08006560   0x08006560   0x00000228   Code   RO         4152    i.lineCrossing      laptrack.o
-    0x08006788   0x08006788   0x00000194   Code   RO         4153    i.lineProgress      laptrack.o
-    0x0800691c   0x0800691c   0x00000068   Code   RO         4659    i.main              main.o
-    0x08006984   0x08006984   0x00000030   Code   RO         4154    i.maneuver          laptrack.o
-    0x080069b4   0x080069b4   0x00000014   Code   RO         3534    i.menu1             menu.o
-    0x080069c8   0x080069c8   0x0000013c   Code   RO         3535    i.menu2_LED         menu.o
-    0x08006b04   0x08006b04   0x00000060   Code   RO         3536    i.menu2_func        menu.o
-    0x08006b64   0x08006b64   0x000000f0   Code   RO         3537    i.menu2_message     menu.o
-    0x08006c54   0x08006c54   0x00000050   Code   RO         4155    i.nearLaunch        laptrack.o
-    0x08006ca4   0x08006ca4   0x00000020   Code   RO         3254    i.oledConfigure     oled.o
-    0x08006cc4   0x08006cc4   0x00000028   Code   RO         3255    i.oledIdle          oled.o
-    0x08006cec   0x08006cec   0x00000064   Code   RO         3256    i.oledReleaseBus    oled.o
-    0x08006d50   0x08006d50   0x0000007c   Code   RO         3257    i.oledSendByte      oled.o
-    0x08006dcc   0x08006dcc   0x0000002e   Code   RO         3258    i.oledStop          oled.o
-    0x08006dfa   0x08006dfa   0x00000002   PAD
-    0x08006dfc   0x08006dfc   0x00000080   Code   RO         3259    i.oledWrite         oled.o
-    0x08006e7c   0x08006e7c   0x0000003c   Code   RO         3883    i.readCommand       carmenu.o
-    0x08006eb8   0x08006eb8   0x00000118   Code   RO         3884    i.recordTrack       carmenu.o
-    0x08006fd0   0x08006fd0   0x0000006a   Code   RO         3885    i.remoteDrive       carmenu.o
-    0x0800703a   0x0800703a   0x00000002   PAD
-    0x0800703c   0x0800703c   0x00000080   Code   RO         3886    i.remoteReport      carmenu.o
-    0x080070bc   0x080070bc   0x0000033c   Code   RO         3887    i.runTrackPage      carmenu.o
-    0x080073f8   0x080073f8   0x000000ba   Code   RO         3538    i.selectItem        menu.o
-    0x080074b2   0x080074b2   0x00000002   PAD
-    0x080074b4   0x080074b4   0x00000014   Code   RO         3724    i.setLamps          led.o
-    0x080074c8   0x080074c8   0x0000015c   Code   RO         3888    i.showTrackLog      carmenu.o
-    0x08007624   0x08007624   0x00000188   Code   RO         4793    i.sinf              m_ws.l(sinf.o)
-    0x080077ac   0x080077ac   0x000000f8   Code   RO         3539    i.speedSettings     menu.o
-    0x080078a4   0x080078a4   0x00000020   Code   RO         4156    i.stop              laptrack.o
-    0x080078c4   0x080078c4   0x00000064   Code   RO         4157    i.turn              laptrack.o
-    0x08007928   0x08007928   0x00000108   Code   RO         4158    i.updatePosition    laptrack.o
-    0x08007a30   0x08007a30   0x0000003c   Code   RO         4287    i.validPage         tracksettings.o
-    0x08007a6c   0x08007a6c   0x00000024   Code   RO         4288    i.validSpeed        tracksettings.o
-    0x08007a90   0x08007a90   0x0000001c   Code   RO         4159    i.wideBar           laptrack.o
-    0x08007aac   0x08007aac   0x00000030   Code   RO         4626    i.writePort         panelio.o
-    0x08007adc   0x08007adc   0x00000019   Data   RO         3261    .constdata          oled.o
-    0x08007af5   0x08007af5   0x00001eb6   Data   RO         3488    .constdata          oled_data.o
-    0x080099ab   0x080099ab   0x00000001   PAD
-    0x080099ac   0x080099ac   0x00000020   Data   RO         3540    .constdata          menu.o
-    0x080099cc   0x080099cc   0x0000017c   Data   RO         3890    .constdata          carmenu.o
-    0x08009b48   0x08009b48   0x00000008   Data   RO         4289    .constdata          tracksettings.o
-    0x08009b50   0x08009b50   0x00000020   Data   RO         4917    .constdata          m_ws.l(rredf.o)
-    0x08009b70   0x08009b70   0x00000059   Data   RO         3541    .conststring        menu.o
-    0x08009bc9   0x08009bc9   0x00000003   PAD
-    0x08009bcc   0x08009bcc   0x000000ad   Data   RO         3891    .conststring        carmenu.o
-    0x08009c79   0x08009c79   0x00000003   PAD
-    0x08009c7c   0x08009c7c   0x00000020   Data   RO         4972    Region$$Table       anon$$obj.o
+    0x0800339c   0x0800339c   0x000000d0   Code   RO         4267    i.TrackSettings_Save  tracksettings.o
+    0x0800346c   0x0800346c   0x00000020   Code   RO         4268    i.TrackSettings_Speed  tracksettings.o
+    0x0800348c   0x0800348c   0x00000044   Code   RO         4142    i.Track_BeginRun    laptrack.o
+    0x080034d0   0x080034d0   0x000004ec   Code   RO         3978    i.Track_CheckGap    track_control.o
+    0x080039bc   0x080039bc   0x00000020   Code   RO         3979    i.Track_ClampCommand  track_control.o
+    0x080039dc   0x080039dc   0x00000024   Code   RO         3980    i.Track_ClearSteering  track_control.o
+    0x08003a00   0x08003a00   0x00000038   Code   RO         3981    i.Track_Control_ForwardDeltas  track_control.o
+    0x08003a38   0x08003a38   0x000001c4   Code   RO         3982    i.Track_Control_Observe  track_control.o
+    0x08003bfc   0x08003bfc   0x00000024   Code   RO         3983    i.Track_Control_OnMainLine  track_control.o
+    0x08003c20   0x08003c20   0x0000007c   Code   RO         3984    i.Track_Control_Reset  track_control.o
+    0x08003c9c   0x08003c9c   0x00000038   Code   RO         3985    i.Track_Control_RouteStatus  track_control.o
+    0x08003cd4   0x08003cd4   0x00000486   Code   RO         3987    i.Track_Control_RunMask  track_control.o
+    0x0800415a   0x0800415a   0x00000064   Code   RO         3988    i.Track_CorrectProbe  track_control.o
+    0x080041be   0x080041be   0x00000024   Code   RO         3989    i.Track_EncoderSign  track_control.o
+    0x080041e2   0x080041e2   0x00000002   PAD
+    0x080041e4   0x080041e4   0x0000006c   Code   RO         3990    i.Track_FollowBase  track_control.o
+    0x08004250   0x08004250   0x00000020   Code   RO         4143    i.Track_Halt        laptrack.o
+    0x08004270   0x08004270   0x00000040   Code   RO         4307    i.Track_Init        track.o
+    0x080042b0   0x080042b0   0x0000000c   Code   RO         4144    i.Track_Laps        laptrack.o
+    0x080042bc   0x080042bc   0x00000038   Code   RO         4145    i.Track_LineMark    laptrack.o
+    0x080042f4   0x080042f4   0x0000000c   Code   RO         4146    i.Track_Motion      laptrack.o
+    0x08004300   0x08004300   0x000000e4   Code   RO         4147    i.Track_ObserveLine  laptrack.o
+    0x080043e4   0x080043e4   0x0000007c   Code   RO         3992    i.Track_ProbeOffset  track_control.o
+    0x08004460   0x08004460   0x00000010   Code   RO         4309    i.Track_ReadPin     track.o
+    0x08004470   0x08004470   0x00000058   Code   RO         4310    i.Track_ReadSensors  track.o
+    0x080044c8   0x080044c8   0x00000020   Code   RO         4148    i.Track_Ready       laptrack.o
+    0x080044e8   0x080044e8   0x0000058c   Code   RO         3993    i.Track_RunJunction  track_control.o
+    0x08004a74   0x08004a74   0x0000004a   Code   RO         3994    i.Track_SampleEncoder  track_control.o
+    0x08004abe   0x08004abe   0x00000002   PAD
+    0x08004ac0   0x08004ac0   0x000000a4   Code   RO         3995    i.Track_SetPwm      track_control.o
+    0x08004b64   0x08004b64   0x0000000c   Code   RO         4149    i.Track_Status      laptrack.o
+    0x08004b70   0x08004b70   0x00000018   Code   RO         3996    i.Track_Stop        track_control.o
+    0x08004b88   0x08004b88   0x0000001c   Code   RO         4150    i.Track_Time        laptrack.o
+    0x08004ba4   0x08004ba4   0x00000050   Code   RO         3997    i.Track_UpdatePid   track_control.o
+    0x08004bf4   0x08004bf4   0x00000074   Code   RO         4511    i.UART2_Bluetooth_Init  uart_drv.o
+    0x08004c68   0x08004c68   0x00000040   Code   RO         4512    i.UART_InitCommon   uart_drv.o
+    0x08004ca8   0x08004ca8   0x00000068   Code   RO         3627    i.USART3_IRQHandler  serial.o
+    0x08004d10   0x08004d10   0x00000018   Code   RO         2960    i.USART_Cmd         stm32f10x_usart.o
+    0x08004d28   0x08004d28   0x0000001a   Code   RO         2963    i.USART_GetFlagStatus  stm32f10x_usart.o
+    0x08004d42   0x08004d42   0x00000054   Code   RO         2964    i.USART_GetITStatus  stm32f10x_usart.o
+    0x08004d96   0x08004d96   0x0000004a   Code   RO         2966    i.USART_ITConfig    stm32f10x_usart.o
+    0x08004de0   0x08004de0   0x000000d8   Code   RO         2967    i.USART_Init        stm32f10x_usart.o
+    0x08004eb8   0x08004eb8   0x0000000a   Code   RO         2974    i.USART_ReceiveData  stm32f10x_usart.o
+    0x08004ec2   0x08004ec2   0x00000008   Code   RO         2977    i.USART_SendData    stm32f10x_usart.o
+    0x08004eca   0x08004eca   0x00000004   Code   RO         4685    i.UsageFault_Handler  stm32f10x_it.o
+    0x08004ece   0x08004ece   0x00000002   PAD
+    0x08004ed0   0x08004ed0   0x00000024   Code   RO         4801    i.__0vsprintf       mc_w.l(printfa.o)
+    0x08004ef4   0x08004ef4   0x00000026   Code   RO         4880    i.__ARM_fpclassifyf  m_ws.l(fpclassifyf.o)
+    0x08004f1a   0x08004f1a   0x00000006   Code   RO         4883    i.__mathlib_flt_infnan  m_ws.l(funder.o)
+    0x08004f20   0x08004f20   0x00000008   Code   RO         4885    i.__mathlib_flt_invalid  m_ws.l(funder.o)
+    0x08004f28   0x08004f28   0x0000000a   Code   RO         4888    i.__mathlib_flt_underflow  m_ws.l(funder.o)
+    0x08004f32   0x08004f32   0x00000002   PAD
+    0x08004f34   0x08004f34   0x00000168   Code   RO         4897    i.__mathlib_rredf2  m_ws.l(rredf.o)
+    0x0800509c   0x0800509c   0x0000000e   Code   RO         4957    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080050aa   0x080050aa   0x00000002   Code   RO         4958    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080050ac   0x080050ac   0x0000000e   Code   RO         4959    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080050ba   0x080050ba   0x00000002   PAD
+    0x080050bc   0x080050bc   0x0000000c   Code   RO         4927    i.__set_errno       mc_w.l(errno.o)
+    0x080050c8   0x080050c8   0x00000184   Code   RO         4802    i._fp_digits        mc_w.l(printfa.o)
+    0x0800524c   0x0800524c   0x000006dc   Code   RO         4803    i._printf_core      mc_w.l(printfa.o)
+    0x08005928   0x08005928   0x00000024   Code   RO         4804    i._printf_post_padding  mc_w.l(printfa.o)
+    0x0800594c   0x0800594c   0x0000002e   Code   RO         4805    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x0800597a   0x0800597a   0x0000000a   Code   RO         4807    i._sputc            mc_w.l(printfa.o)
+    0x08005984   0x08005984   0x00000032   Code   RO         3880    i.blackMask         carmenu.o
+    0x080059b6   0x080059b6   0x00000002   PAD
+    0x080059b8   0x080059b8   0x000000f8   Code   RO         4151    i.checkLap          laptrack.o
+    0x08005ab0   0x08005ab0   0x00000354   Code   RO         4152    i.checkMainCourseMark  laptrack.o
+    0x08005e04   0x08005e04   0x0000017c   Code   RO         4766    i.cosf              m_ws.l(cosf.o)
+    0x08005f80   0x08005f80   0x00000042   Code   RO         3533    i.drawRow           menu.o
+    0x08005fc2   0x08005fc2   0x0000003c   Code   RO         3881    i.drawSensors       carmenu.o
+    0x08005ffe   0x08005ffe   0x00000002   PAD
+    0x08006000   0x08006000   0x00000068   Code   RO         3882    i.drawTrackPage     carmenu.o
+    0x08006068   0x08006068   0x00000098   Code   RO         4153    i.finishAfterIslands  laptrack.o
+    0x08006100   0x08006100   0x00000064   Code   RO         4154    i.inReturnSection   laptrack.o
+    0x08006164   0x08006164   0x0000004c   Code   RO         4269    i.latest            tracksettings.o
+    0x080061b0   0x080061b0   0x00000228   Code   RO         4155    i.lineCrossing      laptrack.o
+    0x080063d8   0x080063d8   0x00000194   Code   RO         4156    i.lineProgress      laptrack.o
+    0x0800656c   0x0800656c   0x00000068   Code   RO         4642    i.main              main.o
+    0x080065d4   0x080065d4   0x00000014   Code   RO         3534    i.menu1             menu.o
+    0x080065e8   0x080065e8   0x0000013c   Code   RO         3535    i.menu2_LED         menu.o
+    0x08006724   0x08006724   0x00000060   Code   RO         3536    i.menu2_func        menu.o
+    0x08006784   0x08006784   0x000000f0   Code   RO         3537    i.menu2_message     menu.o
+    0x08006874   0x08006874   0x00000050   Code   RO         4157    i.nearLaunch        laptrack.o
+    0x080068c4   0x080068c4   0x00000020   Code   RO         3254    i.oledConfigure     oled.o
+    0x080068e4   0x080068e4   0x00000028   Code   RO         3255    i.oledIdle          oled.o
+    0x0800690c   0x0800690c   0x00000064   Code   RO         3256    i.oledReleaseBus    oled.o
+    0x08006970   0x08006970   0x0000007c   Code   RO         3257    i.oledSendByte      oled.o
+    0x080069ec   0x080069ec   0x0000002e   Code   RO         3258    i.oledStop          oled.o
+    0x08006a1a   0x08006a1a   0x00000002   PAD
+    0x08006a1c   0x08006a1c   0x00000080   Code   RO         3259    i.oledWrite         oled.o
+    0x08006a9c   0x08006a9c   0x0000003c   Code   RO         3883    i.readCommand       carmenu.o
+    0x08006ad8   0x08006ad8   0x00000118   Code   RO         3884    i.recordTrack       carmenu.o
+    0x08006bf0   0x08006bf0   0x0000006a   Code   RO         3885    i.remoteDrive       carmenu.o
+    0x08006c5a   0x08006c5a   0x00000002   PAD
+    0x08006c5c   0x08006c5c   0x00000080   Code   RO         3886    i.remoteReport      carmenu.o
+    0x08006cdc   0x08006cdc   0x000002dc   Code   RO         3887    i.runTrackPage      carmenu.o
+    0x08006fb8   0x08006fb8   0x000000ba   Code   RO         3538    i.selectItem        menu.o
+    0x08007072   0x08007072   0x00000002   PAD
+    0x08007074   0x08007074   0x00000014   Code   RO         3724    i.setLamps          led.o
+    0x08007088   0x08007088   0x0000015c   Code   RO         3888    i.showTrackLog      carmenu.o
+    0x080071e4   0x080071e4   0x00000188   Code   RO         4776    i.sinf              m_ws.l(sinf.o)
+    0x0800736c   0x0800736c   0x000000f8   Code   RO         3539    i.speedSettings     menu.o
+    0x08007464   0x08007464   0x00000020   Code   RO         4158    i.stop              laptrack.o
+    0x08007484   0x08007484   0x00000108   Code   RO         4159    i.updatePosition    laptrack.o
+    0x0800758c   0x0800758c   0x0000003c   Code   RO         4270    i.validPage         tracksettings.o
+    0x080075c8   0x080075c8   0x00000024   Code   RO         4271    i.validSpeed        tracksettings.o
+    0x080075ec   0x080075ec   0x0000001c   Code   RO         4160    i.wideBar           laptrack.o
+    0x08007608   0x08007608   0x00000030   Code   RO         4609    i.writePort         panelio.o
+    0x08007638   0x08007638   0x00000019   Data   RO         3261    .constdata          oled.o
+    0x08007651   0x08007651   0x00001eb6   Data   RO         3488    .constdata          oled_data.o
+    0x08009507   0x08009507   0x00000001   PAD
+    0x08009508   0x08009508   0x00000020   Data   RO         3540    .constdata          menu.o
+    0x08009528   0x08009528   0x0000017c   Data   RO         3890    .constdata          carmenu.o
+    0x080096a4   0x080096a4   0x00000008   Data   RO         4272    .constdata          tracksettings.o
+    0x080096ac   0x080096ac   0x00000020   Data   RO         4898    .constdata          m_ws.l(rredf.o)
+    0x080096cc   0x080096cc   0x00000059   Data   RO         3541    .conststring        menu.o
+    0x08009725   0x08009725   0x00000003   PAD
+    0x08009728   0x08009728   0x000000ad   Data   RO         3891    .conststring        carmenu.o
+    0x080097d5   0x080097d5   0x00000003   PAD
+    0x080097d8   0x080097d8   0x00000020   Data   RO         4955    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08009c9c, Size: 0x000011c0, Max: 0x00005000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080097f8, Size: 0x00001198, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08009c9c   0x00000014   Data   RW           28    .data               system_stm32f10x.o
-    0x20000014   0x08009cb0   0x00000014   Data   RW         1805    .data               stm32f10x_rcc.o
-    0x20000028   0x08009cc4   0x00000011   Data   RW         3262    .data               oled.o
-    0x20000039   0x08009cd5   0x00000003   PAD
-    0x2000003c   0x08009cd8   0x00000010   Data   RW         3502    .data               key.o
-    0x2000004c   0x08009ce8   0x00000010   Data   RW         3542    .data               menu.o
-    0x2000005c   0x08009cf8   0x00000005   Data   RW         3630    .data               serial.o
-    0x20000061   0x08009cfd   0x00000001   Data   RW         3725    .data               led.o
-    0x20000062   0x08009cfe   0x00000003   Data   RW         3791    .data               bluetooth.o
-    0x20000065   0x08009d01   0x00000003   PAD
-    0x20000068   0x08009d04   0x00000006   Data   RW         3840    .data               carboard.o
-    0x2000006e   0x08009d0a   0x00000002   PAD
-    0x20000070   0x08009d0c   0x00000010   Data   RW         3892    .data               carmenu.o
-    0x20000080   0x08009d1c   0x00000003   Data   RW         3998    .data               track_control.o
-    0x20000083   0x08009d1f   0x00000001   PAD
-    0x20000084   0x08009d20   0x0000000c   Data   RW         4368    .data               encoder.o
-    0x20000090   0x08009d2c   0x00000006   Data   RW         4422    .data               motor.o
-    0x20000096   0x08009d32   0x00000003   Data   RW         4491    .data               manual_control.o
-    0x20000099   0x08009d35   0x00000001   Data   RW         4627    .data               panelio.o
-    0x2000009a   0x08009d36   0x00000002   PAD
-    0x2000009c   0x08009d38   0x00000004   Data   RW         4947    .data               mc_w.l(errno.o)
-    0x200000a0        -       0x00000400   Zero   RW         3260    .bss                oled.o
-    0x200004a0        -       0x00000040   Zero   RW         3629    .bss                serial.o
-    0x200004e0        -       0x00000020   Zero   RW         3790    .bss                bluetooth.o
-    0x20000500        -       0x00000780   Zero   RW         3889    .bss                carmenu.o
-    0x20000c80        -       0x00000084   Zero   RW         3997    .bss                track_control.o
-    0x20000d04        -       0x000000bc   Zero   RW         4160    .bss                laptrack.o
-    0x20000dc0        -       0x00000400   Zero   RW            1    STACK               startup_stm32f10x_md.o
+    0x20000000   0x080097f8   0x00000014   Data   RW           28    .data               system_stm32f10x.o
+    0x20000014   0x0800980c   0x00000014   Data   RW         1805    .data               stm32f10x_rcc.o
+    0x20000028   0x08009820   0x00000011   Data   RW         3262    .data               oled.o
+    0x20000039   0x08009831   0x00000003   PAD
+    0x2000003c   0x08009834   0x00000010   Data   RW         3502    .data               key.o
+    0x2000004c   0x08009844   0x00000010   Data   RW         3542    .data               menu.o
+    0x2000005c   0x08009854   0x00000005   Data   RW         3630    .data               serial.o
+    0x20000061   0x08009859   0x00000001   Data   RW         3725    .data               led.o
+    0x20000062   0x0800985a   0x00000003   Data   RW         3791    .data               bluetooth.o
+    0x20000065   0x0800985d   0x00000003   PAD
+    0x20000068   0x08009860   0x00000006   Data   RW         3840    .data               carboard.o
+    0x2000006e   0x08009866   0x00000002   PAD
+    0x20000070   0x08009868   0x00000010   Data   RW         3892    .data               carmenu.o
+    0x20000080   0x08009878   0x0000000b   Data   RW         3999    .data               track_control.o
+    0x2000008b   0x08009883   0x00000001   PAD
+    0x2000008c   0x08009884   0x0000000c   Data   RW         4351    .data               encoder.o
+    0x20000098   0x08009890   0x00000006   Data   RW         4405    .data               motor.o
+    0x2000009e   0x08009896   0x00000003   Data   RW         4474    .data               manual_control.o
+    0x200000a1   0x08009899   0x00000001   Data   RW         4610    .data               panelio.o
+    0x200000a2   0x0800989a   0x00000002   PAD
+    0x200000a4   0x0800989c   0x00000004   Data   RW         4928    .data               mc_w.l(errno.o)
+    0x200000a8        -       0x00000400   Zero   RW         3260    .bss                oled.o
+    0x200004a8        -       0x00000040   Zero   RW         3629    .bss                serial.o
+    0x200004e8        -       0x00000020   Zero   RW         3790    .bss                bluetooth.o
+    0x20000508        -       0x00000780   Zero   RW         3889    .bss                carmenu.o
+    0x20000c88        -       0x00000084   Zero   RW         3998    .bss                track_control.o
+    0x20000d0c        -       0x00000088   Zero   RW         4161    .bss                laptrack.o
+    0x20000d94   0x080098a0   0x00000004   PAD
+    0x20000d98        -       0x00000400   Zero   RW            1    STACK               startup_stm32f10x_md.o
 
 
 ==============================================================================
@@ -2754,12 +2726,12 @@ Image component sizes
 
        782        162          0          3         32       4772   bluetooth.o
        320         42          0          6          0       4015   carboard.o
-      2334        258        553         16       1920      12394   carmenu.o
+      2238        258        553         16       1920      12282   carmenu.o
          0          0          0          0          0       4508   core_cm3.o
         70          0          0          0          0        866   delay.o
        442         64          0         12          0       3574   encoder.o
        304         40          0         16          0       1296   key.o
-      4632        374          0          0        188      17528   laptrack.o
+      3192        312          0          0        136      13397   laptrack.o
         80         10          0          1          0       2198   led.o
        104         26          0          0          0        491   main.o
        670         30          0          3          0       5045   manual_control.o
@@ -2782,14 +2754,14 @@ Image component sizes
        442          6          0          0          0      11617   stm32f10x_usart.o
        328         28          0         20          0      51521   system_stm32f10x.o
        168         20          0          0          0       1741   track.o
-      6320        200          0          3        132      23683   track_control.o
+      6666        238          0         11        132      24847   track_control.o
        412         22          8          0          0       3559   tracksettings.o
        180         10          0          0          0       1411   uart_drv.o
 
     ----------------------------------------------------------------------
-     25528       2140       8844        156       4384     488458   Object Totals
+     24340       2116       8844        164       4336     485379   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        48          0          7         11          0          0   (incl. Padding)
+        50          0          7         11          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -2861,15 +2833,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     31216       2370       8876        160       4384     478122   Grand Totals
-     31216       2370       8876        160       4384     478122   ELF Image Totals
-     31216       2370       8876        160          0          0   ROM Totals
+     30028       2346       8876        168       4336     475199   Grand Totals
+     30028       2346       8876        168       4336     475199   ELF Image Totals
+     30028       2346       8876        168          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                40092 (  39.15kB)
-    Total RW  Size (RW Data + ZI Data)              4544 (   4.44kB)
-    Total ROM Size (Code + RO Data + RW Data)      40252 (  39.31kB)
+    Total RO  Size (Code + RO Data)                38904 (  37.99kB)
+    Total RW  Size (RW Data + ZI Data)              4504 (   4.40kB)
+    Total ROM Size (Code + RO Data + RW Data)      39072 (  38.16kB)
 
 ==============================================================================
 

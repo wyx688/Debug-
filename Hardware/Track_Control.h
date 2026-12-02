@@ -31,6 +31,6 @@ uint8_t Track_Control_OnMainLine(void);
 void Track_Control_ForwardDeltas(const Encoder_Sample_t *enc, int *left, int *right);
 
 /* 巡线控制运行态复位：模式切换进入循迹前调用。 */
-void Track_Control_Reset(Car_ControlState_t *state);
+void Track_Control_Reset(Car_ControlState_t *state, uint16_t cruisePwm);
 
 #endif

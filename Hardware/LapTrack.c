@@ -12,34 +12,16 @@
 #define LINE_SAMPLE_GAP_MS    12U
 #define PI_F 3.14159265f
 
-/* Wheel travel difference of 30 mm is about 12 degrees with this axle. */
-#define CORNER_MIN_DIFFERENCE_MM 30.0f
-#define CORNER_MEMORY_MS 100U
-#define CORNER_CENTER_SAMPLES 2U
-
-/* PD input is the mean sensor position in sensor spacings; time is in ms. */
-#define FOLLOW_KP 0.85f
-#define FOLLOW_KD_MS 3.0f
-#define FOLLOW_D_FILTER_MS 12.0f
-
 static struct {
     LapStatus status;
     TrackMotion motion;
-    uint16_t speed;
+    uint8_t mainCourse;
     uint8_t target, laps, onStartBar, armed, marks;
     uint8_t blackActive;
     uint32_t blackSince, blackLast;
-    int8_t forkSide;
-    uint32_t firstFork, firstMark;
-    int side, lastEdgeSide;
-    uint32_t lastEdgeTime;
-    float cornerDifference;
-    uint8_t centered, singleCenter;
-    uint8_t haveFollowSample, followBits;
-    uint32_t followTime;
-    float followError, followRate;
-    uint32_t start, elapsed, lastPulse, maneuverTime;
-    float distance, lapStart, maneuverStart, nextFork, x, y, heading;
+    uint32_t firstMark;
+    uint32_t start, elapsed, lastPulse;
+    float distance, lapStart, x, y, heading;
 } run;
 
 /* Local distances between transverse marks are independent of accumulated yaw. */
@@ -79,21 +61,14 @@ static int wideBar(uint8_t bits)
     return (bits & 17U) == 17U && (inner & (inner - 1U)) != 0;
 }
 
-void Track_BeginRun(uint32_t now, uint8_t bits, uint8_t target)
+void Track_BeginRun(uint32_t now, uint8_t bits, uint8_t target, uint8_t mainCourse)
 {
     Track_Ready();
     run.status = LAP_RUNNING;
     run.start = run.lastPulse = now;
     run.target = target;
-    run.onStartBar = wideBar(bits) || bits == 15U || bits == 30U;
-}
-
-void Track_Start(uint32_t now, uint8_t bits, uint8_t target, uint16_t speed)
-{
-    Track_BeginRun(now, bits, target);
-    run.onStartBar = wideBar(bits);
-    run.speed = speed;
-    Motor_SetSpeed(speed, speed);
+    run.mainCourse = mainCourse;
+    run.onStartBar = wideBar(bits) || (mainCourse && (bits == 15U || bits == 30U));
 }
 
 void Track_Halt(uint32_t now)
@@ -253,7 +228,7 @@ static void lineCrossing(uint32_t now)
     }
 }
 
-void Track_LineMark(uint32_t now, uint8_t bits)
+static void checkMainCourseMark(uint32_t now, uint8_t bits)
 {
     int full = bits == 31U;
     int four = wideBar(bits) || bits == 15U || bits == 30U;
@@ -328,14 +303,34 @@ void Track_LineMark(uint32_t now, uint8_t bits)
         stop(LAP_BLACK, now);
 }
 
+void Track_LineMark(uint32_t now, uint8_t bits)
+{
+    if (run.status != LAP_RUNNING) return;
+    if (run.mainCourse) checkMainCourseMark(now, bits);
+    else checkLap(now, wideBar(bits));
+}
+
 void Track_ObserveLine(uint32_t now, Track_State_t state, const Encoder_Sample_t *enc)
 {
     Track_RouteStatus_t route = Track_Control_RouteStatus();
     int left, right;
     if (run.status != LAP_RUNNING) return;
     Track_Control_ForwardDeltas(enc, &left, &right);
+    if (!run.mainCourse) {
+        if (enc->LeftDelta || enc->RightDelta) run.lastPulse = now;
+        else if (now - run.lastPulse > 1200U) {
+            stop(LAP_ENCODER, now);
+            return;
+        }
+        /* Before the shared controller learns encoder polarity at launch,
+           the lap odometer can still count forward travel as before. */
+        if (!left && !right) {
+            left = abs(enc->LeftDelta);
+            right = abs(enc->RightDelta);
+        }
+    }
     updatePosition(left, right);
-    lineProgress(route, left, right);
+    if (run.mainCourse) lineProgress(route, left, right);
     if (route == TRACK_ROUTE_NO_PULSE) {
         stop(LAP_ENCODER, now);
         return;
@@ -348,158 +343,4 @@ void Track_ObserveLine(uint32_t now, Track_State_t state, const Encoder_Sample_t
     else if (state == TRACK_STATE_LOST) run.motion = GAP;
     else if (state == TRACK_STATE_TURN_LEFT || state == TRACK_STATE_TURN_RIGHT) run.motion = CORNER;
     else run.motion = FOLLOW;
-}
-
-static void maneuver(TrackMotion motion, int side, uint32_t now)
-{
-    run.motion = motion;
-    run.side = side;
-    run.haveFollowSample = 0;
-    run.maneuverStart = run.distance;
-    run.maneuverTime = now;
-    run.centered = run.singleCenter = 0;
-    run.cornerDifference = 0.0f;
-    run.lastEdgeSide = 0;
-}
-
-static void turn(int side)
-{
-    int inner = run.motion == FORK ? run.speed / 3 : 0;
-    int outer = run.motion == FORK ? run.speed * 3 / 2 : run.speed * 7 / 4;
-    if (side < 0) Motor_SetSpeed(inner, outer);
-    else Motor_SetSpeed(outer, inner);
-}
-
-static int followCorrection(uint32_t now, float error, int base)
-{
-    int correction;
-    int limit = base * 9 / 10;
-    if (run.haveFollowSample) {
-        uint32_t elapsed = now - run.followTime;
-        /* Low-pass the derivative of the discrete five-sensor position. */
-        run.followRate = (FOLLOW_D_FILTER_MS * run.followRate + (error - run.followError)) /
-                         (FOLLOW_D_FILTER_MS + elapsed);
-    } else {
-        run.followRate = 0.0f;
-    }
-    run.haveFollowSample = 1;
-    run.followTime = now;
-    run.followError = error;
-    correction = (int)(run.speed * (FOLLOW_KP * error + FOLLOW_KD_MS * run.followRate));
-    if (correction > limit) return limit;
-    if (correction < -limit) return -limit;
-    return correction;
-}
-
-void Track_Step(uint32_t now, uint8_t bits, int16_t left, int16_t right)
-{
-    int fl = (bits >> 4) & 1, nl = (bits >> 3) & 1, center = (bits >> 2) & 1;
-    int nr = (bits >> 1) & 1, fr = bits & 1;
-    int count = fl + nl + center + nr + fr, offset = 2 * (fr - fl) + nr - nl;
-    int wide = wideBar(bits), correction, base;
-    float travel;
-    if (run.status != LAP_RUNNING) return;
-    if (left || right) { run.lastPulse = now; updatePosition(abs(left), abs(right)); }
-    if (now - run.lastPulse > 1200U) { stop(LAP_ENCODER, now); return; }
-    checkLap(now, wide);
-    if (run.status != LAP_RUNNING) return;
-
-    travel = run.distance - run.maneuverStart;
-    if (run.motion == GAP) {
-        if (travel > 180.0f || now - run.maneuverTime > 2200U) { stop(LAP_LOST, now); return; }
-        if (!bits) { Motor_SetSpeed(run.speed, run.speed); return; }
-        run.motion = FOLLOW;
-    }
-    if (run.motion == CORNER) {
-        /* Both wheels are commanded forward or stopped, so magnitudes
-           also work with mirrored encoder wiring. Only count the intended turn. */
-        run.cornerDifference += -run.side * (abs(right) - abs(left)) * MM_PER_TICK;
-        if (travel > 240.0f || now - run.maneuverTime > 1500U) {
-            stop(LAP_LOST, now);
-            return;
-        }
-        if (run.cornerDifference >= CORNER_MIN_DIFFERENCE_MM && center && !fl && !fr)
-            ++run.centered;
-        else
-            run.centered = 0;
-        if (run.centered < CORNER_CENTER_SAMPLES) { turn(run.side); return; }
-        run.motion = FOLLOW;
-        run.nextFork = run.distance + 110.0f;
-    }
-    if (run.motion == FORK) {
-        if (travel > 240.0f || now - run.maneuverTime > 1500U) { stop(LAP_LOST, now); return; }
-        if (!center || wide || travel < 65.0f) { turn(run.side); return; }
-        run.motion = FOLLOW;
-        run.nextFork = run.distance + 110.0f;
-    }
-    /* A separated strip on the same side must persist for 20 ms. */
-    if ((bits == 20U || bits == 5U) && run.distance >= run.nextFork) {
-        int side = fl ? -1 : 1;
-        if (run.forkSide != side) { run.forkSide = side; run.firstFork = now; }
-        if (now - run.firstFork >= 20U) {
-            run.forkSide = 0;
-            maneuver(FORK, fl ? -1 : 1, now);
-            turn(run.side);
-            return;
-        }
-    } else run.forkSide = 0;
-    if (!count) {
-        if (run.lastEdgeSide && now - run.lastEdgeTime <= CORNER_MEMORY_MS) {
-            maneuver(CORNER, run.lastEdgeSide, now);
-            turn(run.side);
-        } else {
-            maneuver(GAP, 0, now);
-            Motor_SetSpeed(run.speed, run.speed);
-        }
-        return;
-    }
-    /* One centered sample can be the tip of the incoming stripe. Continue
-       the indicated turn for that sample; a second centered sample clears it. */
-    if (bits == 4U && run.lastEdgeSide && !run.singleCenter &&
-        now - run.lastEdgeTime <= CORNER_MEMORY_MS) {
-        run.singleCenter = 1;
-        run.haveFollowSample = 0;
-        turn(run.lastEdgeSide);
-        return;
-    }
-    run.singleCenter = 0;
-    /* A contiguous black strip from middle to one edge is a possible elbow.
-       Slow while the middle still sees the incoming line. A cross stays straight. */
-    if (center && fl != fr && ((fl && nl) || (fr && nr))) {
-        run.lastEdgeSide = fl ? -1 : 1;
-        run.lastEdgeTime = now;
-        run.haveFollowSample = 0;
-        /* Apply the turn immediately while the centre still sees the
-           incoming line. A following cross can cancel it at the next sample. */
-        turn(run.lastEdgeSide);
-        return;
-    }
-    /* Keep a recent edge through same-side inner readings. A narrow stripe
-       can also move from center+inner to inner alone before disappearing. */
-    if (!fl && !fr && nl != nr) {
-        int side = nl ? -1 : 1;
-        if (side != run.lastEdgeSide) run.lastEdgeSide = 0;
-        if (!center && run.haveFollowSample && now - run.followTime <= CORNER_MEMORY_MS &&
-            run.followBits == (bits | 4U)) {
-            run.lastEdgeSide = side;
-            run.lastEdgeTime = now;
-        }
-    } else {
-        run.lastEdgeSide = 0;
-    }
-    if (!center && abs(offset) >= 2) { maneuver(CORNER, offset < 0 ? -1 : 1, now); turn(run.side); return; }
-    /* Graduated steering for shallow bends. At a 120/135 degree vertex
-       a narrow stripe can move to an inner sensor well before an outside
-       sensor sees it. Keep both wheels rolling while that stripe is visible. */
-    base = run.speed;
-    if (!center && abs(offset) == 1) base = base * 7 / 8;
-    if (count >= 4 || bits == 20U || bits == 5U) {
-        /* Crossings and split strips do not give a single line position. */
-        run.haveFollowSample = 0;
-        correction = count >= 4 ? 0 : (int)run.speed * 70 * offset / (100 * count);
-    } else {
-        run.followBits = bits;
-        correction = followCorrection(now, (float)offset / count, base);
-    }
-    Motor_SetSpeed(base + correction, base - correction);
 }

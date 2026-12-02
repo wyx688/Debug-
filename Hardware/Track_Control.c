@@ -3,11 +3,13 @@
 #include "Motor.h"
 #include "Track.h"
 #include "App_Config.h"
+#include "TrackSettings.h"
 #include "CarBoard.h"
 #include <string.h>
 
 /* Five-sensor centroid steering with discrete PID and differential PWM. */
-#define TRACK_BASE_PWM             260
+#define TRACK_BEND_PWM             220
+#define TRACK_EXIT_RAMP_MS          100U
 #define TRACK_PWM_MIN              0
 #define TRACK_PWM_MAX              520
 /* PID gains use a 1000x fixed-point scale; loop period is approximately 20 ms. */
@@ -26,6 +28,25 @@
 #define TRACK_FORCE_CENTER_MAX_CYCLES 40U
 #define TRACK_FORCE_CENTER_OUTER_PWM 430
 #define TRACK_CENTER_SEARCH_OUTER_PWM 300
+
+static int16_t cruisePwm = TRACK_SPEED_DEFAULT;
+static uint8_t leavingBend;
+static uint32_t lastBendAt;
+
+static int16_t Track_FollowBase(uint32_t now, int onBend)
+{
+    int16_t bendPwm = cruisePwm < TRACK_BEND_PWM ? cruisePwm : TRACK_BEND_PWM;
+    uint32_t elapsed = now - lastBendAt;
+    if (onBend) {
+        leavingBend = 1;
+        lastBendAt = now;
+        return bendPwm;
+    }
+    if (leavingBend && elapsed < TRACK_EXIT_RAMP_MS)
+        return (int16_t)(bendPwm + (cruisePwm - bendPwm) * elapsed / TRACK_EXIT_RAMP_MS);
+    leavingBend = 0;
+    return cruisePwm;
+}
 
 static int8_t g_TrackForceCenterDirection = 0;
 static uint8_t g_TrackForceCenterCycles = 0U;
@@ -149,6 +170,16 @@ static void Track_SampleEncoder(Car_ControlState_t *state)
 
 static void Track_SetPwm(Car_ControlState_t *state, int16_t leftPwm, int16_t rightPwm)
 {
+    /* Ordinary line steering on 3S: keep a forward command on the inner
+       wheel and soften the outer wheel. Gap search keeps its signed commands. */
+    if (gap.phase == GAP_IDLE &&
+        (state->TrackState == TRACK_STATE_TURN_LEFT || state->TrackState == TRACK_STATE_TURN_RIGHT) &&
+        ((leftPwm == 0 && rightPwm > 0) || (rightPwm == 0 && leftPwm > 0))) {
+        int16_t outer = (int16_t)((leftPwm + rightPwm) * 2 / 3);
+        int16_t inner = (int16_t)(outer / 3);
+        leftPwm = leftPwm ? outer : inner;
+        rightPwm = rightPwm ? outer : inner;
+    }
     leftPwm = Track_ClampCommand(leftPwm);
     rightPwm = Track_ClampCommand(rightPwm);
     state->SpeedLoop.LeftTarget = leftPwm;
@@ -170,13 +201,15 @@ static void Track_Stop(Car_ControlState_t *state)
     Motor_Stop();
 }
 
-void Track_Control_Reset(Car_ControlState_t *state)
+void Track_Control_Reset(Car_ControlState_t *state, uint16_t speed)
 {
     if (state == 0)
     {
         return;
     }
 
+    cruisePwm = speed < TRACK_SPEED_MIN || speed > TRACK_SPEED_MAX ? TRACK_SPEED_DEFAULT : (int16_t)speed;
+    leavingBend = 0;
     state->TrackState = TRACK_STATE_UNKNOWN;
     state->Track.ErrorLast = 0;
     state->Track.ErrorIntegral = 0;
@@ -524,9 +557,17 @@ static void Gap_FollowHit(Car_ControlState_t *state, uint32_t now, uint8_t bits)
     Track_SetPwm(state, 165 - trim, 165 + trim);
 }
 
-/* Return the spot seen by a single off-center probe, negative on the left. */
-static int Track_SingleOffset(uint8_t bits)
+/* Return the steering cue in sensor spacings, negative on the left. */
+static int Track_ProbeOffset(uint8_t bits)
 {
+    /* React on the fast poll when the outer pair first sees a continuous
+       bend. Separated fork stripes and wide crossing marks stay with the
+       existing junction detector. */
+    if (gap.phase == GAP_IDLE && (route.phase == FIND_ENTRY || route.phase == ON_HEXAGON ||
+                                  route.phase == ON_OUTER_LINE)) {
+        if (bits == 24U || bits == 3U) return bits == 24U ? -2 : 2;
+        if (bits == 28U || bits == 7U) return bits == 28U ? -1 : 1;
+    }
     switch (bits) {
     case 16U: return -2;
     case 8U:  return -1;
@@ -548,7 +589,7 @@ static void Track_CorrectProbe(Car_ControlState_t *state, int offset)
 void Track_Control_Observe(Car_ControlState_t *state, uint32_t now, uint8_t bits)
 {
     uint32_t interval = now - gap.observed;
-    int offset = Track_SingleOffset(bits);
+    int offset = Track_ProbeOffset(bits);
     int8_t inner = bits == 8U ? -1 : (bits == 2U ? 1 : 0);
     int side = 0;
     if (!state || route.phase == JUNCTION_LOST) return;
@@ -576,12 +617,14 @@ void Track_Control_Observe(Car_ControlState_t *state, uint32_t now, uint8_t bits
     }
     if (gap.phase == GAP_IDLE) {
         if (offset) {
+            Track_FollowBase(now, 1);
             g_TrackForceCenterDirection = offset < 0 ? -1 : 1;
             Track_CorrectProbe(state, offset);
         } else if ((bits & 4U) && g_TrackForceCenterDirection) {
             Track_ClearSteering(state);
             state->TrackState = TRACK_STATE_CENTER;
-            Track_SetPwm(state, TRACK_BASE_PWM, TRACK_BASE_PWM);
+            int16_t base = Track_FollowBase(now, 0);
+            Track_SetPwm(state, base, base);
         }
         if (inner && now - gap.innerAt < 12U) return;
         if ((bits & 16U) && !(bits & 1U)) gap.edge = -1;
@@ -756,7 +799,7 @@ static uint8_t Track_CheckGap(Car_ControlState_t *state, uint32_t now, uint8_t b
 
 void Track_Control_RunMask(Car_ControlState_t *state, uint32_t now, uint8_t bits)
 {
-    int offset = Track_SingleOffset(bits);
+    int offset = Track_ProbeOffset(bits);
     int16_t weightedSum;
     int16_t blackCount;
     int16_t position;
@@ -955,7 +998,7 @@ void Track_Control_RunMask(Car_ControlState_t *state, uint32_t now, uint8_t bits
         state->TrackState = (blackCount >= 4) ? TRACK_STATE_CROSSROAD : TRACK_STATE_CENTER;
     }
 
-    basePwm = (int16_t)(TRACK_BASE_PWM -
+    basePwm = (int16_t)(Track_FollowBase(now, absPosition > TRACK_CENTER_DEADBAND) -
                         ((absPosition * TRACK_TURN_SLOWDOWN) / 200));
     if (basePwm < TRACK_TURN_BASE_MIN)
     {
