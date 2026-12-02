@@ -1,0 +1,129 @@
+/*
+ * 模块说明：App_Config.h
+ * 主要职责：该文件声明本模块的公共接口、类型与配置�? * 维护提示：新增功能时先补充声明，再在同名实现文件中完成定义�? */
+
+#ifndef __APP_CONFIG_H
+#define __APP_CONFIG_H
+
+#include "stm32f10x.h"
+
+/* -------------------- UART / communication -------------------- */
+#define BLUETOOTH_USART                 USART3
+#define BLUETOOTH_USART_CLK             RCC_APB1Periph_USART3
+#define BLUETOOTH_GPIO_CLK              RCC_APB2Periph_GPIOB
+#define BLUETOOTH_TX_PORT               GPIOB
+#define BLUETOOTH_TX_PIN                GPIO_Pin_10
+#define BLUETOOTH_RX_PORT               GPIOB
+#define BLUETOOTH_RX_PIN                GPIO_Pin_11
+#define BLUETOOTH_BAUDRATE              9600U
+
+
+/* -------------------- Motor (TB6612 + TIM1 PWM) -------------------- */
+#define MOTOR_PWM_TIM                   TIM1
+#define MOTOR_PWM_TIM_CLK               RCC_APB2Periph_TIM1
+#define MOTOR_GPIO_CLK                  (RCC_APB2Periph_GPIOA | RCC_APB2Periph_GPIOB)
+
+#define MOTOR_LEFT_IN1_PORT             GPIOB
+#define MOTOR_LEFT_IN1_PIN              GPIO_Pin_14
+#define MOTOR_LEFT_IN2_PORT             GPIOB
+#define MOTOR_LEFT_IN2_PIN              GPIO_Pin_15
+#define MOTOR_RIGHT_IN1_PORT            GPIOB
+#define MOTOR_RIGHT_IN1_PIN             GPIO_Pin_13
+#define MOTOR_RIGHT_IN2_PORT            GPIOB
+#define MOTOR_RIGHT_IN2_PIN             GPIO_Pin_12
+
+#define MOTOR_LEFT_PWM_PIN              GPIO_Pin_8
+#define MOTOR_RIGHT_PWM_PIN             GPIO_Pin_11
+
+#define MOTOR_PWM_PERIOD                999U
+#define MOTOR_PWM_PRESCALER             71U
+#define MOTOR_LEFT_PWM_MAX              999U
+#define MOTOR_RIGHT_PWM_MAX             999U
+
+/* -------------------- Track sensors -------------------- */
+#define TRACK_ACTIVE_LEVEL                Bit_SET
+#define TRACK_LEFT_PORT                 GPIOA
+#define TRACK_LEFT_PIN                  GPIO_Pin_4
+#define TRACK_MID_LEFT_PORT             GPIOA
+#define TRACK_MID_LEFT_PIN              GPIO_Pin_5
+#define TRACK_CENTER_PORT               GPIOA
+#define TRACK_CENTER_PIN                GPIO_Pin_12
+#define TRACK_MID_RIGHT_PORT            GPIOB
+#define TRACK_MID_RIGHT_PIN             GPIO_Pin_0
+#define TRACK_RIGHT_PORT                GPIOB
+#define TRACK_RIGHT_PIN                 GPIO_Pin_1
+/* -------------------- Encoder -------------------- */
+#define ENCODER_LEFT_A_PORT             GPIOA
+#define ENCODER_LEFT_A_PIN              GPIO_Pin_6
+#define ENCODER_LEFT_A_PORT_SOURCE      GPIO_PortSourceGPIOA
+#define ENCODER_LEFT_A_PIN_SOURCE       GPIO_PinSource6
+#define ENCODER_LEFT_A_EXTI_LINE        EXTI_Line6
+
+#define ENCODER_LEFT_B_PORT             GPIOA
+#define ENCODER_LEFT_B_PIN              GPIO_Pin_7
+#define ENCODER_LEFT_B_PORT_SOURCE      GPIO_PortSourceGPIOA
+#define ENCODER_LEFT_B_PIN_SOURCE       GPIO_PinSource7
+#define ENCODER_LEFT_B_EXTI_LINE        EXTI_Line7
+
+#define ENCODER_RIGHT_A_PORT            GPIOB
+#define ENCODER_RIGHT_A_PIN             GPIO_Pin_7
+#define ENCODER_RIGHT_A_PORT_SOURCE     GPIO_PortSourceGPIOB
+#define ENCODER_RIGHT_A_PIN_SOURCE      GPIO_PinSource7
+#define ENCODER_RIGHT_A_EXTI_LINE       EXTI_Line7
+
+#define ENCODER_RIGHT_B_PORT            GPIOB
+#define ENCODER_RIGHT_B_PIN             GPIO_Pin_6
+#define ENCODER_RIGHT_B_PORT_SOURCE     GPIO_PortSourceGPIOB
+#define ENCODER_RIGHT_B_PIN_SOURCE      GPIO_PinSource6
+#define ENCODER_RIGHT_B_EXTI_LINE       EXTI_Line6
+
+/* -------------------- Mode keys -------------------- */
+#define MODE_KEY_NEXT_PORT              GPIOA
+#define MODE_KEY_NEXT_PIN               GPIO_Pin_0
+#define MODE_KEY_CONFIRM_PORT           GPIOA
+#define MODE_KEY_CONFIRM_PIN            GPIO_Pin_1
+
+/* Acceptance keys and active-low LEDs */
+#define MODE_KEY_PREV_PORT              GPIOB
+#define MODE_KEY_PREV_PIN               GPIO_Pin_2
+#define MODE_KEY_BACK_PORT              GPIOC
+#define MODE_KEY_BACK_PIN               GPIO_Pin_13
+#define LED1_PORT                       GPIOA
+#define LED1_PIN                        GPIO_Pin_15
+#define LED2_PORT                       GPIOB
+#define LED2_PIN                        GPIO_Pin_5
+
+/* USART1 keeps PA9 and PA10 for the information page. */
+#define ULTRASONIC_GPIO_CLK             RCC_APB2Periph_GPIOB
+#define ULTRASONIC_TRIG_PORT            GPIOB
+#define ULTRASONIC_TRIG_PIN             GPIO_Pin_3
+#define ULTRASONIC_ECHO_PORT            GPIOB
+#define ULTRASONIC_ECHO_PIN             GPIO_Pin_4
+#define ULTRASONIC_TIMEOUT_US           12000U
+#define ULTRASONIC_STOP_DISTANCE_CM     15U
+#define ULTRASONIC_TURN_DISTANCE_CM     10U
+
+/* -------------------- Ultrasonic servo (TIM2_CH3) -------------------- */
+#define SERVO_GPIO_CLK                  RCC_APB2Periph_GPIOA
+#define SERVO_GPIO_PORT                 GPIOA
+#define SERVO_GPIO_PIN                  GPIO_Pin_2
+#define SERVO_TIM                       TIM2
+#define SERVO_TIM_CLK                   RCC_APB1Periph_TIM2
+#define SERVO_TIM_CHANNEL               TIM_Channel_3
+#define SERVO_TIMER_HZ                  1000000U
+#define SERVO_TIMER_PERIOD_US           20000U
+#define SERVO_MIN_PULSE_US              500U
+#define SERVO_MAX_PULSE_US              2400U
+
+/* -------------------- Active buzzer (active-low) -------------------- */
+#define BUZZER_GPIO_CLK                 RCC_APB2Periph_GPIOA
+#define BUZZER_GPIO_PORT                GPIOA
+#define BUZZER_GPIO_PIN                 GPIO_Pin_3
+
+/* -------------------- MPU6050 software I2C -------------------- */
+#define MPU6050_IIC_GPIO_CLK            RCC_APB2Periph_GPIOB
+#define MPU6050_IIC_PORT                GPIOB
+#define MPU6050_IIC_SCL_PIN             GPIO_Pin_8
+#define MPU6050_IIC_SDA_PIN             GPIO_Pin_9
+
+#endif
