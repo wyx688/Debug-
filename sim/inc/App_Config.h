@@ -1,0 +1,4 @@
+#ifndef APP_CONFIG_STUB_H
+#define APP_CONFIG_STUB_H
+#define TRACK_ACTIVE_LEVEL Bit_SET
+#endif
