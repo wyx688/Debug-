@@ -1,0 +1,11 @@
+{
+  "Repos": [
+    {
+      "Remote": "https://github.com/ElowenYX/<your-repo>.git",
+      "Folders": [
+        { "Path": "D:\\AI files\\STM32F103_Unbrick", "Branch": "stm32" },
+        { "Path": "D:\\AI files\\work", "Branch": "work" }
+      ]
+    }
+  ]
+}
