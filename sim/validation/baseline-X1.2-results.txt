@@ -1,0 +1,5 @@
+Polygon side=1 edge=440 mode=base headingError=0 blank=0ms: entered=1 exited=1 y=-3.3 heading=359.4 time=18188
+Polygon side=-1 edge=440 mode=base headingError=0 blank=0ms: entered=1 exited=1 y=3.3 heading=-359.4 time=18188
+Polygon side=1 edge=500 mode=540 headingError=0 blank=0ms: entered=1 exited=1 y=-3.4 heading=359.6 time=15812
+Polygon side=-1 edge=500 mode=540 headingError=0 blank=0ms: entered=1 exited=1 y=3.4 heading=-359.6 time=15812
+LAP STOP status=4 phase=6 t=18936 bits=2 headingError=175 travel=928 yaw=98 target=274

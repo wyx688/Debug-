@@ -1,0 +1,107 @@
+Main-line center clears old steering; identical left/right probe errors produce identical motor differentials despite heading/rate history
+Launch/rectangle map windows cannot start a turn from center-only dropout; a real sustained shoulder and outside stripe still turn
+A completed revolution only opens exit search; center tape cannot select a branch, and halt stays stopped
+Random normal follow keeps sensor guidance for center and both side corrections; heading history cannot add differential and halt stays stopped
+Sensor-triggered steering regressions passed for SPEED TEST
+Main-line center clears old steering; identical left/right probe errors produce identical motor differentials despite heading/rate history
+Launch/rectangle map windows cannot start a turn from center-only dropout; a real sustained shoulder and outside stripe still turn
+A completed revolution only opens exit search; center tape cannot select a branch, and halt stays stopped
+Sensor-triggered steering regressions passed for LINE
+RANDOM: center produces equal drive; real left/right probe corrections survive angle/rate history; halt remains zero
+CORNER side=-1 leftGain=1.00 responseMs=60 sectionMs=2952 rotation10to80Ms=702 maxOutsideMm=3.88 headingErrorDeg=0.38
+CORNER side=-1 leftGain=0.90 responseMs=60 sectionMs=3103 rotation10to80Ms=657 maxOutsideMm=8.92 headingErrorDeg=0.55
+CORNER side=-1 leftGain=1.00 responseMs=100 sectionMs=2992 rotation10to80Ms=678 maxOutsideMm=6.65 headingErrorDeg=0.85
+CORNER side=1 leftGain=1.00 responseMs=60 sectionMs=2952 rotation10to80Ms=702 maxOutsideMm=3.88 headingErrorDeg=0.38
+CORNER side=1 leftGain=0.90 responseMs=60 sectionMs=3163 rotation10to80Ms=786 maxOutsideMm=3.77 headingErrorDeg=3.26
+CORNER side=1 leftGain=1.00 responseMs=100 sectionMs=2992 rotation10to80Ms=678 maxOutsideMm=6.65 headingErrorDeg=0.85
+RING side=-1 edgeMm=440 flicker=0 entered=10752 exited=24984 circuitMs=14232 reverseMs=0 lateralMm=1.37 headingDeg=2.25
+RING side=-1 edgeMm=500 flicker=1 entered=10752 exited=37056 circuitMs=26304 reverseMs=0 lateralMm=1.41 headingDeg=1.31
+RING side=1 edgeMm=440 flicker=0 entered=10752 exited=24984 circuitMs=14232 reverseMs=0 lateralMm=-1.37 headingDeg=-2.25
+RING side=1 edgeMm=500 flicker=1 entered=10752 exited=37056 circuitMs=26304 reverseMs=0 lateralMm=-1.41 headingDeg=-1.31
+RING side=-1 edgeMm=440 flicker=0 entered=6900 exited=17256 circuitMs=10356 reverseMs=1212 lateralMm=2.32 headingDeg=1.10
+RING side=-1 edgeMm=500 flicker=1 entered=6900 exited=25428 circuitMs=18528 reverseMs=3030 lateralMm=2.25 headingDeg=0.55
+RING side=1 edgeMm=440 flicker=0 entered=6900 exited=17256 circuitMs=10356 reverseMs=1212 lateralMm=-2.32 headingDeg=-1.10
+RING side=1 edgeMm=500 flicker=1 entered=6900 exited=25428 circuitMs=18528 reverseMs=3030 lateralMm=-2.25 headingDeg=-0.55
+16 separated fork shapes x both directions: no pre-360/wrong-side/stationary/one-poll exit; displaced forks and post-360 center continuation pass
+Exit center hold is bounded to 48 ms of real center evidence; side loss and branch selection cannot fabricate a center stripe
+Straight=800, brief inner flash=450, sustained 00010 fold approach=450, recovered center=400/400
+Speed-test inner-only steering and the X1.7 corner-speed cap remain unchanged
+A white gap applies a forward correction toward the last visible stripe side immediately in both directions
+Corner side=1 x=995.6 y=551.9 heading=90.0 closest=0.0 maxOutside=4.4
+Corner side=-1 x=995.6 y=-551.9 heading=-90.0 closest=0.0 maxOutside=4.4
+Both 90-degree line-following turns hold close to the outgoing line without reversing either drive wheel
+Four-side position is invariant to center black/white; 48ms hold uses only real neutral evidence, duplicate polls and timestamp wrap do not extend it
+Profile 0: center flicker while all side probes are white produces exactly the same actuator trace as steady center black
+Loss budget profile=0 status=3 phase=0 gap=0 started=0 now=5112 travel=0 scan=0
+Profile 1: center flicker while all side probes are white produces exactly the same actuator trace as steady center black
+Loss budget profile=1 status=4 phase=6 gap=7 started=2268 now=4500 travel=0 scan=0
+Continuous all-white still enters recovery and stops at the real loss budget in both modes
+Stable ring: wrong-side/stationary forks rejected, actual same-side entry confirmed, late timeout cannot choose exit, inner-only stripe completes rejoin
+Stable polygon side=1 edge=440 centerFlicker=0 entered=1 exited=1 y=-0.8 heading=357.0 t=28700
+Stable polygon side=-1 edge=440 centerFlicker=0 entered=1 exited=1 y=0.8 heading=-357.0 t=28700
+Stable polygon side=1 edge=500 centerFlicker=1 entered=1 exited=1 y=2.0 heading=356.7 t=40379
+Stable polygon side=-1 edge=500 centerFlicker=1 entered=1 exited=1 y=-2.0 heading=-356.7 t=40379
+36 fixed-lap sensor scenarios captured with four-side guidance
+Fixed-lap runs independently of maximum speed-test tuning
+Saved extremes affect only SPEED TEST; fixed laps and random retain OLD4.2 defaults, target laps stay shared, all mode transitions halt
+Actual CarMenu entry/calibrate/start/run/stop/back paths pass for SPEED -> LINE -> RANDOM -> LINE; LINE uses direct OLD4.2 PWM, tuning remains test-only, target laps remain 9
+Entry: left/right sustained forks and mapped widening accepted; flicker, wrong side, elbows, crossbars, stationary and stale-IMU cases rejected
+Direction 1: 359.999 rejects exit; 360.000 arms search; sustained separated outer branch selects exit; rejoin and second-island reset passed
+Direction -1: 359.999 rejects exit; 360.000 arms search; sustained separated outer branch selects exit; rejoin and second-island reset passed
+Yaw: duplicate/invalid/discontinuous/stale/jump data cannot add angle; stale gyro cannot authorize exit, an already-selected exit retains sensor/encoder fallback
+Timeout, forced rejoin, map blank, corner count and full reset cannot bypass yaw gate
+All hexagon entry / 360-degree yaw-gated exit tests passed
+Both exits: outer-adjacent stripe keeps forward drive, sensor overrides 23-degree heading error, correction slew <=12/3ms, 90ms blank bridges, stable center completes handoff
+After a yaw-qualified exit, gyro loss uses sensor/encoder feedback without a false stop
+Persistent loss, excessive blind travel, loss timeout and encoder loss still stop the real lap controller
+A three-poll fork followed by center can finish post-360 exit confirmation; pre-360 evidence and one-poll flicker cannot
+Immediate halt and all user tuning parameters remain intact
+Side -1: center always white, stable inner stripe hands off and keeps actual lap running for 3 seconds
+Side 1: center always white, stable inner stripe hands off and keeps actual lap running for 3 seconds
+Outer-only live guidance refreshes recovery budget instead of failing the old total capture timer
+Separated side hits also remain live guidance; the selected outer exit cluster determines direction
+240ms all-white dropout searches and recovers on the inner stripe without ever needing center black
+Persistent short-range white causes both yaw search directions, then a right inner hit immediately changes guidance
+Ordinary main-line dropout first searches toward the last side, then returns to live inner guidance without a center hit
+Generic corner capture also accepts a visible inner stripe after sufficient forward travel
+Real total loss still obeys configured timeout and maximum blind travel
+Polygon side=1 edge=440 mode=base headingError=0 blank=0ms: entered=1 exited=1 y=-2.0 heading=359.1 time=18044
+Polygon side=-1 edge=440 mode=base headingError=0 blank=0ms: entered=1 exited=1 y=2.0 heading=-359.1 time=18044
+Polygon side=1 edge=500 mode=540 headingError=0 blank=0ms: entered=1 exited=1 y=-1.1 heading=359.7 time=15668
+Polygon side=-1 edge=500 mode=540 headingError=0 blank=0ms: entered=1 exited=1 y=1.1 heading=-359.7 time=15668
+Polygon side=1 edge=440 mode=base headingError=175 blank=42ms: entered=1 exited=1 y=-0.4 heading=359.3 time=18044
+Polygon side=-1 edge=440 mode=base headingError=-175 blank=42ms: entered=1 exited=1 y=0.4 heading=-359.3 time=18044
+Polygon side=1 edge=500 mode=540 headingError=-175 blank=42ms: entered=1 exited=1 y=-0.8 heading=361.2 time=15704
+Polygon side=-1 edge=500 mode=540 headingError=175 blank=42ms: entered=1 exited=1 y=0.8 heading=-361.2 time=15704
+Polygon side=1 edge=440 mode=base headingError=0 blank=240ms: entered=1 exited=1 y=-1.1 heading=359.3 time=18143
+Polygon side=-1 edge=440 mode=base headingError=0 blank=240ms: entered=1 exited=1 y=1.1 heading=-359.3 time=18143
+Physical sensor geometry + wheel/gyro model: both directions, both polygon sizes return to the trunk after yaw-qualified exits
+Setting500 on the mapped long straight: target=475, actual=473
+Recommended setting540: target=513 actual=515 PWM=540/540
+Alternating center/inner samples: largest fast-loop speed-target step=21 mm/s
+Corner deceleration and immediate halt passed
+Version-1 NEW parameters migrate without loss; missing turn strength defaults to 90%, generation wraps correctly
+Every migration power-loss position preserves old settings and allows a successful retry
+Button edit/save/reboot/display exercised for all eleven parameters
+Back discards unsaved edits; failed save preserves running and reboot values
+Repeated button events stop at parameter bounds
+Six-item extension menu scrolls/wraps and reaches remote; 263 OLED frames stayed in bounds
+Recommended menu saves the user's snapshot; cancel preserves custom values, lap count and lost-line timeout survive
+Fixed-course route speed target=304 actual=301, yaw=0, encoderReady=1
+Route reset / encoder clear rebases the fast loop without a false speed spike
+Weighted sensor deviation produces a yaw target; halt clears final actuator output
+Speed-test target=950 actual=695 PWM=1000/1000
+Highest speed-test setting reaches full PWM and brakes at the mapped island approach
+Random tracking also reaches the speed loop, yaw loop and stop path
+Five mounting orientations: gravity yaw mapping, forward-axis learning, acceleration sign and negative yaw passed
+Turning cannot identify a false forward axis; I2C failure invalidates both feedback channels
+Speed target=285 actual=285, yaw=0, PWM=407/355, ay=0
+Encoder speed PI rejects reduced motor gain and yaw loop balances unequal wheels
+Yaw target=112 actual=116, PWM=200/544
+Negative yaw target=-112 actual=-118, PWM=618/167 angle error=6.04 integral=-81.45
+Positive and negative yaw setpoints track with angle/rate feedback
+Signed encoder feedback also tracks a reverse speed command
+Recovered straight yaw=-1, heading error=1.64 integral=-28.57
+MPU interruption and continuity recovery passed
+Zero command and stopped controller never restart motors; pivot outputs stay bounded
+Long scheduling gaps clear integrators and stop output

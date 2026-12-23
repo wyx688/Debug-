@@ -1,0 +1,16 @@
+{
+  "revision": "M1.0 sensor-triggered ordinary tracking",
+  "errors": 0,
+  "warnings": 0,
+  "flash_load_bytes": 63108,
+  "flash_limit_bytes": 63488,
+  "flash_free_bytes": 380,
+  "hex_data_bytes": 63108,
+  "hex_highest_address": "0x800f683",
+  "parameter_pages": "0x0800F800 and 0x0800FC00 excluded",
+  "hex_checksum": "all records valid",
+  "regression_executables": 21,
+  "regression_result": "all passed",
+  "hardware_tested": false,
+  "delivery": "source project folder only; no HEX or ZIP"
+}
