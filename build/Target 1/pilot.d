@@ -1,0 +1,10 @@
+.\build\target 1\pilot.o: Control\Pilot.c
+.\build\target 1\pilot.o: Control\Pilot.h
+.\build\target 1\pilot.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\build\target 1\pilot.o: Control\LineConfig.h
+.\build\target 1\pilot.o: .\Hardware\ChassisConfig.h
+.\build\target 1\pilot.o: .\Hardware\TrackSettings.h
+.\build\target 1\pilot.o: Control\Drive.h
+.\build\target 1\pilot.o: Control\Lap.h
+.\build\target 1\pilot.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\math.h
+.\build\target 1\pilot.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
