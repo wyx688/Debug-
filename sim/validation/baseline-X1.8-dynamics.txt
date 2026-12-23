@@ -1,0 +1,10 @@
+CORNER side=-1 leftGain=1.00 responseMs=60 sectionMs=3324 rotation10to80Ms=967 maxOutsideMm=7.31 headingErrorDeg=0.17
+CORNER side=-1 leftGain=0.90 responseMs=60 sectionMs=3576 rotation10to80Ms=963 maxOutsideMm=15.57 headingErrorDeg=1.26
+CORNER side=-1 leftGain=1.00 responseMs=100 sectionMs=3446 rotation10to80Ms=983 maxOutsideMm=12.06 headingErrorDeg=0.45
+CORNER side=1 leftGain=1.00 responseMs=60 sectionMs=3324 rotation10to80Ms=967 maxOutsideMm=7.31 headingErrorDeg=0.17
+CORNER side=1 leftGain=0.90 responseMs=60 sectionMs=3570 rotation10to80Ms=1089 maxOutsideMm=8.05 headingErrorDeg=0.40
+CORNER side=1 leftGain=1.00 responseMs=100 sectionMs=3446 rotation10to80Ms=983 maxOutsideMm=12.06 headingErrorDeg=0.45
+RING side=-1 edgeMm=440 flicker=0 entered=10848 exited=25308 circuitMs=14460 reverseMs=0 lateralMm=0.76 headingDeg=2.54
+RING side=-1 edgeMm=500 flicker=1 entered=10848 exited=0 circuitMs=0 reverseMs=5202 lateralMm=-4.45 headingDeg=0.04
+RING side=1 edgeMm=440 flicker=0 entered=10848 exited=25308 circuitMs=14460 reverseMs=0 lateralMm=-0.76 headingDeg=-2.54
+RING side=1 edgeMm=500 flicker=1 entered=10848 exited=0 circuitMs=0 reverseMs=5202 lateralMm=4.45 headingDeg=-0.04
