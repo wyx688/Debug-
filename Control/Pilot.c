@@ -1,0 +1,1269 @@
+#include "Pilot.h"
+#include "Drive.h"
+#include "Lap.h"
+#include <math.h>
+#include <string.h>
+
+/* 只有当前五路、两轮增量和陀螺角速度参与决策。
+ * 左外到右外是 16,8,4,2,1。朝右为正，单位 mm、s、rad。 */
+static Report run;
+static Setup cfg;
+static struct {
+    float dt, lastBlack, lastEdge, previousError, slope, leftAt, rightAt;
+    float phaseStart, approachYaw, rearm, whiteYaw, blackAt, coastTo;
+    float partialAt, lastWing, missingAt, recentWing, lastCenter, departAt;
+    float edgeOff, innerOff, steerAt, ringYaw, cornerYaw, curvature;
+    float turnEnd, ringExitAt, gyroSweep, arcTarget, tailAt, splitAt;
+    float meanYaw, straightMm, lastCruise, whiteLimit, lastOuter, firstReturn;
+    float feed, load, lastRate, splitUntil, overlapAt;
+    float straightAt, straightYaw, wingAt, axisYaw, outerBefore;
+    uint8_t straightReady, testingWing;
+    uint32_t partialMs, since, whiteMs, blackMs, settle, returnMs, innerMs;
+    uint8_t linedUp, bridgeStraight, afterGap, arcFrames, checkBranch;
+    int8_t side, ringSide, edgeSide, tailSide, splitSide;
+    uint8_t leftHits, rightHits, partial, clean, consumed;
+    uint8_t quiet, stable, wide, splitFrames, centerOnly;
+    uint8_t frontFrames, wingFrames, broadFrames, earlyNarrow, innerPair, abrupt, recentWide;
+    uint8_t pendingCross, lastLine, centeredWide, pastCenter, innerHold;
+    uint8_t testingWidth, innerTrail, tailFrames;
+    uint8_t confirmed, haveOuterOff, sharp, whiteFrames, barSeen, shoulder, farFrames;
+} s;
+
+static float clip(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
+static float smaller(float a, float b) { return a < b ? a : b; }
+static float larger(float a, float b) { return a > b ? a : b; }
+static uint8_t inc(uint8_t n) { return n < 255U ? (uint8_t)(n + 1U) : n; }
+static float travel(void) { return run.distance - s.phaseStart; }
+static uint32_t age(void) { return run.elapsed - s.since; }
+/* MPU 数据异常时采用稳行档的限速，陀螺恢复后仍受加速斜率限制。 */
+static int faster(void) { return cfg.tune.cruise >= BOOST_MIN_MM_S && run.gyroGood; }
+static float straightSpeed(void) { return run.gyroGood ? cfg.tune.cruise : smaller(cfg.tune.cruise, STEADY_CRUISE_MM_S); }
+static float bendSpeed(void) { return smaller(cfg.tune.bend, run.gyroGood ? straightSpeed() : STEADY_BEND_MM_S); }
+static float ringSpeed(void) { return smaller(cfg.tune.ring, run.gyroGood ? bendSpeed() : STEADY_RING_MM_S); }
+static int core(uint8_t b) { return (b & 4U) != 0; }
+static int bar(uint8_t b)
+{
+    /* 两个最外探头均压线，中间三路允许任意一路短暂漏读。 */
+    return b == 31U || b == 27U || b == 29U || b == 23U;
+}
+static uint8_t outer(int side) { return side > 0 ? 1U : 16U; }
+static uint8_t inner(int side) { return side > 0 ? 2U : 8U; }
+
+/* 斜着压横线时可能先后读到 11100、01110、00111。只在同一小段
+   位移内把连续两拍的左、右肩线合并，不把单边扩宽当成横线。 */
+static int across(uint8_t b)
+{
+    int wide = bar(b);
+    /* 汇合后再次分流时，两束黑线可能同时落到两端，中间留白。
+       已观察到长斜边和中间的收窄时，继续选支，不把两条线合成十字。 */
+    if (faster() && run.phase == PH_SCAN && !run.inRing && s.confirmed &&
+        s.haveOuterOff && travel() > 4.6f * cfg.pitch && (b & 17U) == 17U &&
+        s.wingFrames >= 7U && run.distance - s.edgeOff > 1.7f * cfg.pitch) {
+        if (s.overlapAt == 0.0f) s.overlapAt = run.distance;
+        if (!core(b) || (s.splitFrames >= 2U && run.distance - s.overlapAt < 4.5f)) {
+            s.leftHits = s.rightHits = 0U;
+            return 0;
+        }
+    } else s.overlapAt = 0.0f;
+    if (run.phase == PH_FORK || run.inRing ||
+        (run.phase == PH_CORNER && (travel() > 30.0f || fabsf(run.yaw - s.cornerYaw) > 0.21f))) {
+        s.leftHits = s.rightHits = 0U;
+        return wide;
+    }
+    if (run.distance - s.leftAt > 14.0f) s.leftHits = 0U;
+    if (run.distance - s.rightAt > 14.0f) s.rightHits = 0U;
+    /* 一侧先见线时延续观察。白色缝隙本身绝不能让左右记录同时失效。 */
+    if (run.phase == PH_FOLLOW && run.distance < s.rearm) {
+        s.leftHits = s.rightHits = 0U;
+        return wide;
+    }
+    if ((b & 17U) == 17U && (b & 14U) && run.phase != PH_CORNER) wide = 1;
+    if ((b & 24U) == 24U) { s.leftAt = run.distance; s.leftHits = inc(s.leftHits); }
+    if ((b & 3U) == 3U) { s.rightAt = run.distance; s.rightHits = inc(s.rightHits); }
+    if (s.leftHits >= 2U && s.rightHits >= 2U && (b & 14U) && (b & 17U) &&
+        (core(b) || run.phase != PH_CORNER)) wide = 1;
+    return wide;
+}
+
+Setup Pilot_Defaults(void)
+{
+    Setup a = { NOMINAL_MM_TICK, WHEEL_TRACK_MM, SENSOR_LEAD_MM,
+                SENSOR_PITCH_MM, LINE_DEFAULTS };
+    return a;
+}
+
+const Report *Pilot_Report(void) { return &run; }
+
+const char *Pilot_ResultName(Result result)
+{
+    static const char *const names[] = { "READY", "RUN", "DONE", "STOP", "ENC",
+        "LOST", "BLACK", "LOOP", "TURN", "RING", "TIME", "DRIVE", "SETUP" };
+    if ((unsigned)result >= sizeof(names) / sizeof(names[0])) return "FAULT";
+    return names[result];
+}
+
+const char *Pilot_Action(void)
+{
+    if (run.result != RUN) return Pilot_ResultName(run.result);
+    switch (run.phase) {
+    case PH_SCAN: return "SCAN";
+    case PH_FORK: return run.entering ? "IN" : "OUT";
+    case PH_CORNER: return s.side > 0 ? "RIGHT" : "LEFT";
+    case PH_BAR: return "CROSS";
+    case PH_BRIDGE: return "GAP";
+    case PH_ROLL: return "HOME";
+    default: return run.inRing ? "RING" : "LINE";
+    }
+}
+
+void Pilot_Stop(Result result, uint32_t now)
+{
+    if (result == IDLE) memset(&run, 0, sizeof(run));
+    if (run.result == RUN) {
+        run.elapsed = now - run.start;
+        run.result = result;
+    }
+    run.leftPwm = run.rightPwm = 0;
+    run.aimV = run.aimW = 0.0f;
+    Drive_Reset();
+}
+
+static void fail(Result why) { Pilot_Stop(why, run.lastTime); }
+
+static void clearError(void)
+{
+    s.previousError = s.slope = run.error = 0.0f;
+}
+
+static void phase(Phase next)
+{
+    run.phase = next;
+    s.phaseStart = run.distance;
+    s.since = run.elapsed;
+    s.stable = 0;
+    s.linedUp = 0U;
+    s.straightReady = s.testingWing = 0U;
+    s.load = s.lastRate = s.feed = 0.0f;
+    clearError();
+}
+
+Result Pilot_Start(const Setup *settings, uint32_t now, uint8_t bits)
+{
+    memset(&run, 0, sizeof(run));
+    memset(&s, 0, sizeof(s));
+    Drive_Reset();
+    if (!settings) return run.result = BAD_SETUP;
+    cfg = *settings;
+    if (!(cfg.lead >= 35.0f && cfg.lead <= 125.0f && cfg.pitch >= 6.0f &&
+          cfg.pitch <= 22.0f && cfg.track >= 80.0f && cfg.track <= 225.0f &&
+          cfg.mmTick >= 0.08f && cfg.mmTick <= 0.95f &&
+          cfg.tune.cruise >= 140 && cfg.tune.cruise <= 620 &&
+          cfg.tune.bend >= 100 && cfg.tune.bend <= 260 &&
+          cfg.tune.ring >= 100 && cfg.tune.ring <= 200 && cfg.tune.delay <= 24 &&
+          cfg.tune.gain >= 60 && cfg.tune.gain <= 150 && cfg.tune.damping <= 180 &&
+          cfg.tune.gap <= 220 && cfg.tune.laps <= 2)) return run.result = BAD_SETUP;
+    Lap_Reset(&cfg);
+    run.start = run.lastTime = now;
+    run.mask = bits & 31U;
+    s.lastCenter = s.lastEdge = s.lastOuter = -100.0f;
+    return run.result = RUN;
+}
+
+/* 分离的两束黑线不做跨空白平均。通常只跟中间连通的一束。 */
+static float position(uint8_t b)
+{
+    int i, sum = 0, n = 0;
+    if (core(b)) {
+        if (!(b & 8U)) b &= (uint8_t)~16U;
+        if (!(b & 2U)) b &= (uint8_t)~1U;
+    }
+    for (i = 0; i < 5; ++i) {
+        if (b & (1U << i)) { sum += 2 - i; ++n; }
+    }
+    return n ? cfg.pitch * sum / n : 0.0f;
+}
+
+static float filtered(float raw)
+{
+    run.error += s.dt / (0.018f + s.dt) * (raw - run.error);
+    s.slope += s.dt / (0.035f + s.dt) *
+               ((run.error - s.previousError) / s.dt - s.slope);
+    s.previousError = run.error;
+    return run.error;
+}
+
+static void command(float speed, float rate)
+{
+    float maxRate = faster() ? 5.20f : 4.40f;
+    /* 出环窄线不代表车身已回正。各档先保持环速，再按弯速接回巡航。 */
+    if (run.phase == PH_FOLLOW && s.ringExitAt > 0.0f) {
+        float span = run.distance - s.ringExitAt;
+        if (span < 0.50f * cfg.lead) speed = smaller(speed, ringSpeed());
+        else if (span < 1.36f * cfg.lead) speed = smaller(speed, bendSpeed());
+        else s.ringExitAt = 0.0f;
+    }
+    if (run.result == RUN) Drive_Output(&run, &cfg, s.dt, speed, clip(rate, -maxRate, maxRate));
+}
+
+static float hold(float yaw)
+{
+    return clip(7.0f * (yaw - run.yaw) - 0.23f * run.yawRate, -1.1f, 1.1f);
+}
+
+/* 记录最近一段窄线上的航向。一次内侧探头纠偏不算直角。 */
+static void rememberLine(void)
+{
+    float ds = run.distance - s.lastCruise;
+    if (!s.linedUp || ds > 18.0f || ds < 0.0f) {
+        s.axisYaw = s.meanYaw = run.yaw;
+        s.straightMm = 0.0f;
+        s.linedUp = 1U;
+    } else {
+        s.meanYaw += ds / (0.80f * cfg.lead + ds) * (run.yaw - s.meanYaw);
+        s.axisYaw += ds / (1.65f * cfg.lead + ds) * (run.yaw - s.axisYaw);
+        if ((run.mask & 17U) || fabsf(run.yaw - s.meanYaw) > 0.108f ||
+            fabsf(run.yawRate) > 1.04f)
+            s.straightMm = 0.0f;
+        else s.straightMm = smaller(s.straightMm + ds, 240.0f);
+    }
+    /* 只在中线可靠、角速较小时更新参考。短纠偏不能抹掉刚走过的直道，
+       也不能把纠偏峰值记成缺口方向。状态切换时清空。 */
+    if (!run.inRing && run.gyroGood && core(run.mask) && !(run.mask & 17U) &&
+        s.straightMm >= 0.83f * cfg.lead && fabsf(run.yawRate) < 0.50f &&
+        fabsf(run.yaw - s.meanYaw) < 0.067f && fabsf(s.feed) < 0.38f) {
+        s.straightAt = run.distance;
+        s.straightYaw = s.meanYaw + clip(s.axisYaw - s.meanYaw, -0.045f, 0.045f);
+        s.straightReady = 1U;
+    }
+    s.lastCruise = run.distance;
+}
+
+/* 允许内侧纠偏后短暂偏航。有真实肩线或已进入持续弯道时不使用旧方向。 */
+static int recentStraight(void)
+{
+    return s.straightReady && !run.inRing && run.gyroGood &&
+        run.distance - s.straightAt < 1.68f * cfg.lead &&
+        fabsf(run.yaw - s.straightYaw) < 0.235f && fabsf(run.yawRate) < 2.32f &&
+        fabsf(s.feed) < 0.83f;
+}
+
+/* 正常窄线使用连续差速。角速度的慢分量代表当前弧度，快速分量只做阻尼。
+ * 单次回中不突然松方向。离开弧线后，反向误差会更快地卸掉上一弯的补偿。 */
+static void followNarrow(float p)
+{
+    float e, mag, v, ratio, w, turn, damping, d, want, limit;
+    int pair = run.mask == 6U || run.mask == 12U;
+    int inside = run.mask == 2U || run.mask == 8U;
+    float dt = s.dt;
+    int settle = s.settle > run.elapsed;
+    float curved = clip((fabsf(s.feed) - 0.15f) * 2.5f, 0.0f, 1.0f);
+    /* 内侧单拍按小误差处理。只有单侧持续偏离、过弯或重新接线时
+       恢复力度，避免中心与相邻两路交替时反复打方向。 */
+    float authority = (settle || run.inRing) ? 1.0f : curved;
+    if (pair) p *= 0.46f + 0.53f * authority;
+    if (inside) {
+        float held = clip((float)(run.elapsed - s.innerMs) * 0.020f, 0.0f, 1.0f);
+        p *= 0.85f + 0.13f * larger(held, authority);
+    }
+    e = filtered(p);
+    mag = fabsf(e) / cfg.pitch;
+    s.feed += dt / (0.183f + dt) * (run.yawRate - s.feed);
+    turn = clip((fabsf(s.feed) - 0.12f) / 0.42f, 0.0f, 1.0f);
+    if (s.feed * e < -0.3f) turn *= 0.22f;
+    /* 以转向趋势和横向误差共同限制车速，不在几个固定速度间来回切换。 */
+    want = larger(clip((mag - 0.28f) * 1.1f, 0.0f, 1.0f),
+                  clip((fabsf(s.feed) - 0.18f) / 1.22f, 0.0f, 1.0f));
+    if (mag > 0.95f || (run.mask & 17U)) want = 1.0f;
+    s.load += dt / ((want > s.load ? 0.036f : (mag < 0.24f && curved < 0.36f ? 0.098f : 0.178f)) + dt) * (want - s.load);
+    v = straightSpeed();
+    v -= (v - bendSpeed()) * s.load;
+    if (settle || mag > 1.08f || fabsf(run.yawRate) > 2.22f) v = bendSpeed();
+    if (run.inRing && run.ringTurn > 286.0f) v = smaller(v, 299.0f);
+    if (s.turnEnd > 0.0f && run.distance - s.turnEnd < 1.36f * cfg.lead)
+        v = smaller(v, mag > 0.29f ? 340.0f : 392.0f);
+    if (s.afterGap && run.distance < s.rearm + 0.5f * cfg.lead) v = smaller(v, bendSpeed() + 30.0f);
+    else s.afterGap = 0U;
+    ratio = clip((mag - 0.10f) / 0.60f, 0.0f, 1.0f);
+    damping = (0.25f - 0.08f * curved) * (0.01f * cfg.tune.damping);
+    d = clip(s.slope * (0.00036f + 0.00014f * authority), -0.18f, 0.18f) * (1.0f - 0.5f * turn);
+    w = e * (0.04f + 0.00023f * v) * (0.72f + 0.28f * ratio);
+    if (e * s.feed > 0.0f) w *= 1.0f + turn * (0.2f - 0.46f * ratio);
+    w = (w * (70.0f / cfg.lead) + d) * (0.01f * cfg.tune.gain);
+    w += clip(0.66f * s.feed * turn, -1.45f, 1.45f) - damping * run.yawRate;
+    /* 圆弧上连续跟踪前馈，抑制中心与相邻路之间的量化跳变。
+       大偏差、变向或刚接回线路时不限制响应。 */
+    if (!settle && s.feed * p >= 0.0f && mag < 1.07f && !(run.mask & 17U) &&
+        !(run.mask == 4U && authority < 0.35f)) {
+        float smooth = clip((fabsf(s.feed) - 0.31f) / 0.43f, 0.0f, 1.0f);
+        w += 0.84f * smooth * (s.lastRate - w);
+    }
+    /* 内侧轻压线时限制差速变化。大偏差和折角保持响应。 */
+    limit = (mag > 0.56f || settle || (run.mask & 17U)) ? 47.0f : 9.0f + 14.0f * authority;
+    /* 直线小偏差回正时更快卸掉旧转向；持续弯道、环岛与外探保持原限制。 */
+    if (!settle && !run.inRing && !(run.mask & 17U) &&
+        mag < 0.56f && authority < 0.35f &&
+        (s.lastRate * w < 0.0f || fabsf(w) < fabsf(s.lastRate)))
+        limit = larger(limit, 20.0f);
+    w = s.lastRate + clip(w - s.lastRate, -limit * dt, limit * dt);
+    s.lastRate = clip(w, -3.0f, 3.0f);
+    command(v, s.lastRate);
+}
+
+static void cruise(void)
+{
+    float p = position(run.mask);
+    float v = straightSpeed(), e, w, factor;
+    rememberLine();
+    if ((run.mask == 4U || run.mask == 14U) && fabsf(run.yawRate) < 0.38f)
+        s.lastCenter = run.distance;
+    if (run.mask == 14U) s.centeredWide = inc(s.centeredWide);
+    else if (run.mask == 4U && s.centeredWide) --s.centeredWide;
+    /* 窄间距探头经过断线边缘时，最末一帧可能只剩一个内探头。
+       单帧残影不能把直道断路变成转弯。 */
+    s.farFrames = fabsf(p) >= 0.9f * cfg.pitch ? inc(s.farFrames) : 0U;
+    if (s.farFrames >= 4U) {
+        s.lastEdge = run.distance;
+        s.edgeSide = p > 0.0f ? 1 : -1;
+    }
+    if (faster()) {
+        followNarrow(p);
+        return;
+    }
+    if (run.mask == 6U || run.mask == 12U) p *= 0.78f;
+    /* 直道上只减轻内侧 L1/R1 的小幅纠偏，偏向判断仍用原始位置。
+       遇到急弯、进出环岛以及刚找回线时，保留原来的转向力度。 */
+    if (!run.inRing && run.elapsed >= s.settle) {
+        if (run.mask == 6U || run.mask == 12U) p *= 0.80f;
+        if (run.mask == 2U || run.mask == 8U) p *= 0.82f;
+    }
+    e = filtered(p);
+    if (run.inRing) v = smaller(v, ringSpeed() + 38.0f);
+    if (s.settle > run.elapsed || fabsf(e) > 0.55f * cfg.pitch ||
+        fabsf(run.yawRate) > 0.86f) v = smaller(v, bendSpeed());
+    factor = (0.050f + v * 0.00024f) * (70.0f / cfg.lead);
+    w = (factor * e + clip(s.slope * 0.00135f, -0.35f, 0.35f)) * (0.01f * cfg.tune.gain);
+    w -= 0.0015f * cfg.tune.damping * run.yawRate;
+    command(v, clip(w, -3.0f, 3.0f));
+}
+
+/* 已经回到窄线才解除找线。短距离内抑制重复识别刚才的肩线。 */
+static void rejoin(void)
+{
+    int arc = faster() && !run.inRing && run.phase == PH_CORNER && !s.sharp &&
+        run.mask == (4U | inner(s.side)) && run.yawRate * s.side > 0.48f;
+    if (run.phase == PH_CORNER || run.phase == PH_FORK) s.turnEnd = run.distance;
+    phase(PH_FOLLOW);
+    s.rearm = run.distance + 0.45f * cfg.lead;
+    s.settle = run.elapsed + (faster() ? 48U : 155U);
+    s.farFrames = 0U;
+    s.lastEdge = run.distance - 55.0f;
+    if (arc) {
+        s.feed = s.lastRate = clip(run.yawRate, -1.5f, 1.5f);
+        s.load = 0.75f;
+        s.previousError = run.error = 0.45f * cfg.pitch * s.side;
+    }
+    cruise();
+}
+
+static void bend(int side, int sharp)
+{
+    /* 偏线接近斜边时可能先只有内外两路。若刚开始纠偏就看见中路
+       回来且侧边仍在，重新按岔口观察，不直接继续拐走。 */
+    s.checkBranch = (uint8_t)(faster() && run.phase == PH_FOLLOW &&
+        (!run.inRing || (run.ringTurn > 284.0f && s.gyroSweep > 294.0f &&
+          s.gyroSweep < 376.0f && side == -s.ringSide)) &&
+        run.distance >= s.rearm && !sharp && (!s.linedUp || fabsf(run.yaw - s.meanYaw) < 0.10f));
+    s.side = (int8_t)side;
+    s.sharp = (uint8_t)sharp;
+    s.cornerYaw = run.yaw;
+    /* 直角处探头已经掠过横向线束。用最近的实际位移估计轮轴可用的转弯半径。 */
+    s.arcTarget = cfg.lead * 0.68f;
+    if (sharp && run.phase == PH_SCAN)
+        s.arcTarget = clip(cfg.lead + 5.0f - travel(), 0.48f * cfg.lead, 0.73f * cfg.lead);
+    s.pastCenter = s.whiteFrames = s.arcFrames = 0U;
+    s.curvature = sharp ? 1.0f / (0.81f * cfg.lead) : 1.0f / (1.34f * cfg.lead);
+    run.bends = inc(run.bends);
+    phase(PH_CORNER);
+}
+
+/* 探头间距较小时，刚回正就遇到下一个直角，肩线可能出现在
+ * 重复识别保护期内。只在同侧四路持续压黑、退成窄线再扫白时补判。 */
+static void nextShoulder(uint8_t b)
+{
+    if (!faster() || run.inRing ||
+        (run.phase != PH_CORNER && !(run.phase == PH_FOLLOW && run.distance < s.rearm + 8.0f))) {
+        s.tailFrames = 0U;
+        return;
+    }
+    if (b == 15U || b == 30U ||
+        (run.phase == PH_CORNER && travel() > 0.5f * cfg.lead &&
+         (b == 7U || b == 28U))) {
+        int side = b & 1U ? 1 : -1;
+        if (side != s.tailSide || run.distance - s.tailAt > 4.0f) s.tailFrames = 0U;
+        s.tailSide = (int8_t)side;
+        s.tailAt = run.distance;
+        s.tailFrames = inc(s.tailFrames);
+    } else if (!b && run.phase == PH_CORNER && s.tailFrames >= 4U &&
+               run.distance - s.tailAt <= 10.0f && (s.lastLine & outer(s.tailSide)) &&
+               !(s.lastLine & (4U | inner(-s.tailSide) | outer(-s.tailSide))) &&
+               (s.side != s.tailSide || (!s.sharp && travel() > 0.55f * cfg.lead))) {
+        /* 短直道的下一次直角可能发生在上一次纠偏收尾时。肩线再退到外侧
+           后全白，按新的出线方向转，避免继续套用上一个弯的方向。 */
+        s.tailFrames = 0U;
+        bend(s.tailSide, 1);
+        return;
+    } else if (s.tailFrames && run.distance - s.tailAt > 10.0f) {
+        s.tailFrames = 0U;
+    }
+    if (!b && s.tailFrames >= 5U &&
+        ((!(s.lastLine & 17U) && ((s.lastLine & inner(s.tailSide)) ||
+           (s.lastLine == 4U && s.tailFrames >= 9U)) && !(s.lastLine & inner(-s.tailSide))) ||
+         (s.tailFrames >= 9U && s.lastLine == (4U | outer(s.tailSide))) ||
+         (run.phase == PH_CORNER && s.side != s.tailSide && s.tailFrames >= 10U &&
+          run.distance - s.tailAt < 7.0f && s.lastLine == inner(-s.tailSide)))) {
+        s.tailFrames = 0U;
+        bend(s.tailSide, 1);
+    }
+}
+
+static void turn(void)
+{
+    float progress = (run.yaw - s.cornerYaw) * s.side;
+    float p = position(run.mask) * s.side;
+    float v = run.inRing && !faster() ? ringSpeed() : bendSpeed();
+    float rate;
+    int narrow = run.mask && !(run.mask & 17U) && (run.mask != 14U || progress > 0.27f);
+    /* 偏着进入直角时，可能先只有两个侧探头，晚几拍才出现三连黑和白区。
+       在转角初段用这次连续丢线补判，避免一直按缓弯半径向外冲。 */
+    if (!run.mask) {
+        s.whiteFrames = inc(s.whiteFrames);
+        if (!s.sharp && s.whiteFrames >= 3U && progress < 0.54f && travel() < 0.76f * cfg.lead) {
+            s.sharp = 1U;
+            s.curvature = 1.0f / (0.81f * cfg.lead);
+        }
+    } else s.whiteFrames = 0U;
+    s.pastCenter = (run.mask == 14U || run.mask == 4U) ? inc(s.pastCenter) : 0U;
+    if (narrow && p <= 0.5f * cfg.pitch &&
+        (!s.sharp || progress > 0.75f || p < -1.0f))
+        s.stable = inc(s.stable);
+    else s.stable = 0;
+    /* 小转角时多看几帧。车刚过折点的一瞬间也会短暂压中线，
+       持续居中则直接恢复，不强迫车身转够某个角度。 */
+    if ((s.pastCenter >= 6U && travel() > 0.74f * cfg.lead) ||
+        (run.mask == 14U && travel() > 0.91f * cfg.lead && !s.sharp) ||
+        s.stable >= (progress < 0.49f && p >= -1.0f ? 12U : 3U)) { rejoin(); return; }
+    /* 连续弧线会长期压在内探头。已转过一段且线始终在同一侧，
+       用实测角速度接回巡线，不在角度保护点强行停车。 */
+    if (faster() && (!s.sharp || (progress > 1.18f && travel() > 1.3f * cfg.lead)) &&
+        progress > 0.52f && travel() > cfg.lead &&
+        (run.mask == inner(s.side) || run.mask == (inner(s.side) | outer(s.side))))
+        s.arcFrames = inc(s.arcFrames);
+    else s.arcFrames = 0;
+    if (s.arcFrames >= 6U && (narrow || progress > 0.94f)) {
+        phase(PH_FOLLOW);
+        s.feed = s.lastRate = run.yawRate;
+        s.load = 1.0f;
+        s.previousError = run.error = 0.98f * cfg.pitch * s.side;
+        s.rearm = run.distance + 0.35f * cfg.lead;
+        cruise();
+        return;
+    }
+    if (age() > 1900U || progress > 2.37f || progress < -0.48f ||
+        travel() > 3.75f * cfg.lead || run.distance - s.lastBlack > 2.40f * cfg.lead) {
+        fail(TURN_FAIL);
+        return;
+    }
+    if (!run.mask) {
+        rate = v * s.curvature;
+        if (s.sharp && faster()) {
+            /* 前进量超过实际转角对应的圆弧时，先把内外轮的平均速度降下来。
+               保留差速，车头回到出口附近后由五路反馈收尾。 */
+            float overshoot = travel() - s.arcTarget * progress;
+            float turnRate = smaller(5.20f, v / (0.68f * cfg.lead));
+            v = clip(turnRate * s.arcTarget - 7.0f * overshoot, 76.0f, v);
+            rate = turnRate;
+            if (progress > 1.32f) rate *= clip(1.0f - 0.66f * (progress - 1.32f), 0.60f, 1.0f);
+        } else if (s.sharp && progress < 0.86f) {
+            /* 白区中限制前移，车头转动滞后时仍保留差速。 */
+            float lag = travel() / (0.66f * cfg.lead) - progress;
+            v *= 1.0f - clip(0.10f + 0.76f * lag, 0.0f, 0.51f);
+            rate *= 1.06f;
+        }
+        if (progress > 1.63f) { rate *= 0.65f; v *= 0.78f; }
+    } else {
+        float e = filtered(p);
+        rate = clip(e * 0.095f + 0.002f * s.slope, -1.85f, 3.4f);
+        if (p >= 1.38f * cfg.pitch) rate = larger(rate, v * s.curvature);
+        if (s.sharp && progress < 0.92f && p >= -1.0f) rate = larger(rate, 0.82f * v * s.curvature);
+        if (p < -0.55f * cfg.pitch) { rate = smaller(rate, -0.9f); v *= 0.9f; }
+    }
+    command(v, s.side * rate);
+}
+
+static void startScan(int side)
+{
+    /* 仅当同侧外路曾与中央分离，才允许后续只出现一帧的肩线参与汇入判别。 */
+    if (core(run.mask) && !(run.mask & inner(side)) && (run.mask & outer(side))) {
+        s.splitSide = (int8_t)side;
+        s.splitAt = run.distance;
+    }
+    if (!s.linedUp) s.straightMm = 0.0f;
+    s.side = (int8_t)side;
+    s.splitFrames = s.haveOuterOff = s.centerOnly = s.confirmed = 0;
+    s.quiet = s.frontFrames = s.wingFrames = s.broadFrames = s.earlyNarrow = s.innerPair = 0U;
+    s.missingAt = run.distance - 1.0f;
+    s.abrupt = (uint8_t)(!core(run.mask) && run.distance - s.lastCenter <= 7.0f);
+    s.recentWide = s.pendingCross = s.testingWidth = s.innerTrail = 0U;
+    s.lastWing = run.distance;
+    s.approachYaw = run.yaw;
+    if (faster() && !run.inRing && s.linedUp && s.straightMm > 0.65f * cfg.lead)
+        s.approachYaw += clip((s.meanYaw - run.yaw) * 0.62f, -0.047f, 0.047f);
+    if (faster() && recentStraight() && fabsf(run.yawRate) < 0.72f &&
+        fabsf(run.yaw - s.straightYaw) < 0.112f)
+        s.approachYaw = run.yaw + clip(s.straightYaw - run.yaw, -0.070f, 0.070f);
+    phase(PH_SCAN);
+}
+
+/* 只沿接点之后的斜线转向。第一次接近时，斜边在外侧向中央并拢，
+ * 看见它不能直接切弯。回到原接点时，来线在另一侧汇合，应接回主线。 */
+static void chooseFork(int leaving)
+{
+    if (!leaving) {
+        s.ringSide = s.side;
+        s.ringYaw = s.approachYaw;
+        s.gyroSweep = run.ringTurn = 0.0f;
+        run.inRing = 1U;
+    }
+    run.entering = (uint8_t)!leaving;
+    s.splitUntil = 0.0f;
+    s.steerAt = run.distance + (leaving ? 2.0f : cfg.tune.delay);
+    run.reference = s.approachYaw + s.ringSide * (30.0f * DEG_TO_RAD);
+    phase(PH_FORK);
+}
+
+/* 两束黑线分离后只取目标分支的连续探头，不能把两条线平均到白底中间。 */
+static uint8_t selectedLine(uint8_t b, int side)
+{
+    uint8_t line = 0, bit = outer(side);
+    unsigned i;
+    for (i = 0; i < 5U; ++i) {
+        if (b & bit) line |= bit;
+        else if (line) break;
+        bit = (uint8_t)(side > 0 ? bit << 1 : bit >> 1);
+    }
+    return line;
+}
+
+static void fork(void)
+{
+    float progress = (run.yaw - s.approachYaw) * s.ringSide;
+    float left = (run.reference - run.yaw) * s.ringSide;
+    float v = ringSpeed();
+    float span = run.distance - s.steerAt;
+    uint8_t group = selectedLine(run.mask, run.entering ? s.ringSide : -s.ringSide);
+    float pos = position(group) * s.ringSide;
+    float limit, rate, fine = 0.0f;
+    int narrow = group == run.mask && group && (group & (group - 1U)) == 0;
+    if (group == run.mask && (group == 3U || group == 6U || group == 12U || group == 24U || group == 14U))
+        narrow = 1;
+    if (age() > 2200U || travel() > 3.6f * cfg.lead || progress > 1.18f ||
+        progress < -0.45f || run.distance - s.lastBlack > 0.92f * cfg.lead) {
+        fail(RING_FAIL);
+        return;
+    }
+    if (span < 0) { command(v, hold(s.approachYaw)); return; }
+    /* 斜边开始时只给缓弯曲率，不允许左右轮相反方向。在接到
+       单条窄线后，由五路决定是否释放转向，角度不能单独触发完成。 */
+    limit = clip(v / ((run.entering && (group & outer(s.ringSide)) ? 1.83f : 2.32f) * cfg.lead), 0.60f, 1.65f);
+    if (run.entering) {
+        /* 轮胎滑动或低电量时，实际转角可能明显落后于前进距离。
+           减少前进量，保持朝选定分支的转向。此时反侧窄线仍可能是主线。 */
+        float lag = clip(span * 0.50f / cfg.lead, 0.0f, 0.49f) - progress;
+        float rescue = clip((lag - 0.060f) * 3.6f, 0.0f, 0.65f);
+        v *= 1.0f - 0.60f * rescue;
+        limit = smaller(limit + rescue, smaller(1.60f, 1.94f * v / cfg.track));
+    }
+    if (group && progress > (run.entering ? 0.34f : 0.19f) && span > 0.64f * cfg.lead) {
+        float weight = clip((span / cfg.lead - 0.64f) * 2.2f, 0.0f, 1.0f);
+        fine = weight * clip(pos * 0.010f, -0.215f, 0.215f);
+    }
+    /* 同时看到两束线后，若选定斜边闪断，只剩主线在反侧最外探头，
+       不能把它当成已经接入的单线，也不允许它把方向拉回主线。 */
+    if (faster() && run.entering) {
+        if (group && group != run.mask && (group & outer(s.ringSide)))
+            s.splitUntil = run.distance + 0.43f * cfg.lead;
+        if (pos < -1.1f * cfg.pitch && run.distance < s.splitUntil) {
+            narrow = 0;
+            fine = 0.0f;
+        }
+        if (progress < 0.46f && fine < 0.0f) fine = 0.0f;
+        /* 入环后只剩反侧最外一路时，很可能仍在扫过原来的主线。
+           先保持斜边方向，等线靠近中间三路。限制等待距离和附加角。 */
+        if (group == outer(-s.ringSide) && span < 1.64f * cfg.lead && progress < 0.58f) {
+            narrow = 0;
+            fine = clip((span / cfg.lead - 0.91f) * 0.18f, 0.0f, 0.07f);
+        }
+    }
+    rate = clip(9.0f * (left + fine) - 0.22f * run.yawRate * s.ringSide,
+                -0.65f, limit);
+    /* 分流时主线可能暂时比斜边更清晰。车头尚未偏向环内时不能释放，
+       到达斜边方向后仍须有连续窄线。 */
+    if (faster() && run.entering && (progress < 0.435f ||
+        (pos < -1.1f * cfg.pitch && progress < 0.48f) ||
+        (pos < -0.44f * cfg.pitch && progress < 0.495f && span < 1.48f * cfg.lead)))
+        narrow = 0;
+    if (faster() && !run.entering && group == 14U && span < 1.85f * cfg.lead)
+        narrow = 0;
+    if (narrow && progress > (run.entering ? 0.36f : 0.30f) &&
+        span > (group == 14U ? 1.48f : 1.13f) * cfg.lead &&
+        (fabsf(pos) <= 1.10f * cfg.pitch || span > 1.38f * cfg.lead)) s.stable = inc(s.stable);
+    else s.stable = 0U;
+    if (s.stable >= 3U) {
+        if (!run.entering) {
+            run.rings = inc(run.rings);
+            run.inRing = 0U;
+            s.ringExitAt = run.distance;
+        }
+        run.entering = 0U;
+        rejoin();
+        return;
+    }
+    command(v, rate * s.ringSide);
+}
+
+/* 记录扩宽、收窄与短暂失读的顺序。这里仅积累证据，不改变电机指令。 */
+static void recordScan(int inn, int ext, int front, float dx)
+{
+    int side = s.side;
+    float wingLength;
+    if (ext) {
+        s.lastWing = run.distance;
+        s.earlyNarrow = 0U;
+        s.wingFrames = inc(s.wingFrames);
+        if (inn) s.broadFrames = inc(s.broadFrames);
+        if (inn && (run.mask & inner(-side))) s.innerPair = inc(s.innerPair);
+    }
+    s.recentWide = (uint8_t)((s.recentWide << 1) | (inn && ext && core(run.mask) && (run.mask & inner(-side)) ? 1U : 0U));
+    if (front && !ext && !(run.mask & outer(-side))) s.frontFrames = inc(s.frontFrames);
+    else s.frontFrames = 0U;
+    if (s.frontFrames && run.distance - s.lastWing <= 11.0f &&
+        (!inn || run.mask == 14U)) s.earlyNarrow = inc(s.earlyNarrow);
+    if (!front) {
+        s.stable = 0U;
+        if (!s.quiet) s.missingAt = run.distance;
+    }
+    wingLength = s.lastWing - s.phaseStart;
+    /* 连续扫过一条短的宽线才恢复巡线。不完整十字可作为穿越记录，
+       必须另有完整横线或有效四路横线才能启动计圈。 */
+    if (!run.inRing && s.splitFrames < 3U && s.broadFrames >= 3U &&
+        wingLength >= (s.innerPair >= 3U ? 4.8f : 10.5f) &&
+        wingLength < 30.0f && s.frontFrames >= 7U &&
+        ((s.earlyNarrow >= 2U && s.splitFrames < 2U) || s.innerPair >= 3U || s.missingAt >= s.phaseStart ||
+         (core(run.mask) && wingLength >= (s.splitFrames ? 17.0f : 14.0f))) &&
+        run.distance - s.lastWing > 15.5f && dx < 57.0f)
+        s.pendingCross = 1U;
+}
+
+/* 扩宽后前方消失。复核横线尾部和短暂失读，剩下的才交给弯道控制。 */
+static void resolveMissingFront(int ext, float dx)
+{
+    float lostAt = s.missingAt - s.phaseStart;
+    float waitMm;
+    int waitFrames, shortGap;
+    if (!run.mask && s.confirmed &&
+        (lostAt > 48.0f || s.edgeOff - s.phaseStart > 31.0f)) {
+        s.quiet = inc(s.quiet);
+        /* 已确认来线汇入，白底不能作为入环信号。只允许短距等回线。 */
+        if (run.distance - s.lastBlack > smaller(0.70f * cfg.lead, cfg.tune.gap))
+            fail(LOST);
+        else command(ringSpeed(), hold(s.approachYaw));
+        return;
+    }
+    /* 见到两侧、分离的线束或突然发白时，给另一侧多留几毫米。 */
+    waitMm = (s.innerPair >= 2U || s.splitFrames || s.abrupt ||
+              (lostAt < 18.0f && s.broadFrames && (ext || s.quiet > 2U))) ? 13.0f : 5.0f;
+    if (lostAt > 24.0f && !s.splitFrames && s.innerPair < 2U) waitMm = 5.0f;
+    /* 外侧与中线曾分离，或较长的侧边正在向内收窄，都可能是斜边。
+       允许一次短暂失读，避免在主线尚未分开时提前拐进环内。 */
+    if (faster() && !run.mask && lostAt > 24.0f &&
+        (s.wingFrames >= s.broadFrames + 3U || lostAt > 27.0f || s.innerTrail))
+        waitMm = 13.0f;
+    /* 在看见外侧独立线束或来线持续合拢以后，中路短时失读不等于直角。
+       按最近的来向降速观察，若一直没有前线，仍须进入真实拐角。 */
+    if (faster() && !run.inRing && dx < 8.2f * cfg.pitch &&
+        ((s.splitFrames || s.wingFrames >= s.broadFrames + 2U) ||
+         (run.mask && s.broadFrames >= 2U)) &&
+        run.distance - s.missingAt < (run.mask ? 49.0f : 20.0f) && s.quiet < 76U) {
+        s.quiet = inc(s.quiet);
+        float steer = run.mask && (run.mask & inner(s.side)) && dx > 16.0f &&
+            (s.wingFrames >= 5U || s.splitFrames >= 3U) ? s.side * 0.23f : 0.0f;
+        command(ringSpeed(), hold(s.approachYaw) + steer);
+        return;
+    }
+    s.quiet = inc(s.quiet);
+    shortGap = !run.mask || (!core(run.mask) && (s.wingFrames >= 2U || s.abrupt) &&
+                             (ext || (s.quiet >= 2U && lostAt < 17.0f)));
+    waitFrames = s.confirmed || (s.splitFrames && dx < 1.10f * cfg.pitch) ? 7 : 2;
+    if (s.quiet < waitFrames ||
+        (shortGap && run.distance - s.missingAt < waitMm && s.quiet < 19U)) {
+        command(bendSpeed(), hold(s.approachYaw));
+        return;
+    }
+    bend(s.side, (dx < 2.5f * cfg.pitch || (!run.mask && dx < 0.86f * cfg.lead)) &&
+                 (dx >= 0.86f * cfg.pitch || !run.mask));
+    turn();
+}
+
+/* 前方仍有线。依次检查外侧消失、斜线汇合、斜线再次分出。 */
+static void traceBranch(int inn, int ext, int leaving, float dx)
+{
+    int shortMerge;
+    s.quiet = 0;
+    /* 分岔前的斜线在探头下连续经过一段距离，短毛刺不算斜线。
+       前进量由编码器测量，不依赖发车后的总路程。 */
+    if (inn && !ext && core(run.mask)) s.innerTrail = inc(s.innerTrail);
+    if (ext && !inn && core(run.mask) && !s.broadFrames) s.splitFrames = inc(s.splitFrames);
+    if (!ext && !s.haveOuterOff) { s.edgeOff = run.distance; s.haveOuterOff = 1U; }
+    if (ext && !s.confirmed && s.haveOuterOff &&
+        (run.distance - s.edgeOff < 0.44f * cfg.pitch || dx < 37.0f))
+        s.haveOuterOff = s.centerOnly = 0U;
+    if (faster() && !run.inRing && s.haveOuterOff && !s.broadFrames && s.wingFrames <= 2U &&
+        !(run.mask & 17U) && run.distance - s.edgeOff > 37.0f && s.edgeOff - s.phaseStart < 5.0f) {
+        rejoin();
+        return;
+    }
+    /* 车速快时，第一次扫到斜边可能只有一两帧。侧探头离开后，
+       内探头和中央仍持续同时压黑才延长观察，必须再次分开才能入环。 */
+    shortMerge = faster() && !run.inRing && ((s.wingFrames >= 2U && s.innerTrail >= 5U) ||
+                 (s.wingFrames == 1U && s.broadFrames && s.innerTrail >= 8U &&
+                  s.side == s.splitSide && s.phaseStart - s.splitAt <= 2.8f * cfg.pitch));
+    if (!shortMerge && !s.confirmed && !s.pendingCross && s.haveOuterOff && s.edgeOff - s.phaseStart < 0.72f * cfg.pitch &&
+        run.distance - s.edgeOff >= (s.wingFrames >= 3U ? 40.0f : (faster() && s.wingFrames >= 2U ? 23.0f : 10.0f)) && !ext && !inn) {
+        phase(PH_FOLLOW);
+        cruise();
+        return;
+    }
+    /* 外探头被反光遮住时，汇入段可能很短。允许三帧相邻的内外探头
+       同时见线作为候选。仍需通过后续独立的再分叉判断才能打方向。 */
+    if (faster() && !run.inRing && s.haveOuterOff && s.broadFrames >= 8U &&
+        s.edgeOff - s.phaseStart > 22.0f && dx >= 39.0f &&
+        run.distance - s.edgeOff >= 2.2f && inn && !ext) s.confirmed = 1U;
+    if (dx >= 36.0f && s.haveOuterOff &&
+        run.distance - s.edgeOff >= 0.45f * cfg.pitch &&
+        (shortMerge || (s.wingFrames >= 3U && (s.edgeOff - s.phaseStart >= 0.72f * cfg.pitch ||
+        (s.broadFrames >= 3U && s.edgeOff - s.phaseStart >= 3.0f) ||
+        (s.splitFrames && (inn || s.broadFrames >= 2U))))))
+        s.confirmed = 1U;
+    if (s.haveOuterOff && !ext && !inn) {
+        if (!s.centerOnly) s.innerOff = run.distance;
+        if (run.distance - s.edgeOff > 5.0f) s.centerOnly = 1U;
+    }
+    /* 探头间距窄时，合流线和分流线在光斑上相连。单侧扩宽必须
+       长于一条斜线扫过的宽度，且中线仍在，才认可连续分支。 */
+    if (!run.inRing && !s.splitFrames && !s.haveOuterOff && s.recentWide == 255U &&
+        s.innerPair >= 35U && dx >= 53.0f && s.centeredWide > 17U) {
+        /* 探头间距很小时，中间三路在普通直道也常亮。单侧第四路持续压黑，
+           小角度修正后如果消失，说明只是偏线。分支持续存在再选择斜边。 */
+        float probeYaw = s.approachYaw + s.side * (2.7f * DEG_TO_RAD);
+        s.testingWidth = 1U;
+        if (dx > 75.0f && (run.yaw - s.approachYaw) * s.side >= 0.022f) {
+            chooseFork(0);
+            fork();
+        } else command(ringSpeed(), clip(hold(probeYaw), -0.32f, 0.32f));
+        return;
+    }
+    if (s.testingWidth && !ext) {
+        /* 四路扩宽后先恢复到中心三路。留在观察态等同侧第二次扩宽，
+           防止把两条斜边之间的空隙当成路口结束。 */
+        if (faster() && s.innerPair >= 25U && dx > 48.0f && core(run.mask)) {
+            s.testingWidth = 0U;
+            s.confirmed = 1U;
+        } else { rejoin(); return; }
+    }
+    if (!run.inRing && !s.splitFrames && s.haveOuterOff &&
+        s.broadFrames >= 31U && dx > 66.0f && ext && inn && core(run.mask) &&
+        ((s.innerPair >= 40U && s.recentWide == 255U) ||
+         (s.edgeOff - s.phaseStart > 32.0f && run.distance - s.edgeOff > 10.0f))) {
+        if (++s.stable >= 3U) {
+            chooseFork(0);
+            fork();
+            return;
+        }
+    } else if (s.confirmed && (!run.inRing || leaving)) {
+        /* 入环必须再次看见同侧外探头，只有中心和内探头时继续等。
+           离开环岛则找另一侧分出的主线。内探头没有白隙时，留更大间隔。 */
+        int newEdge = (run.mask & (inner(s.ringSide) | outer(s.ringSide))) != 0;
+        int opened = s.centerOnly && run.distance - s.innerOff > 2.0f;
+        float clearance = (opened ? 0.85f : 1.45f) * cfg.pitch;
+        int depart = leaving ? (newEdge && !ext) :
+                     (ext && !(s.overlapAt > 0.0f && core(run.mask)));
+        /* 单边从中间滑到外路可能只是偏线，不能据此外推第二束支路。
+           已见同向分离或宽阔汇合时，仍允许中间短暂漏读。 */
+        if (!leaving && faster() && !core(run.mask) && !(run.mask & inner(-s.side)) &&
+            s.splitFrames < 3U && s.edgeOff - s.phaseStart < 31.0f && !s.innerPair &&
+            (dx < 78.0f || s.wingFrames < 12U || !s.innerTrail)) depart = 0;
+        /* 外路反光闪断时在短距离窗口内累计多帧。单个毛刺不足以发出转向。 */
+        if (s.stable && run.distance - s.departAt > 18.0f) s.stable = 0U;
+        if (depart && run.distance - s.edgeOff > clearance &&
+            (leaving || dx >= (s.innerPair >= 6U ? 54.0f : (faster() && !opened && s.splitFrames ? 71.0f : 61.0f)))) {
+            if (!s.stable) s.departAt = run.distance;
+            s.stable = inc(s.stable);
+        }
+        /* 快速档的两拍可能仅相隔 4 ms，需等第三拍或有足够的前进量。 */
+        if (s.stable >= 3U || (!leaving && s.stable >= 2U && ext &&
+            (cfg.tune.cruise < FAST_MIN_MM_S || run.distance - s.departAt > 1.3f) &&
+            s.wingFrames >= 14U && run.distance - s.edgeOff > 2.15f * cfg.pitch)) {
+            chooseFork(leaving);
+            fork();
+            return;
+        }
+    }
+    /* 环内只见一帧外路，其后一直是内侧窄线，取消这次岔口观察。
+       避免把远处下一个折角当成同一条分支的后半段。 */
+    if (!shortMerge && !s.confirmed && !s.pendingCross && s.haveOuterOff && !ext &&
+        run.distance - s.edgeOff > 2.20f * cfg.pitch &&
+        ((!s.splitFrames && s.edgeOff - s.phaseStart < 1.40f * cfg.pitch) ||
+         (faster() && run.inRing && s.wingFrames == 1U))) {
+        rejoin();
+        return;
+    }
+    if (s.pendingCross && !ext && dx > 50.0f) {
+        float w = clip(0.028f * position(run.mask), -0.29f, 0.29f);
+        command(bendSpeed(), w - 0.15f * run.yawRate);
+    } else if (faster() && !run.inRing && !core(run.mask) &&
+               fabsf(run.yaw - s.approachYaw) > 0.015f && (run.mask & inner(s.side)) && !(run.mask & inner(-s.side)) &&
+               dx > 27.0f && !s.stable) {
+        command(ringSpeed(), hold(s.approachYaw) + s.side * 0.27f);
+    } else if (faster() && !run.inRing && !core(run.mask) && (run.mask & inner(-s.side)) &&
+               fabsf(run.yaw - s.approachYaw) > 0.015f) {
+        /* 主线移到对侧内路时给小幅回正，不能沿着到达时的偏航越走越偏。 */
+        command(ringSpeed(), hold(s.approachYaw) - s.side * 0.27f);
+    } else command(ringSpeed(), hold(s.approachYaw));
+}
+
+static void beginBridge(int straight);
+
+static void scan(void)
+{
+    int side = s.side;
+    int inn = (run.mask & inner(side)) != 0;
+    int ext = (run.mask & outer(side)) != 0;
+    int front = core(run.mask) || (run.mask & inner(-side));
+    int leaving = run.inRing && side == -s.ringSide && run.ringTurn > 218.0f;
+    float dx = travel();
+    /* 稳定直线末端偶尔只有一个外探头闪亮一拍，随即全白。
+       没有连续肩线证据时按断路处理，沿用刚才的航向和已走距离。 */
+    if (!run.mask && !run.inRing && s.abrupt && !s.broadFrames &&
+        s.wingFrames == 1U && s.straightMm >= 0.85f * cfg.lead &&
+        dx <= 7.0f && fabsf(run.yaw - s.meanYaw) < 0.08f && fabsf(run.yawRate) < 0.65f) {
+        beginBridge(1);
+        s.phaseStart -= dx;
+        return;
+    }
+    /* 环内回到接点时，斜着进入的主线会从环的同侧分出。
+       对侧外探头漏读时，利用接近出发方向且出现新分支的先后关系补判。 */
+    if (run.inRing && run.gyroGood && run.ringTurn > 305.0f && run.ringTurn < 382.0f &&
+        s.gyroSweep > 301.0f && s.gyroSweep < 371.0f &&
+        s.phaseStart - s.turnEnd > 1.35f * cfg.lead &&
+        side == s.ringSide && s.broadFrames >= 7U && dx >= 11.0f &&
+        ext && inn && (core(run.mask) || s.quiet < 4U)) {
+        chooseFork(1);
+        fork();
+        return;
+    }
+    /* 长直线曾稳定读到中间三路，说明有效黑带较宽。外侧半幅
+       持续压黑且对侧内探头已离开时，优先拉回主线，不死守原航向。 */
+    if (s.centeredWide > 17U && !s.splitFrames && !s.haveOuterOff &&
+        dx > (s.innerPair ? 83.0f : 66.0f) && inn && ext && core(run.mask) && !(run.mask & inner(-side))) {
+        rejoin();
+        return;
+    }
+    /* 主线偏到反侧内探头时，两路中间留白，第二条斜边要多走一段
+       才能到外探头。仅在已有合流证据且两束实际分开时延长观察。 */
+    if (age() > 1740U || (dx > 13.4f * cfg.pitch && !(faster() && s.confirmed &&
+        !run.inRing && dx < 15.7f * cfg.pitch && (run.mask & inner(-side)) &&
+        (run.mask & (inner(side) | outer(side)))))) {
+        if (run.mask && !ext) rejoin();
+        else fail(RING_FAIL);
+        return;
+    }
+    /* 分支靠拢期间，主线可能从中探头移到同侧内探头。仅在已经
+       观察到成段的汇合证据后保留原航向，不把这次换位当直角。 */
+    if ((s.confirmed || s.pendingCross) && inn && dx < 12.7f * cfg.pitch) front = 1;
+    if (s.partial >= 3U && !ext && inn && dx < 46.0f) front = 1;
+    /* 绕环末段，接回主线前汇入边可能暂时盖住中路。先等对侧
+       的主线分出，再由 fork() 校验航向和窄线，禁止单凭角度出环。 */
+    if (leaving && faster() && s.gyroSweep > 295.0f && s.gyroSweep < 381.0f &&
+        s.wingFrames >= 5U && inn && dx < 0.88f * cfg.lead) front = 1;
+    /* 接点处中探头暂时退出，宽线从外侧收回到单个内探头。
+       仅当已连续扫过一段斜边才等待再分出，白底和单侧尖角不触发。 */
+    if (faster() && !run.inRing && inn && !ext && !s.haveOuterOff &&
+        s.broadFrames >= 9U && s.lastWing - s.phaseStart > 28.0f && dx < 63.0f &&
+        run.distance - s.lastWing < 5.0f) front = 1;
+    if (faster() && !run.inRing && inn && s.haveOuterOff && s.broadFrames >= 7U &&
+        s.edgeOff - s.phaseStart > 21.0f && dx < 94.0f &&
+        (s.innerTrail || s.splitFrames || s.wingFrames > 16U)) front = 1;
+    /* 骑到弯外侧也会出现单边加宽。黑线全部移至对侧，及时按当前
+       探头修正方向，旧的肩线不能决定下一次转弯。 */
+    if (!leaving && !core(run.mask) && !ext && !inn && (run.mask & outer(-side))) {
+        bend(-side, 0);
+        turn();
+        return;
+    }
+    recordScan(inn, ext, front, dx);
+    /* 单边横线也可能是入口的前半段。保留短距离观察，若同侧再分叉，
+       交给分支筛选。只有前方仍然只有一条线才登记弱十字。 */
+    if (s.pendingCross && dx > 121.0f && s.frontFrames >= 4U &&
+        run.distance - s.lastWing > 18.0f) {
+        if (s.phaseStart >= 65.0f) run.crosses = inc(run.crosses);
+        rejoin();
+        return;
+    }
+    if (!front) resolveMissingFront(ext, dx);
+    else traceBranch(inn, ext, leaving, dx);
+}
+
+static void follow(void);
+
+/* 直道断线时用进入前的平均航向跨越。长距离容差只给稳定直道，
+   同时受编码器、时间和方向限制，不按地图位置触发。 */
+static void beginBridge(int straight)
+{
+    s.bridgeStraight = (uint8_t)straight;
+    s.whiteLimit = straight ? cfg.tune.gap : smaller(cfg.tune.gap, 155.0f);
+    if (straight && recentStraight())
+        s.whiteYaw = run.yaw + clip(s.straightYaw - run.yaw, -0.19f, 0.19f);
+    else s.whiteYaw = straight ? run.yaw + clip(0.75f * (s.meanYaw - run.yaw), -0.060f, 0.060f) : run.yaw;
+    phase(PH_BRIDGE);
+    command(smaller(straightSpeed(), 205.0f), hold(s.whiteYaw));
+}
+
+static void bridge(void)
+{
+    float dx = travel();
+    int live = run.mask && !bar(run.mask);
+    if (s.bridgeStraight && !run.inRing && s.stable && dx <= 25.0f && faster() &&
+        ((run.mask & 17U) == 16U || (run.mask & 17U) == 1U) &&
+        (core(run.mask) || ((run.mask & 1U) ? (run.mask & 8U) : (run.mask & 2U)))) {
+        /* 短反光可能刚好遮住斜边前的中线。恢复时若已分成两束，
+           先观察路口，不能直接恢复高速巡线。 */
+        startScan((run.mask & 1U) ? 1 : -1);
+        scan();
+        return;
+    }
+    if (live && !s.stable) {
+        s.firstReturn = run.distance;
+        s.returnMs = run.elapsed;
+    }
+    s.stable = live ? inc(s.stable) : 0U;
+    /* 开始、途中和末段统一复核。控制周期有抖动时，几帧可能
+       挤在同一小段黑点上；同时核对时间与前进量，不重启白区里程。 */
+    if (s.stable >= 2U && (!s.bridgeStraight ||
+        (s.stable >= 3U && run.distance - s.firstReturn > 1.3f &&
+         run.elapsed - s.returnMs >= (core(run.mask) ? 7U : 13U)))) {
+        if (s.firstReturn - s.phaseStart < 13.0f) {
+            /* 黑带末端的短闪断不应抹去刚才的直道证据。 */
+            phase(PH_FOLLOW);
+            if (s.bridgeStraight && dx < 27.0f && !(run.mask & 17U)) {
+                s.straightAt = s.phaseStart;
+                s.straightYaw = s.whiteYaw;
+                s.straightReady = 1U;
+            }
+            follow();
+            return;
+        }
+        if (dx > 40.0f) run.gaps = inc(run.gaps);
+        s.afterGap = dx > 40.0f;
+        rejoin();
+        return;
+    }
+    if (dx > s.whiteLimit || age() > 1650U || fabsf(run.yaw - s.whiteYaw) > 0.38f) {
+        fail(LOST);
+        return;
+    }
+    command(smaller(straightSpeed(), dx > 98.0f ? 175.0f : 205.0f), hold(s.whiteYaw));
+}
+
+/* 整条横线上若最外一路漏黑，先看四路宽度，再看窄线。
+   从斜边逐渐合拢的宽线不能作为候选，避免在环岛处提前停车。 */
+static int partialStripe(uint8_t b)
+{
+    /* 偏着过终点时，外路可能先触发小角度纠偏。另一侧漏读时仍可
+       收集四路横线证据，仅在回到发车位置且方向吻合时才允许计圈。 */
+    int correcting = faster() && run.phase == PH_CORNER && travel() < 48.0f &&
+                     fabsf(run.yaw - s.cornerYaw) < 0.23f;
+    if (run.inRing || (run.phase != PH_FOLLOW && run.phase != PH_SCAN && !correcting) ||
+        (run.phase == PH_SCAN && travel() > 48.0f)) {
+        s.partial = s.clean = 0U;
+        return 0;
+    }
+    if (b == 15U || b == 30U) {
+        if (!s.partial) {
+            if (run.phase == PH_SCAN && travel() > 9.0f) return 0;
+            s.partialAt = run.distance;
+            s.partialMs = run.elapsed;
+        }
+        s.partial = inc(s.partial);
+        s.clean = 0U;
+    } else if (s.partial && run.distance - s.partialAt < 53.0f &&
+               run.elapsed - s.partialMs < 400U) {
+        s.clean = b && !(b & 17U) ? inc(s.clean) : 0U;
+        /* 单侧探头失效时，横线离开后中心可能偏在内侧。先复核前方
+           确有连续线，再由计圈模块核对起点位置、航向和相邻十字。 */
+        if (s.clean >= 8U &&
+            (run.distance - s.lastWing > (faster() ? 13.5f : 11.5f) ||
+             (faster() && s.partial >= 8U && run.phase == PH_SCAN &&
+              s.innerHold >= 3U && b == inner(s.side) && run.distance - s.lastWing > 7.0f))) {
+            /* 同侧外路亮很长的一段通常是斜边合流。 */
+            int good = s.partial >= 4U && run.distance - s.partialAt >= 5.5f &&
+                       s.lastWing - s.partialAt <= 30.0f;
+            s.partial = s.clean = 0U;
+            return good && Lap_Approaching();
+        }
+    } else s.partial = s.clean = 0U;
+    return 0;
+}
+
+static void transverse(void)
+{
+    uint8_t b = run.mask;
+    if (s.wide >= 2U && !s.consumed) s.barSeen = 1U;
+
+    /* 斜着压到直角内侧也可能短暂出现 11111。若一侧连续退到外探头
+       随后全白，转入相应的直角找线。通常等到回到窄线才记横线。
+       已到发车处时，完整横线稳定四拍后即可提前确认，避免因出线抖动错过停车。 */
+    if ((b & 17U) == 1U || (b & 17U) == 16U) {
+        int8_t side = (b & 1U) ? 1 : -1;
+        s.shoulder = s.side == side ? inc(s.shoulder) : 1;
+        s.side = side;
+        s.recentWing = run.distance;
+    } else if (bar(b)) s.shoulder = 0;
+    if (!b && s.shoulder >= 3U && travel() < 1.05f * cfg.lead &&
+        run.distance - s.recentWing < 26.0f && run.distance - s.lastBlack > 9.0f) {
+        bend(s.side, 1);
+        turn();
+        return;
+    }
+    /* 交叉线后缘单侧亮得较久，也不跟随横向支路。等前方窄线连续
+       回到中间三路，才交还纠偏，防止小方框被横穿。 */
+    if (b && ((!(b & 17U) && (core(b) || b == 2U || b == 8U)) ||
+              (travel() > 26.0f && !bar(b) && (b & 14U)) ||
+              (travel() > 36.0f && (b == 1U || b == 16U)))) s.stable = inc(s.stable);
+    else s.stable = 0;
+    if ((s.stable >= 4U && travel() > 15.0f) ||
+        (!s.consumed && s.wide >= 4U && travel() > 2.0f && Lap_Approaching())) {
+        if (s.barSeen) {
+            uint8_t marker = Lap_Mark(&run, s.phaseStart);
+            if (marker == 2U) {
+                run.laps = inc(run.laps);
+                if (cfg.tune.laps && run.laps >= cfg.tune.laps) {
+                    run.stripeTime = s.since;
+                    s.coastTo = s.phaseStart + cfg.lead + (faster() ? 45.0f : 26.0f);
+                    phase(PH_ROLL);
+                    command(smaller(152.0f, bendSpeed()), hold(s.approachYaw));
+                    return;
+                }
+            } else if (!marker && !run.inRing) run.crosses = inc(run.crosses);
+        }
+        s.consumed = 1U;
+        s.barSeen = 0U;
+        if (s.stable >= 4U) { s.leftHits = s.rightHits = 0U; rejoin(); return; }
+    }
+    if (travel() > 78.0f || age() > 980U) { fail(run.mask ? BLACK : LOST); return; }
+    command(bendSpeed(), hold(s.approachYaw));
+}
+
+static void follow(void)
+{
+    uint8_t b = run.mask;
+    if (!b) {
+        if (recentStraight() && (s.testingWing || run.distance - s.lastOuter > 0.70f * cfg.lead)) {
+            beginBridge(1);
+            return;
+        }
+        if (!run.inRing && s.linedUp && s.straightMm >= 0.76f * cfg.lead &&
+            run.distance - s.lastOuter > 0.70f * cfg.lead &&
+            fabsf(run.yawRate) < 0.95f && fabsf(run.yaw - s.meanYaw) < 0.106f) {
+            beginBridge(1);
+            return;
+        }
+        /* 车头向线内纠偏时，内侧单路与中心之间可能有短白隙。
+           短距保持小幅纠偏，不把内侧信号直接升级为直角转向。 */
+        if (s.innerHold >= 3U && run.distance - s.lastBlack < 18.0f &&
+            run.elapsed - s.whiteMs < 130U) {
+            int side = s.lastLine == 2U ? 1 : -1;
+            command(bendSpeed(), 0.53f * side - 0.16f * run.yawRate);
+            return;
+        }
+        if (run.distance - s.lastEdge < 24.0f && s.edgeSide) {
+            bend(s.edgeSide, 0);
+            turn();
+        } else {
+            beginBridge(0);
+        }
+        return;
+    }
+    if (!(b & 17U)) {
+        if (s.testingWing && recentStraight()) s.lastOuter = s.outerBefore;
+        s.testingWing = 0U;
+    }
+    if (b & 17U) {
+        int side = (b & 1U) ? 1 : -1;
+        /* 圆弧上同一侧内外两路连续见线时保留已有的曲率和轮速。
+           变为外侧单路、横线或白区时，仍交给弯角和岔口逻辑。 */
+        if (faster() && !run.inRing && b == (outer(side) | inner(side)) &&
+            s.feed * side > 0.32f && s.lastRate * side > 0.43f &&
+            run.yawRate * side > 0.25f && run.distance - s.lastCenter > 8.0f) {
+            cruise();
+            return;
+        }
+        /* 从内路移至同侧外路，留几毫米排除断口边缘的外路毛刺。
+           同时还有中路或对侧探头时立刻进入原有的路口判断。 */
+        if (recentStraight() && run.distance - s.lastCenter > 7.0f &&
+            !(b & (4U | inner(-side) | outer(-side)))) {
+            if (!s.testingWing) {
+                s.wingAt = run.distance;
+                /* 先向一侧偏航、内路持续回正，才给同向外路较长的消抖。
+                   直角处车头原本朝前，此时只允许很短的毛刺。 */
+                s.testingWing = ((run.yaw - s.straightYaw) * side < -0.052f &&
+                    s.farFrames >= 3U && s.lastRate * side > 0.36f && (b & inner(side))) ? 2U : 1U;
+            }
+            if (run.distance - s.wingAt < (s.testingWing == 2U ? 1.5f : 0.56f) * cfg.pitch) {
+                command(bendSpeed(), s.lastRate);
+                return;
+            }
+        }
+        s.testingWing = 0U;
+        if (run.distance >= s.rearm && (core(b) || (b & inner(-side)) ||
+            ((!run.inRing || (run.ringTurn > 242.0f && side != s.ringSide)) &&
+             run.distance - s.lastCenter <= 7.0f))) {
+            startScan(side);
+            scan();
+        } else if (!core(b)) {
+            bend(side, 0);
+            turn();
+        } else cruise();
+        return;
+    }
+    cruise();
+}
+
+Result Pilot_Tick(const Frame *f)
+{
+    float before;
+    uint32_t dt;
+    Result valid;
+    if (run.result != RUN) return run.result;
+    if (f->stop) { Pilot_Stop(USER_STOP, f->ms); return run.result; }
+    dt = f->ms - run.lastTime;
+    if (!dt) return run.result;
+    run.lastTime = f->ms;
+    run.elapsed = f->ms - run.start;
+    if (dt > LOOP_TIMEOUT_MS) { fail(TIMING); return run.result; }
+    if (run.elapsed >= MAX_RUN_MS) { fail(TIME_LIMIT); return run.result; }
+    if (dt > run.maxStep) run.maxStep = (uint16_t)dt;
+    s.dt = dt * 0.001f;
+    before = run.distance;
+    valid = Drive_Sense(f, &run, &cfg, s.dt);
+    if (valid != RUN) { fail(valid); return run.result; }
+    Lap_Move(&run, run.distance - before);
+    run.mask = f->bits & 31U;
+    if (run.mask) {
+        if (run.mask != s.lastLine || run.elapsed - s.whiteMs > 14U) s.innerMs = run.elapsed;
+        s.innerHold = run.mask == 2U || run.mask == 8U ?
+                      (run.mask == s.lastLine ? inc(s.innerHold) : 1U) : 0U;
+        s.lastLine = run.mask;
+        s.lastBlack = run.distance;
+        s.whiteMs = run.elapsed;
+    }
+    if (!run.mask && run.elapsed - s.whiteMs > (Drive_Tracking() ? 2300U : 140U)) {
+        fail(LOST);
+        return run.result;
+    }
+    if (run.mask & 17U) {
+        if (!s.testingWing) s.outerBefore = s.lastOuter;
+        s.lastOuter = run.distance;
+    }
+    nextShoulder(run.mask);
+    if (across(run.mask) || (f->sawStripe && faster() && !run.inRing &&
+        run.phase != PH_FORK && run.phase != PH_ROLL && Lap_Approaching())) {
+        if (!s.wide) { s.blackAt = run.distance; s.blackMs = run.elapsed; }
+        s.wide = inc(s.wide);
+        if (faster() && s.wide == 1U && s.leftHits >= 2U && s.rightHits >= 2U) s.wide = 2U;
+        if (run.distance - s.blackAt > 66.0f || run.elapsed - s.blackMs > 680U) {
+            fail(BLACK);
+            return run.result;
+        }
+        /* 回接点时两条斜线与主线重叠，可能瞬间全黑。
+           先前已在对侧见到汇入边才能选出口，入口和环内不记横线。 */
+        if (s.wide >= 2U && run.phase == PH_SCAN && run.inRing &&
+            s.side == -s.ringSide && run.ringTurn > 240.0f &&
+            s.wingFrames >= 6U && travel() > 22.0f) {
+            chooseFork(1);
+        } else if ((s.wide >= 2U || !Drive_Tracking()) && run.phase != PH_BAR &&
+            run.phase != PH_ROLL && run.phase != PH_FORK) {
+            s.consumed = s.barSeen = s.shoulder = 0U;
+            if (run.phase != PH_SCAN) s.approachYaw = run.yaw;
+            phase(PH_BAR);
+        }
+    } else if (s.wide == 1U && run.mask) {
+        /* 终点横线上有反光时，完整的两拍之间可能相隔数毫米。
+           只在近起点且中央仍然压黑时延长窗口，绝不凭里程直接停车。 */
+        uint32_t elapsed = run.elapsed - s.blackMs;
+        float span = run.distance - s.blackAt;
+        if ((elapsed >= 27U || span >= 5.0f) &&
+            !(faster() && !run.inRing && core(run.mask) && elapsed < 45U &&
+              span < 15.0f && Lap_Approaching())) s.wide = 0U;
+    } else s.wide = 0U;
+    if (partialStripe(run.mask)) {
+        s.consumed = 0U;
+        s.barSeen = 1U;
+        s.shoulder = 0U;
+        s.approachYaw = run.yaw;
+        phase(PH_BAR);
+        s.phaseStart = s.partialAt;
+        s.since = s.partialMs;
+    }
+    if (run.inRing) {
+        run.ringTurn = (run.yaw - s.ringYaw) * RAD_TO_DEG * s.ringSide;
+        s.gyroSweep += run.imuStep * RAD_TO_DEG * s.ringSide;
+    }
+    if (run.inRing && (run.ringTurn > (run.gyroGood ? 447.0f : 510.0f) || run.ringTurn < -55.0f)) {
+        fail(RING_FAIL);
+        return run.result;
+    }
+    if (!Drive_Tracking()) {
+        /* 原测速版已经验证过的同向起步，先辨认两个编码器的正负号。
+           全白起步不给 PWM，横线用较低的起步脉宽。 */
+        int16_t start = !run.mask ? 0 : bar(run.mask) ? 205 : 280;
+        Drive_ObserveStart(start, start);
+        if (!start) { run.leftPwm = run.rightPwm = 0; return run.result; }
+    }
+    switch (run.phase) {
+    case PH_FOLLOW: follow(); break;
+    case PH_SCAN: scan(); break;
+    case PH_CORNER:
+        if (s.checkBranch && !s.sharp && travel() < 22.0f &&
+            fabsf(run.yaw - s.cornerYaw) < 0.12f && core(run.mask) &&
+            (run.mask & outer(s.side))) {
+            startScan(s.side);
+            scan();
+        } else turn();
+        break;
+    case PH_FORK: fork(); break;
+    case PH_BRIDGE: bridge(); break;
+    case PH_BAR: transverse(); break;
+    case PH_ROLL:
+        if (run.distance - s.lastBlack > 32.0f) fail(LOST);
+        else if (run.distance >= s.coastTo)
+            Pilot_Stop(DONE, run.lastTime);
+        else if (age() > 1100U) fail(LOST);
+        else if (!bar(run.mask) && run.mask) {
+            float e = filtered(position(run.mask));
+            command(smaller(152.0f, bendSpeed()), clip(e * 0.08f, -0.95f, 0.95f));
+        } else command(smaller(152.0f, bendSpeed()), hold(s.approachYaw));
+        break;
+    default: fail(BAD_SETUP); break;
+    }
+    return run.result;
+}
